@@ -1,0 +1,70 @@
+/* Tailwind v4 theme + utilities only (no preflight reset) so shadcn/ui
+   components coexist cleanly with Ant Design 5 and existing dashboard styles. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../";
+
+@custom-variant dark (&:is(html[data-theme="dark"] *));
+
+:root {
+  --background: var(--fn-bg-primary, #ffffff);
+  --foreground: var(--fn-text-primary, #111827);
+  --card: var(--fn-bg-elevated, #ffffff);
+  --card-foreground: var(--fn-text-primary, #111827);
+  --popover: var(--fn-bg-elevated, #ffffff);
+  --popover-foreground: var(--fn-text-primary, #111827);
+  --primary: var(--fn-color-brand, #e85d75);
+  --primary-foreground: var(--fn-text-inverse, #ffffff);
+  --secondary: var(--fn-bg-secondary, #f7f8fa);
+  --secondary-foreground: var(--fn-text-primary, #111827);
+  --muted: var(--fn-bg-tertiary, #f0f1f3);
+  --muted-foreground: var(--fn-text-secondary, #4b5563);
+  --accent: var(--fn-bg-hover, rgba(232, 93, 117, 0.04));
+  --accent-foreground: var(--fn-text-primary, #111827);
+  --destructive: var(--fn-text-danger, #ef4444);
+  --destructive-foreground: #ffffff;
+  --border: var(--fn-border-primary, #e5e7eb);
+  --input: var(--fn-border-input, #d1d5db);
+  --ring: var(--fn-border-focus, #e85d75);
+  --sidebar: var(--fn-sidebar-bg, #f9f9f9);
+  --sidebar-foreground: var(--fn-sidebar-item-text, rgba(0, 0, 0, 0.65));
+  --sidebar-accent: var(--fn-sidebar-item-active-bg, #efefef);
+  --sidebar-accent-foreground: var(
+    --fn-sidebar-item-active-text,
+    rgba(0, 0, 0, 0.9)
+  );
+  --sidebar-border: var(--fn-sidebar-border, #ebebeb);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

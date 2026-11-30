@@ -1,0 +1,131 @@
+/* ===================================================================
+   Octop UI Theme Override — inspired by TencentCloud/Octop#2754
+   Loaded after theme-vars.css and @octop/ui/styles.css to override
+   both legacy --fn-* tokens and @octop/ui Tailwind semantic CSS vars
+   with the high-contrast neutral monochrome design language.
+   =================================================================== */
+
+/* Scan dashboard source files so Tailwind v4 generates utility classes
+   used alongside @octop/ui components inside packages/dashboard/src. */
+@source "../";
+
+/* ---------- LIGHT THEME (PR #2754 Monochrome Spec) ---------- */
+:root,
+html[data-theme="light"] {
+  /* ---- Legacy --fn-* surface & chrome overrides ---- */
+  --fn-bg-layout: #ffffff;
+  --fn-bg-page: #ffffff;
+  --fn-bg-sidebar: #f9f9f9;
+  --fn-sidebar-bg: #f9f9f9;
+  --fn-sidebar-border: #ebebeb;
+  --fn-sidebar-item-text: rgba(0, 0, 0, 0.65);
+  --fn-sidebar-item-hover: #f5f5f5;
+  --fn-sidebar-item-active-bg: #efefef;
+  --fn-sidebar-item-active-text: rgba(0, 0, 0, 0.9);
+
+  /* ---- PR #2754 Tab design tokens ---- */
+  --fn-tab-text: rgba(0, 0, 0, 0.7);
+  --fn-tab-text-active: rgba(0, 0, 0, 0.9);
+  --fn-tab-ink: #000000;
+
+  /* ---- PR #2754 Neutral button & card tokens ---- */
+  --fn-btn-solid-bg: #000000;
+  --fn-btn-solid-bg-hover: rgba(0, 0, 0, 0.8);
+  --fn-btn-solid-text: #ffffff;
+  --fn-btn-outline-bg: #ffffff;
+  --fn-btn-outline-bg-hover: #f9f9f9;
+  --fn-btn-outline-text: rgba(0, 0, 0, 0.7);
+  --fn-btn-outline-border: rgba(0, 0, 0, 0.08);
+  --fn-card-border-subtle: rgba(0, 0, 0, 0.08);
+  --fn-card-hover-bg: #f9f9f9;
+  --fn-card-desc-text: rgba(0, 0, 0, 0.5);
+
+  /* ---- @octop/ui semantic tokens ---- */
+  --background: #ffffff;
+  --foreground: rgba(0, 0, 0, 0.9);
+  --card: #ffffff;
+  --card-foreground: rgba(0, 0, 0, 0.9);
+  --popover: #ffffff;
+  --popover-foreground: rgba(0, 0, 0, 0.9);
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f9f9f9;
+  --secondary-foreground: rgba(0, 0, 0, 0.85);
+  --muted: #f5f5f5;
+  --muted-foreground: rgba(0, 0, 0, 0.5);
+  --accent: #f3f3f3;
+  --accent-foreground: rgba(0, 0, 0, 0.9);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --input: rgba(0, 0, 0, 0.12);
+  --ring: rgba(0, 0, 0, 0.35);
+
+  /* ---- Sidebar tokens for @octop/ui ---- */
+  --sidebar: #f9f9f9;
+  --sidebar-foreground: rgba(0, 0, 0, 0.65);
+  --sidebar-accent: #efefef;
+  --sidebar-accent-foreground: rgba(0, 0, 0, 0.9);
+  --sidebar-border: #ebebeb;
+
+  --radius: 0.625rem;
+}
+
+/* ---------- DARK THEME (PR #2754 Monochrome Counterparts) ---------- */
+html[data-theme="dark"] {
+  /* ---- Legacy --fn-* surface & chrome overrides ---- */
+  --fn-bg-layout: #141414;
+  --fn-bg-page: #141414;
+  --fn-bg-sidebar: #141414;
+  --fn-sidebar-bg: #141414;
+  --fn-sidebar-border: rgba(255, 255, 255, 0.06);
+  --fn-sidebar-item-text: rgba(255, 255, 255, 0.65);
+  --fn-sidebar-item-hover: rgba(255, 255, 255, 0.05);
+  --fn-sidebar-item-active-bg: rgba(255, 255, 255, 0.09);
+  --fn-sidebar-item-active-text: rgba(255, 255, 255, 0.92);
+
+  /* ---- PR #2754 Tab design tokens ---- */
+  --fn-tab-text: rgba(255, 255, 255, 0.7);
+  --fn-tab-text-active: rgba(255, 255, 255, 0.9);
+  --fn-tab-ink: #ffffff;
+
+  /* ---- PR #2754 Neutral button & card tokens ---- */
+  --fn-btn-solid-bg: #ffffff;
+  --fn-btn-solid-bg-hover: rgba(255, 255, 255, 0.85);
+  --fn-btn-solid-text: #000000;
+  --fn-btn-outline-bg: transparent;
+  --fn-btn-outline-bg-hover: rgba(255, 255, 255, 0.06);
+  --fn-btn-outline-text: rgba(255, 255, 255, 0.7);
+  --fn-btn-outline-border: rgba(255, 255, 255, 0.12);
+  --fn-card-border-subtle: rgba(255, 255, 255, 0.08);
+  --fn-card-hover-bg: rgba(255, 255, 255, 0.04);
+  --fn-card-desc-text: rgba(255, 255, 255, 0.5);
+
+  /* ---- @octop/ui semantic tokens ---- */
+  --background: #141414;
+  --foreground: rgba(255, 255, 255, 0.92);
+  --card: #1a1a1a;
+  --card-foreground: rgba(255, 255, 255, 0.92);
+  --popover: #1e1e1e;
+  --popover-foreground: rgba(255, 255, 255, 0.92);
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #1e1e1e;
+  --secondary-foreground: rgba(255, 255, 255, 0.88);
+  --muted: #222222;
+  --muted-foreground: rgba(255, 255, 255, 0.55);
+  --accent: rgba(255, 255, 255, 0.07);
+  --accent-foreground: rgba(255, 255, 255, 0.92);
+  --destructive: #f87171;
+  --destructive-foreground: #0e0e0e;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: rgba(255, 255, 255, 0.4);
+
+  /* ---- Sidebar tokens for @octop/ui ---- */
+  --sidebar: #141414;
+  --sidebar-foreground: rgba(255, 255, 255, 0.65);
+  --sidebar-accent: rgba(255, 255, 255, 0.09);
+  --sidebar-accent-foreground: rgba(255, 255, 255, 0.92);
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+}
