@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button, Tooltip } from "antd";
+import { Button, Tooltip } from "@/ui";
 import cx from "classnames";
 
 import { useIsMobile } from "../../hooks/useIsMobile";

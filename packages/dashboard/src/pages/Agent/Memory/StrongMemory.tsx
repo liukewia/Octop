@@ -1,11 +1,11 @@
 import ui from "./LibraryPage.module.less";
 import { useEffect, useRef, useState } from "react";
-import { Alert, Button, Input, Skeleton } from "antd";
+import { Alert, Button, Input, Skeleton } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import memoryApi from "../../../api/modules/memoryDashboard";
 import type { ManualMemoryReview } from "../../../api/modules/memoryDashboard";
-import { message } from "../../../utils/antdMessage";
+import { message } from "../../../utils/message";
 import styles from "./StrongMemory.module.less";
 
 const reviewFallbacks: Record<string, string> = {

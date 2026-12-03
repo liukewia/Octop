@@ -13,9 +13,9 @@ import {
   Activity,
   Link2,
 } from "lucide-react";
-import { Alert, Button, Tooltip } from "antd";
+import { Alert, Button, Tooltip } from "@/ui";
 import cx from "classnames";
-import { message as antMessage } from "@/utils/antdMessage";
+import { message as antMessage } from "@/utils/message";
 import { showConfirmModal } from "../../utils/confirmModal";
 import PlanReadyCard from "./components/PlanReadyCard";
 import { useIsMobile } from "../../hooks/useIsMobile";

@@ -1,4 +1,4 @@
-import { Button } from "antd";
+import { Button } from "@/ui";
 import { useTranslation } from "react-i18next";
 import type { HistoryMigrationStatus } from "../../../api/modules/octopThreads";
 import styles from "./HistoryMigrationBanner.module.less";

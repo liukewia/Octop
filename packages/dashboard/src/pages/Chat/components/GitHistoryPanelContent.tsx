@@ -4,7 +4,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { Button, Spin, Tooltip } from "antd";
+import { Button, Spin, Tooltip } from "@/ui";
 import {
   History,
   RefreshCw,

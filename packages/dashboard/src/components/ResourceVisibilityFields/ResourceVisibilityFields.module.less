@@ -14,12 +14,10 @@
    then snaps that row upward. Pin the radios to the top and let the
    select grow downward at the same width. */
 .formItem {
-  :global(.ant-form-item-control-input),
   :global(.octop-form-item-control-input) {
     align-items: flex-start;
   }
 
-  :global(.ant-form-item-control-input-content),
   :global(.octop-form-item-control-input-content) {
     width: 100%;
   }
@@ -30,10 +28,6 @@
   flex-wrap: wrap;
   gap: 4px 16px;
   width: 100%;
-
-  :global(.ant-radio-wrapper) {
-    margin-inline-end: 0;
-  }
 }
 
 .groups {

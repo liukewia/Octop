@@ -1,4 +1,4 @@
-import { App } from "antd";
+import { App } from "@/ui";
 import { Bell } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";

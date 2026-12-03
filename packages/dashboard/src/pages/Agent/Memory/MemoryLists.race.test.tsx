@@ -47,10 +47,10 @@ vi.mock("../../../hooks/useIsMobile", () => ({ useIsMobile: () => false }));
 vi.mock("../../../hooks/useServerTimezone", () => ({
   useServerTimezone: () => "UTC",
 }));
-vi.mock("../../../utils/antdMessage", () => ({
+vi.mock("../../../utils/message", () => ({
   message: { error: mocks.error, success: mocks.success },
 }));
-vi.mock("../../../utils/antdModal", () => ({
+vi.mock("../../../utils/modal", () => ({
   modal: { confirm: mocks.confirmDelete },
 }));
 vi.mock("../../../api/modules/memoryDashboard", () => ({
@@ -95,9 +95,9 @@ vi.mock("./shared/createAtom", () => ({
 }));
 
 // Keep the real list components and their event handlers. Lightweight display
-// controls expose loading/count state without Antd animation or portal timing.
-vi.mock("antd", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("antd")>();
+// controls expose loading/count state without animation or portal timing.
+vi.mock("@/ui", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/ui")>();
   const Pagination = ({
     total,
     current = 1,

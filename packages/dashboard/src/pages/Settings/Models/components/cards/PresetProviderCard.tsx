@@ -7,7 +7,7 @@
  *  - Configured → ProviderCard
  */
 import { useState } from "react";
-import { Card, Tag } from "antd";
+import { Card, Tag } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import {

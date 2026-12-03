@@ -1,4 +1,4 @@
-import { Collapse, Button, Tooltip, theme } from "antd";
+import { Collapse, Button, Tooltip, theme } from "@/ui";
 
 import { useTextOverflow } from "./useTextOverflow";
 import styles from "./expertDrawer.module.less";

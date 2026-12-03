@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Popover } from "antd";
+import { Popover } from "@/ui";
 import { MoreVertical } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import styles from "./index.module.less";

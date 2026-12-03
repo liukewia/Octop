@@ -1,4 +1,4 @@
-import { Form } from "antd";
+import { Form } from "@/ui";
 import { render, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 

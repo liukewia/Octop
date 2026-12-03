@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Button } from "antd";
+import { Button } from "@/ui";
 import { Wand2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -9,7 +9,7 @@ import {
   type TextAssistKind,
 } from "../../api/modules/textAssist";
 import { apiErrorMessage } from "../../utils/apiError";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import styles from "./TextAssistBar.module.less";
 
 export type TextAssistBarProps = {

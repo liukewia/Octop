@@ -1,4 +1,4 @@
-import { Button } from "antd";
+import { Button } from "@/ui";
 import { Inbox, AlertCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { OctopEmptyMascot } from "./OctopEmptyMascot";

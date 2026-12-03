@@ -1,4 +1,4 @@
-import { App, Switch, Tooltip } from "antd";
+import { App, Switch, Tooltip } from "@/ui";
 import {
   SharedAvatarMark,
   SharedResourceBadge,

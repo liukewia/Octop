@@ -1,4 +1,4 @@
-import { Skeleton } from "antd";
+import { Skeleton } from "@/ui";
 
 interface TableSkeletonProps {
   rows?: number;

@@ -1,8 +1,8 @@
 // dashboard/src/pages/Experts/components/FileEditModal.tsx
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Drawer, Form, Input, Spin } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Drawer, Form, Input, Spin } from "@/ui";
+import { message } from "@/utils/message";
 
 import { request } from "../../../api/request";
 import { withFromWorkspace } from "../../../utils/fromWorkspace";

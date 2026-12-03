@@ -1,6 +1,6 @@
-import { Button, Dropdown, Tag, Tooltip } from "antd";
-import type { ColumnsType } from "antd/es/table";
-import type { MenuProps } from "antd";
+import { Button, Dropdown, Tag, Tooltip } from "@/ui";
+import type { ColumnsType } from "@/ui";
+import type { MenuProps } from "@/ui";
 import type { CronJobSpecOutput } from "../../../../api/types";
 import { MoreHorizontal } from "lucide-react";
 import { TFunction } from "i18next";

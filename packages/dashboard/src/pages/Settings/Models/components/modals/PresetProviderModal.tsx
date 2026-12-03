@@ -3,8 +3,8 @@
  * Local runtimes (Ollama / ONNX) use LocalServiceCard + ProviderConfigModal instead.
  */
 import { useEffect, useMemo, useState } from "react";
-import { Button, Divider, Drawer, Form, Input } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Divider, Drawer, Form, Input } from "@/ui";
+import { message } from "@/utils/message";
 
 import { Download, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";

@@ -30,9 +30,9 @@ import {
   Search,
   Star,
 } from "lucide-react";
-import { Tooltip, Popover } from "antd";
+import { Tooltip, Popover } from "@/ui";
 import cx from "classnames";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   catalogOffersUnattendedMode,
   type AcpSessionMode,

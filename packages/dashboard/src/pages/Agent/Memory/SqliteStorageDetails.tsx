@@ -1,4 +1,4 @@
-import { Alert, Descriptions, Table, Typography } from "antd";
+import { Alert, Descriptions, Table, Typography } from "@/ui";
 import { useTranslation } from "react-i18next";
 import type {
   MemoryStorageInspection,

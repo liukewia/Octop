@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Drawer, Form, Input, Select, Spin, Switch, Alert } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Drawer, Form, Input, Select, Spin, Switch, Alert } from "@/ui";
+import { message } from "@/utils/message";
 
 import {
   Activity,

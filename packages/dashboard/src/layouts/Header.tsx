@@ -1,4 +1,4 @@
-import { Layout } from "antd";
+import { Layout } from "@/ui";
 import { Menu as MenuIcon } from "lucide-react";
 import PwaInstallPrompt from "../components/PwaInstallPrompt";
 import AppVersionBadge from "../components/AppVersionBadge";

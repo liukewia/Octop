@@ -13,7 +13,7 @@ const toast = vi.hoisted(() => ({
 }));
 
 vi.mock("../../../api/modules/connectors", () => ({ connectorsApi: api }));
-vi.mock("@/utils/antdMessage", () => ({ message: toast }));
+vi.mock("@/utils/message", () => ({ message: toast }));
 
 import {
   authRequiredServers,

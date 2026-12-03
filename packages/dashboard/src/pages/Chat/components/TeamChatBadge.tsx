@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { Users } from "lucide-react";
 import cx from "classnames";
 import { isTeamAgent } from "../../../utils/teamAgent";

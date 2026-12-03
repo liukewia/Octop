@@ -20,7 +20,7 @@ import {
   Spin,
   Tooltip,
   Typography,
-} from "antd";
+} from "@/ui";
 
 import {
   AlertCircle,

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { Drawer, Form, Input, Button, Segmented, Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Drawer, Form, Input, Button, Segmented, Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 
 import { MinusCircle, PanelLeftOpen, Plus, Upload } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { FormInstance } from "antd";
+import type { FormInstance } from "@/ui";
 import cx from "classnames";
 import EmojiPicker from "../../../../components/EmojiPicker";
 import Markdown from "../../../../components/Markdown/LazyMarkdown";

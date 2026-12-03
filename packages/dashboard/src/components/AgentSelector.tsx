@@ -1,6 +1,6 @@
-import { Dropdown, Select, Spin } from "antd";
-import type { DefaultOptionType } from "antd/es/select";
-import type { MenuProps } from "antd";
+import { Dropdown, Select, Spin } from "@/ui";
+import type { DefaultOptionType } from "@/ui";
+import type { MenuProps } from "@/ui";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronDown } from "lucide-react";

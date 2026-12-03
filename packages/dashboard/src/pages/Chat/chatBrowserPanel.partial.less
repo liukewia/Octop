@@ -568,13 +568,9 @@
   max-width: min(100%, 360px);
 
   &:global(.octop-select),
-  &:global(.ant-select),
   &:global(.octop-select-outlined),
-  &:global(.ant-select-outlined),
-  &:global(.octop-select-borderless),
-  &:global(.ant-select-borderless) {
-    :global(.octop-select-selector),
-    :global(.ant-select-selector) {
+  &:global(.octop-select-borderless) {
+    :global(.octop-select-selector) {
       border: none !important;
       border-width: 0 !important;
       background: transparent !important;
@@ -585,10 +581,8 @@
   }
 
   &:global(.octop-select-focused),
-  &:global(.ant-select-focused),
   &:hover {
-    :global(.octop-select-selector),
-    :global(.ant-select-selector) {
+    :global(.octop-select-selector) {
       border: none !important;
       box-shadow: none !important;
     }

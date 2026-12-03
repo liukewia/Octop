@@ -10,7 +10,7 @@ vi.mock("../../../api", () => ({
     updateProactiveCareConfig: vi.fn(),
   },
 }));
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: { success: vi.fn(), error: vi.fn() },
 }));
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ShieldAlert, ShieldCheck, X } from "lucide-react";
-import { Popover, Tooltip } from "antd";
+import { Popover, Tooltip } from "@/ui";
 import cx from "classnames";
 import { useToolDisplayNames } from "../hooks/toolDisplayNames";
 import {

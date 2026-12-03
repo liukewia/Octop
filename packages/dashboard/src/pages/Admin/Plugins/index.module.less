@@ -49,23 +49,6 @@
 
 .marketLoadResult {
   padding: 16px;
-
-  :global(.ant-result-icon) {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 0;
-  }
-
-  :global(.ant-result-title) {
-    font-size: 16px;
-    line-height: 1.4;
-  }
-
-  :global(.ant-result-subtitle) {
-    max-width: 360px;
-    margin-inline: auto;
-    color: var(--fn-text-tertiary);
-  }
 }
 
 .emptyWithAction {
@@ -345,7 +328,6 @@
   gap: 6px;
   align-items: center;
 
-  :global(.ant-tag),
   :global(.octop-ant-tag) {
     margin: 0 !important;
     line-height: 18px;
@@ -576,7 +558,6 @@
   gap: 6px;
   align-items: center;
 
-  :global(.ant-tag),
   :global(.octop-ant-tag) {
     margin: 0 !important;
     line-height: 18px;
@@ -814,7 +795,7 @@
     color 0.2s ease;
 
   &:hover {
-    border-color: var(--ant-color-primary, #1677ff);
+    border-color: var(--fn-color-brand, #1677ff);
     color: var(--fn-text-primary);
   }
 }

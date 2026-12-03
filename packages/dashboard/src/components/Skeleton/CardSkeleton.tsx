@@ -1,4 +1,4 @@
-import { Card, Skeleton } from "antd";
+import { Card, Skeleton } from "@/ui";
 
 interface CardSkeletonProps {
   count?: number;

@@ -1,7 +1,7 @@
 /**
  * Lightweight step cue for create-provider drawers (embedding / presets).
  */
-import { Steps } from "antd";
+import { Steps } from "@/ui";
 import { useTranslation } from "react-i18next";
 import styles from "../index.module.less";
 

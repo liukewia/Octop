@@ -12,8 +12,8 @@ import {
   Switch,
   Tag,
   Typography,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
 import {
   Activity,

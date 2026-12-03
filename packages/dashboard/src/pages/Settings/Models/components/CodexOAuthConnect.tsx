@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, Button, Space, Spin, Typography } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Alert, Button, Space, Spin, Typography } from "@/ui";
+import { message } from "@/utils/message";
 
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";

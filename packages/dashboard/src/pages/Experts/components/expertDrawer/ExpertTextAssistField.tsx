@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { Form } from "antd";
+import { Form } from "@/ui";
 
 import {
   TextAssistBar,

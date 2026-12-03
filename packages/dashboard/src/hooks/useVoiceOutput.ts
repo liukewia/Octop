@@ -12,7 +12,7 @@ import { speakBrowserText, stopBrowserSpeech } from "../utils/browserSpeech";
 import { isMobileUserAgent } from "../utils/mobileDevice";
 import { WavStreamPlayer } from "../utils/wavStreamPlayer";
 
-import { message as antMessage } from "@/utils/antdMessage";
+import { message as antMessage } from "@/utils/message";
 
 export function useVoiceOutput() {
   const { t } = useTranslation();

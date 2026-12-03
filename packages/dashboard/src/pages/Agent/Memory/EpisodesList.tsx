@@ -22,7 +22,7 @@ import {
   Space,
   Tag,
   Typography,
-} from "antd";
+} from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import {

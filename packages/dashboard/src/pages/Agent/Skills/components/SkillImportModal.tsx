@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Checkbox, Modal, Segmented } from "antd";
+import { Button, Checkbox, Modal, Segmented } from "@/ui";
 import { Upload as UploadIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

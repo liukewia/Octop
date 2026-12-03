@@ -35,8 +35,8 @@ import {
   Select,
   Checkbox,
   InputNumber,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 import { ResizableTable } from "@/components/ResizableTable";
 
 import {

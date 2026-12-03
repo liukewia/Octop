@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Radio, Space } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Radio, Space } from "@/ui";
+import { message } from "@/utils/message";
 
 import { preferencesApi } from "../../../api/modules/preferences";
 import { applyUserLocale } from "../../../utils/locale";

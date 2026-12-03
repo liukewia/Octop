@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button, Card, Popover, Skeleton, Tooltip } from "antd";
+import { Button, Card, Popover, Skeleton, Tooltip } from "@/ui";
 import { Loader2, RefreshCw, Settings2, Workflow, Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";

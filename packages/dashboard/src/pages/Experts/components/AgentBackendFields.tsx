@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Form, Input, Select } from "antd";
+import { Form, Input, Select } from "@/ui";
 import RootDirSelect from "./RootDirSelect";
 import { MinusCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";

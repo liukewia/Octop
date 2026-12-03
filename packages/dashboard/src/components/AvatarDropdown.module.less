@@ -1,12 +1,5 @@
 .menuPopover {
   z-index: 1100 !important;
-
-  :global(.ant-popover-inner) {
-    padding: 0;
-    border-radius: 12px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
-    overflow: hidden;
-  }
 }
 
 .menu {
@@ -206,19 +199,6 @@
   display: inline-flex;
 }
 
-.settingsDrawer {
-  :global(.ant-drawer-body) {
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-  }
-
-  :global(.ant-drawer-footer) {
-    border-top: 1px solid var(--fn-border-primary);
-    padding: 12px 16px;
-  }
-}
-
 .settingsDrawerFooter {
   display: flex;
   justify-content: flex-end;
@@ -284,17 +264,6 @@
   font-size: 12px;
   line-height: 1.45;
   color: var(--fn-text-tertiary);
-}
-
-.settingsForm {
-  :global(.ant-form-item) {
-    margin-bottom: 14px;
-  }
-
-  :global(.ant-form-item-label > label) {
-    font-size: 13px;
-    color: var(--fn-text-secondary);
-  }
 }
 
 .ssoList {

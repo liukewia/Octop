@@ -19,7 +19,7 @@ import {
   Tag,
   Tooltip,
   Typography,
-} from "antd";
+} from "@/ui";
 import {
   IdCard,
   LayoutGrid,
@@ -50,7 +50,7 @@ import {
   OctopCardNameRow,
   OctopCardTitleBlock,
 } from "@/components/OctopCard";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   userRolesApi,
   userRoleDescription,

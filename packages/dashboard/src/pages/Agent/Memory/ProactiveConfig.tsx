@@ -8,13 +8,13 @@ import {
   Spin,
   Switch,
   TimePicker,
-} from "antd";
+} from "@/ui";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import dayjs, { type Dayjs } from "dayjs";
 import api from "../../../api";
 import type { ProactiveCareConfig } from "../../../api/types";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { useMemoryRequestGate } from "./shared/useMemoryRequestGate";
 import styles from "./ProactiveConfig.module.less";
 

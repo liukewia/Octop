@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button, Segmented, Spin, Typography } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Segmented, Spin, Typography } from "@/ui";
+import { message } from "@/utils/message";
 import {
   AlertCircle,
   CheckCircle2,

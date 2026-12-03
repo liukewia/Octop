@@ -21,8 +21,8 @@ import {
   Tag,
   Typography,
   Upload,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
 import {
   CheckCircle,
@@ -33,8 +33,8 @@ import {
   Upload as UploadIcon,
   XCircle,
 } from "lucide-react";
-import type { MenuProps } from "antd";
-import type { UploadFile } from "antd/es/upload/interface";
+import type { MenuProps } from "@/ui";
+import type { UploadFile } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import memoryPortableApi, {

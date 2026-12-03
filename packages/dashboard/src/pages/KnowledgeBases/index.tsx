@@ -30,9 +30,9 @@ import {
   Tooltip,
   Tree,
   Typography,
-} from "antd";
-import type { MenuProps, TreeDataNode } from "antd";
-import type { InputRef } from "antd/es/input";
+} from "@/ui";
+import type { MenuProps, TreeDataNode } from "@/ui";
+import type { InputRef } from "@/ui";
 import { ResizableTable } from "@/components/ResizableTable";
 import {
   Check,

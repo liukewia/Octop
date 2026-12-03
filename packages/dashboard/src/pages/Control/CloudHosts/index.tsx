@@ -14,7 +14,7 @@ import {
   Tabs,
   Tag,
   Typography,
-} from "antd";
+} from "@/ui";
 import {
   ExternalLink,
   Info,

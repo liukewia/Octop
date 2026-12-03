@@ -10,7 +10,7 @@ import ui from "./LibraryPage.module.less";
  */
 
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
-import { Input, Select, Space, Tag, Typography } from "antd";
+import { Input, Select, Space, Tag, Typography } from "@/ui";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 

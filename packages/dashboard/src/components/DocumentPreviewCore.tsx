@@ -10,7 +10,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Image, Tabs } from "antd";
+import { Button, Image, Tabs } from "@/ui";
 import { ArrowDownToLine } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

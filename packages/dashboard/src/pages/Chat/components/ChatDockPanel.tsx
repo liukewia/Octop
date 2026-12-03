@@ -8,8 +8,8 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
-import { Dropdown, Spin, Tooltip } from "antd";
-import type { MenuProps } from "antd";
+import { Dropdown, Spin, Tooltip } from "@/ui";
+import type { MenuProps } from "@/ui";
 import {
   Activity,
   BookOpen,

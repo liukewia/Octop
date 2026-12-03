@@ -8,7 +8,7 @@ import {
   InputNumber,
   Space,
   Modal,
-} from "antd";
+} from "@/ui";
 import { Database, ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

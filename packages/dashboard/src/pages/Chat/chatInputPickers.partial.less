@@ -1,10 +1,4 @@
-/* Chat input model/skill/connector/shortcut pickers */
 
-/* ── Model picker in chat input ──────────────────────────────────────── */
-.modelPopover :global(.ant-popover-inner) {
-  padding: 6px;
-  border-radius: 10px;
-}
 
 .modelMenuColumn {
   display: flex;
@@ -572,19 +566,6 @@
   background: var(--fn-border-secondary, rgba(0, 0, 0, 0.06));
 }
 
-/* ── Skill / connector / shortcut picker (chat input) ─────────────────── */
-.skillPickerPopover :global(.ant-popover-inner) {
-  padding: 0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  width: max-content;
-}
-
-.skillPickerPopover :global(.ant-popover-arrow)::before {
-  background: var(--fn-bg-elevated, #fff);
-}
-
 .skillPickerPanel {
   width: 360px;
   max-width: min(360px, calc(100vw - 32px));
@@ -1030,21 +1011,6 @@
 }
 
 .mobilePickerDrawer {
-  :global(.ant-drawer-content) {
-    border-radius: 16px 16px 0 0;
-    background: var(--fn-bg-elevated, #fff);
-  }
-
-  :global(.ant-drawer-header) {
-    background: var(--fn-bg-elevated, #fff);
-    border-bottom: 1px solid var(--fn-border-secondary, rgba(0, 0, 0, 0.06));
-  }
-
-  :global(.ant-drawer-body) {
-    max-height: min(72vh, 560px);
-    overflow-y: auto;
-    padding: 0;
-  }
 
   .skillPickerPanel,
   .connectorPickerPanel,
@@ -1072,21 +1038,6 @@
   :global([class*="panelCompact"]) {
     width: 100%;
     max-width: none;
-  }
-}
-
-.plusMenuPopover {
-  :global(.ant-popover-content),
-  :global(.ant-popover-inner),
-  :global(.ant-popover-inner-content) {
-    overflow: visible;
-    height: auto;
-  }
-
-  :global(.ant-popover-inner) {
-    padding: 0;
-    background: transparent;
-    box-shadow: none;
   }
 }
 

@@ -36,8 +36,8 @@ describe("StreamSetupGuide actions", () => {
 
     const start = screen.getByRole("button", { name: "启动浏览器" });
     const check = screen.getByRole("button", { name: /检\s*查/ });
-    expect(start.className).not.toMatch(/ant-btn-block/);
-    expect(check.className).not.toMatch(/ant-btn-block/);
+    expect(start.className).not.toMatch(/(^|\s)w-full(\s|$)/);
+    expect(check.className).not.toMatch(/(^|\s)w-full(\s|$)/);
   });
 
   it("stretches mobile actions to the same full width", () => {
@@ -46,7 +46,7 @@ describe("StreamSetupGuide actions", () => {
 
     const start = screen.getByRole("button", { name: "启动浏览器" });
     const check = screen.getByRole("button", { name: /检\s*查/ });
-    expect(start.className).toMatch(/ant-btn-block/);
-    expect(check.className).toMatch(/ant-btn-block/);
+    expect(start.className).toMatch(/(^|\s)w-full(\s|$)/);
+    expect(check.className).toMatch(/(^|\s)w-full(\s|$)/);
   });
 });

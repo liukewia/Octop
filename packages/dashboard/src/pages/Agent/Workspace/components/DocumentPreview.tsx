@@ -5,7 +5,7 @@
  */
 
 import { useCallback } from "react";
-import { App } from "antd";
+import { App } from "@/ui";
 import { useTranslation } from "react-i18next";
 import DocumentPreviewCore from "../../../../components/DocumentPreviewCore";
 import { requestBlob } from "../../../../api/request";

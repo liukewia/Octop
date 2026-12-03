@@ -1,4 +1,4 @@
-import { Drawer, Button, Input, Switch, Spin } from "antd";
+import { Drawer, Button, Input, Switch, Spin } from "@/ui";
 import { Copy, Eye, Pencil, Save, Undo2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Markdown from "../../../../components/Markdown/LazyMarkdown";

@@ -13,7 +13,7 @@ import {
   Switch,
   Tooltip,
   Typography,
-} from "antd";
+} from "@/ui";
 import {
   Box,
   CheckCircle2,
@@ -52,7 +52,7 @@ import {
   type MediaProviderSettings,
 } from "../../../api/modules/mediaGeneration";
 import { customProviderLogo, getProviderLogo } from "../../../assets/providers";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import styles from "./index.module.less";
 
 const { Text } = Typography;

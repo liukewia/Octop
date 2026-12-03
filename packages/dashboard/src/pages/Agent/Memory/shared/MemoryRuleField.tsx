@@ -1,4 +1,4 @@
-import { Input } from "antd";
+import { Input } from "@/ui";
 import { useTranslation } from "react-i18next";
 import styles from "./MemoryRuleField.module.less";
 

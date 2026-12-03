@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Result, Spin } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Result, Spin } from "@/ui";
+import { message } from "@/utils/message";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useState } from "react";
-import { Button, Input, Spin } from "antd";
+import { Button, Input, Spin } from "@/ui";
 import { ChevronDown, FolderTree, RefreshCw, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {

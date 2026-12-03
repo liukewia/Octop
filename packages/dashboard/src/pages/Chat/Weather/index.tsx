@@ -1,6 +1,5 @@
-import { createStyles } from "antd-style";
 import { Sun, Cloud, CloudRain } from "lucide-react";
-import { Card, Typography } from "antd";
+import { Card, Typography } from "@/ui";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useServerTimezone } from "../../../hooks/useServerTimezone";
@@ -12,109 +11,25 @@ interface WeatherItem {
   date: string;
 }
 
-const useStyles = createStyles(({ css }) => ({
-  container: css`
-    width: 100%;
-    max-width: 320px;
-    border-radius: var(--fn-radius-xl);
-    background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
-    color: white;
-    overflow: hidden;
-    box-shadow: var(--fn-shadow-lg);
-    border: none;
-
-    .ant-card-body {
-      padding: 0;
-    }
-  `,
-  header: css`
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  `,
-  location: css`
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 4px;
-    color: white !important;
-  `,
-  date: css`
-    font-size: 14px;
-    opacity: 0.8;
-    color: white !important;
-  `,
-  mainWeather: css`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 0 32px;
-  `,
-  tempContainer: css`
-    display: flex;
-    align-items: flex-start;
-    line-height: 1;
-  `,
-  temperature: css`
-    font-size: 64px;
-    font-weight: 700;
-    color: white !important;
-  `,
-  degree: css`
-    font-size: 24px;
-    font-weight: 500;
-    margin-top: 8px;
-    color: white !important;
-  `,
-  mainIcon: css`
-    font-size: 48px;
-    margin-bottom: 16px;
-    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
-  `,
-  condition: css`
-    font-size: 16px;
-    font-weight: 500;
-    margin-top: 8px;
-    opacity: 0.9;
-    color: white !important;
-  `,
-  forecast: css`
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    padding: 16px 24px;
-  `,
-  forecastItem: css`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-
-    &:last-child {
-      border-bottom: none;
-      padding-bottom: 4px;
-    }
-
-    &:first-of-type {
-      padding-top: 4px;
-    }
-  `,
-  forecastDay: css`
-    font-size: 14px;
-    width: 60px;
-    color: white !important;
-  `,
-  forecastIcon: css`
-    font-size: 20px;
-    color: white;
-  `,
-  forecastTemp: css`
-    font-size: 14px;
-    font-weight: 500;
-    width: 40px;
-    text-align: right;
-    color: white !important;
-  `,
-}));
+const styles = {
+  container:
+    "w-full max-w-[320px] overflow-hidden rounded-[18px] border-0 bg-gradient-to-br from-indigo-500 to-indigo-800 text-white shadow-lg",
+  header: "flex items-start justify-between",
+  location: "mb-1 text-[24px] font-semibold text-white",
+  date: "text-[14px] text-white/80",
+  mainWeather: "flex flex-col items-center pb-8 pt-6",
+  tempContainer: "flex items-start leading-none",
+  temperature: "text-[64px] font-bold leading-none text-white",
+  degree: "mt-2 text-[24px] font-medium text-white",
+  mainIcon: "mb-4 drop-shadow-[0_4px_4px_rgba(0,0,0,0.2)] [&_svg]:size-12",
+  condition: "mt-2 text-[16px] font-medium text-white/90",
+  forecast: "bg-white/10 px-6 py-4 backdrop-blur-md",
+  forecastItem:
+    "flex items-center justify-between border-b border-white/10 py-3 first:pt-1 last:border-b-0 last:pb-1",
+  forecastDay: "w-[60px] text-[14px] text-white",
+  forecastIcon: "text-[20px] text-white [&_svg]:size-5",
+  forecastTemp: "w-10 text-right text-[14px] font-medium text-white",
+};
 
 const WeatherIcon = ({
   type,
@@ -173,7 +88,6 @@ function weatherWeekday(date: string, timeZone: string, lang: string): string {
 export default function Weather(props: {
   data: { content: Array<{ data: { output: string } }> };
 }) {
-  const { styles } = useStyles();
   const { i18n } = useTranslation();
   const timeZone = useServerTimezone();
   const data = useMemo(() => {
@@ -196,7 +110,7 @@ export default function Weather(props: {
   const current = data[0] as WeatherItem;
   const forecast = data.slice(1) as WeatherItem[];
   return (
-    <Card className={styles.container} bordered={false}>
+    <Card className={styles.container} bordered={false} classNames={{ body: "p-0" }}>
       <div className={styles.header}>
         <div>
           <Typography.Text className={styles.location}>

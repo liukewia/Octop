@@ -4,7 +4,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { App, Button, Checkbox, Input, Modal, Tooltip } from "antd";
+import { App, Button, Checkbox, Input, Modal, Tooltip } from "@/ui";
 import {
   CloudUpload,
   GitBranch,

@@ -140,13 +140,13 @@ describe("AgentProfileDrawer sections", () => {
 
     const configHeader = screen
       .getByText("experts.configFiles")
-      .closest(".ant-collapse-header");
+      .closest('[data-slot="collapse-header"]');
     const skillHeader = screen
       .getByText("experts.skillFilesTitle")
-      .closest(".ant-collapse-header");
+      .closest('[data-slot="collapse-header"]');
     const subagentHeader = screen
       .getByText("experts.subagentFilesTitle")
-      .closest(".ant-collapse-header");
+      .closest('[data-slot="collapse-header"]');
 
     expect(configHeader).not.toBeNull();
     expect(skillHeader).not.toBeNull();

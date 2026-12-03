@@ -1,4 +1,4 @@
-import { Form, InputNumber, Switch } from "antd";
+import { Form, InputNumber, Switch } from "@/ui";
 import type { ReactNode } from "react";
 import styles from "./AgentAdvancedConfigFields.module.less";
 import type { TFunction } from "i18next";

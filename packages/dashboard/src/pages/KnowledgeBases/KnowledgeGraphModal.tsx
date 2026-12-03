@@ -20,7 +20,7 @@ import {
   Spin,
   Tag,
   Typography,
-} from "antd";
+} from "@/ui";
 import { RefreshCw, Search, Trash2, Waypoints } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

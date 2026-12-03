@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Alert, Button, Drawer, Form, Input, Select, Switch } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Alert, Button, Drawer, Form, Input, Select, Switch } from "@/ui";
+import { message } from "@/utils/message";
 
 import {
   acpApi,

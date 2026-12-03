@@ -9,7 +9,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from "react";
-import { Spin, Button } from "antd";
+import { Spin, Button } from "@/ui";
 import { Virtuoso, type Components, type VirtuosoHandle } from "react-virtuoso";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

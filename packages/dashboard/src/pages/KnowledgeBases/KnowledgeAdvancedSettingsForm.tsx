@@ -1,4 +1,4 @@
-import { Form, InputNumber } from "antd";
+import { Form, InputNumber } from "@/ui";
 import { useTranslation } from "react-i18next";
 import type { KnowledgeAdvancedSettings } from "../../api/modules/knowledgeBases";
 import styles from "./index.module.less";

@@ -4,8 +4,8 @@
  * Three install paths: auto / manual script / Octop agent prompt.
  */
 import { useCallback, useEffect, useState } from "react";
-import { Button, Spin, Typography } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Spin, Typography } from "@/ui";
+import { message } from "@/utils/message";
 import {
   AlertCircle,
   CheckCircle2,

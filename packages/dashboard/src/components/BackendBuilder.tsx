@@ -32,7 +32,7 @@ import {
   Tag,
   Tooltip,
   Typography,
-} from "antd";
+} from "@/ui";
 import { Trash2, Plus, Info } from "lucide-react";
 
 const { Text } = Typography;

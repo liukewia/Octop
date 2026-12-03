@@ -1,5 +1,5 @@
 import { createRef, StrictMode } from "react";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import MessageSender, { ExpertMessageAvatar } from "./MessageSender";

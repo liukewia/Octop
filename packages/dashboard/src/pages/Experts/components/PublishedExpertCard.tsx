@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "antd";
+import { Button } from "@/ui";
 import { Download, Zap } from "lucide-react";
 import cx from "classnames";
 import { ExpertIcon } from "./iconForName";

@@ -1,10 +1,10 @@
 import { useCallback } from "react";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { Copy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { copyText } from "@/utils/copyText";
 import styles from "./CopyableResourceId.module.less";
 

@@ -1,10 +1,10 @@
-import { Input, Typography } from "antd";
+import { Input, Typography } from "@/ui";
 
 import { getApiUrl } from "../api/config";
 import { requestUpload } from "../api/request";
 import i18n from "../i18n";
-import { message } from "./antdMessage";
-import { modal } from "./antdModal";
+import { message } from "./message";
+import { modal } from "./modal";
 import { copyText } from "./copyText";
 
 type DownloadLinkResponse = {

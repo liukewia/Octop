@@ -85,7 +85,7 @@ vi.mock("react-i18next", () => ({
   }),
 }));
 
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: { error: vi.fn(), success: vi.fn(), warning: vi.fn() },
 }));
 

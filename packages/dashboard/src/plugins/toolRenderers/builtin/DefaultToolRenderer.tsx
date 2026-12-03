@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Image, Button } from "antd";
+import { Image, Button } from "@/ui";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button, Dropdown, Input, Spin, Typography } from "antd";
+import { Button, Dropdown, Input, Spin, Typography } from "@/ui";
 import {
   ChevronRight,
   History,

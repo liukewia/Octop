@@ -6,7 +6,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { Skeleton, Typography } from "antd";
+import { Skeleton, Typography } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import {

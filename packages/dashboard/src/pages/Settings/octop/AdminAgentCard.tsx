@@ -1,6 +1,6 @@
 import { memo, useCallback, useState, type CSSProperties } from "react";
-import { Popconfirm, Tag, Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Popconfirm, Tag, Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 import { useTranslation } from "react-i18next";
 import {
   AlertCircle,

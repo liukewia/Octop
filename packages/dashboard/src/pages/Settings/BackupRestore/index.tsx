@@ -15,9 +15,9 @@ import {
   Tag,
   Table,
   Upload,
-} from "antd";
+} from "@/ui";
 
-import type { ColumnsType } from "antd/es/table";
+import type { ColumnsType } from "@/ui";
 import {
   Archive,
   CalendarClock,

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button, Input, Space, Tooltip, Typography } from "antd";
+import { Button, Input, Space, Tooltip, Typography } from "@/ui";
 import { Check, Copy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

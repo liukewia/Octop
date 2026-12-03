@@ -7,9 +7,9 @@ import {
   type MemoryStorageJob,
 } from "../../../api/modules/memoryDashboard";
 import MemoryStorage from "./MemoryStorage";
-import { message } from "../../../utils/antdMessage";
+import { message } from "../../../utils/message";
 
-vi.mock("../../../utils/antdMessage", () => ({
+vi.mock("../../../utils/message", () => ({
   message: { success: vi.fn() },
 }));
 vi.mock("../../../hooks/useServerTimezone", () => ({

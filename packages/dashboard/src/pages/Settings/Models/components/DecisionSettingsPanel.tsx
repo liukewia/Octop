@@ -13,7 +13,7 @@ import {
   Slider,
   Switch,
   Typography,
-} from "antd";
+} from "@/ui";
 import { Activity } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

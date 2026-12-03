@@ -3,18 +3,18 @@ import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { octopThreadsApi } from "../../../api/modules/octopThreads";
-import { message } from "../../../utils/antdMessage";
-import { modal } from "../../../utils/antdModal";
+import { message } from "../../../utils/message";
+import { modal } from "../../../utils/modal";
 import {
   confirmDeleteConversation,
   deleteConversation,
 } from "./deleteConversation";
 
-vi.mock("../../../utils/antdModal", () => ({
+vi.mock("../../../utils/modal", () => ({
   modal: { confirm: vi.fn() },
 }));
 
-vi.mock("../../../utils/antdMessage", () => ({
+vi.mock("../../../utils/message", () => ({
   message: {
     error: vi.fn(),
     success: vi.fn(),

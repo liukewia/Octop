@@ -14,7 +14,7 @@ import { request } from "../../../api/request";
 import { useAsyncResource } from "../../../hooks/useAsyncResource";
 import { showApiError } from "../../../utils/showApiToast";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 export interface ChannelRow {
   id: string;

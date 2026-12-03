@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { request } from "../../../api/request";
 import { useAgent } from "../../../context/AgentContext";
 import BridgeSettingsPanel from "../../Settings/AdvancedSettings/BridgeSettings";

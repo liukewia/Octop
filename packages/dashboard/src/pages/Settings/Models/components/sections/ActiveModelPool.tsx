@@ -6,8 +6,8 @@
  */
 import { useMemo, useState } from "react";
 import { Brain, Check, Info, Star, X, Zap } from "lucide-react";
-import { Button, Empty, Popover, Segmented, Select, Tag, Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Empty, Popover, Segmented, Select, Tag, Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

@@ -1,4 +1,4 @@
-import { message } from "../../../utils/antdMessage";
+import { message } from "../../../utils/message";
 import { octopThreadsApi } from "../../../api/modules/octopThreads";
 import { patchStoredSession } from "../hooks/useSessions";
 

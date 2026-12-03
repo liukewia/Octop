@@ -11,12 +11,12 @@ import {
   Spin,
   Switch,
   Tooltip,
-} from "antd";
+} from "@/ui";
 import { Activity, CircleHelp } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { FormInstance } from "antd";
-import type { Rule } from "antd/es/form";
+import type { FormInstance } from "@/ui";
+import type { Rule } from "@/ui";
 import { QRCodeSVG } from "qrcode.react";
 import cx from "classnames";
 import {

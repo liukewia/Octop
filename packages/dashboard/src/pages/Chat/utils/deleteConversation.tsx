@@ -1,12 +1,12 @@
-import { Button } from "antd";
+import { Button } from "@/ui";
 import type { TFunction } from "i18next";
 import {
   octopThreadsApi,
   type ThreadDeleteResult,
 } from "../../../api/modules/octopThreads";
 import { apiErrorMessage, parseApiError } from "../../../utils/apiError";
-import { message as antMessage } from "../../../utils/antdMessage";
-import { modal } from "../../../utils/antdModal";
+import { message as antMessage } from "../../../utils/message";
+import { modal } from "../../../utils/modal";
 
 const MOBILE_BREAKPOINT = 768;
 

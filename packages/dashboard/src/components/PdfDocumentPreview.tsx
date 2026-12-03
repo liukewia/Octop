@@ -18,7 +18,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Button, Drawer, Tooltip } from "antd";
+import { Button, Drawer, Tooltip } from "@/ui";
 import {
   ListTree,
   Maximize2,

@@ -11,7 +11,7 @@ import {
   Table,
   Tag,
   Typography,
-} from "antd";
+} from "@/ui";
 import { useTranslation } from "react-i18next";
 import {
   memoryDashboardApi,
@@ -19,7 +19,7 @@ import {
   type MemoryStorageStatus,
 } from "../../../api/modules/memoryDashboard";
 import { useServerTimezone } from "../../../hooks/useServerTimezone";
-import { message } from "../../../utils/antdMessage";
+import { message } from "../../../utils/message";
 import { formatServerDateTime } from "../../../utils/formatMessageTime";
 import styles from "./MemorySettings.module.less";
 import SqliteStorageDetails from "./SqliteStorageDetails";

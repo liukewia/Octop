@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Form, Button, Card } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Form, Button, Card } from "@/ui";
+import { message } from "@/utils/message";
 
 import { useTranslation } from "react-i18next";
 import { request } from "../../../api/request";

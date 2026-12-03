@@ -7,7 +7,7 @@ const api = vi.hoisted(() => ({ listInstances: vi.fn() }));
 const oauth = vi.hoisted(() => ({ run: vi.fn() }));
 
 vi.mock("../../../api/modules/connectors", () => ({ connectorsApi: api }));
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: { success: vi.fn(), info: vi.fn(), error: vi.fn() },
 }));
 vi.mock("../../Agent/Connectors/connectorOAuth", async (importOriginal) => ({

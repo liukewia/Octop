@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { Collapse, Drawer, Spin, Tag } from "antd";
+import { Collapse, Drawer, Spin, Tag } from "@/ui";
 import { ChevronLeft } from "lucide-react";
 import cx from "classnames";
 import { request } from "../api/request";

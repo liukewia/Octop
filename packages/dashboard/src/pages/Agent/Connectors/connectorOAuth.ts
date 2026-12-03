@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   connectorsApi,
   type ConnectorInstance,

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Button, Drawer, Form, Input, Spin } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Alert, Button, Drawer, Form, Input, Spin } from "@/ui";
+import { message } from "@/utils/message";
 
 import { agentChatApi } from "../../../api/modules/agentChat";
 import {

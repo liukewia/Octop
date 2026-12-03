@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Drawer, Empty, Input, Result, Tag } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Drawer, Empty, Input, Result, Tag } from "@/ui";
+import { message } from "@/utils/message";
 import {
   ArrowUpCircle,
   Check,

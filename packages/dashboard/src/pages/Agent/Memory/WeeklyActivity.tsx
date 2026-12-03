@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { Empty, Skeleton } from "antd";
+import { Empty, Skeleton } from "@/ui";
 import { useTranslation } from "react-i18next";
 import type { StatsGrowthBucket } from "../../../api/modules/memoryDashboard";
 import styles from "./WeeklyActivity.module.less";

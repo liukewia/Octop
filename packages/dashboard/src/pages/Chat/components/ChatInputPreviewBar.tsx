@@ -1,4 +1,4 @@
-import { Image } from "antd";
+import { Image } from "@/ui";
 import { X, FileText, Cpu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuthImageSrc } from "../../../hooks/useAuthImageSrc";

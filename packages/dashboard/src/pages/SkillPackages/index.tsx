@@ -21,9 +21,9 @@ import {
   Tooltip,
   Typography,
   Tabs,
-} from "antd";
-import type { MenuProps } from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import type { MenuProps } from "@/ui";
+import { message } from "@/utils/message";
 
 import {
   ChevronLeft,

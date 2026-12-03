@@ -1,5 +1,5 @@
-import { Dropdown, Switch, Tooltip } from "antd";
-import type { MenuProps } from "antd";
+import { Dropdown, Switch, Tooltip } from "@/ui";
+import type { MenuProps } from "@/ui";
 import {
   Pencil,
   Play,

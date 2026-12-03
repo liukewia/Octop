@@ -6,8 +6,8 @@ import {
   type ReactNode,
 } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Input, Button, Checkbox } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Input, Button, Checkbox } from "@/ui";
+import { message } from "@/utils/message";
 
 import { Fingerprint, KeyRound, Lock, User } from "lucide-react";
 import { useTranslation } from "react-i18next";

@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Button } from "antd";
+import { Button } from "@/ui";
 import { ImagePlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 import styles from "./AvatarPicker.module.less";
 import { ResourceAvatar } from "./ResourceAvatar";

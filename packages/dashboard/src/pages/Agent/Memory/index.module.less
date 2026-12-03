@@ -462,13 +462,11 @@
 }
 
 .conversationTableCard {
-  :global(.ant-card-body),
   :global(.octop-card-body) {
     padding: 20px 24px 8px;
   }
 
   :global {
-    .ant-table-thead th,
     .octop-ant-table-thead th {
       white-space: nowrap;
     }
@@ -643,7 +641,6 @@
   display: flex;
   gap: 8px;
 
-  :global(.ant-btn),
   :global(.octop-btn) {
     flex: 1;
   }
@@ -663,20 +660,6 @@
   margin: 0;
   font-size: 11px;
   line-height: 18px;
-}
-
-.conversationDrawer {
-  :global(.ant-drawer-header) {
-    padding: 14px 16px;
-  }
-
-  :global(.ant-drawer-header-title) {
-    font-size: 15px;
-  }
-
-  :global(.ant-drawer-body) {
-    padding: 12px 16px 16px;
-  }
 }
 
 .conversationDrawerMeta {

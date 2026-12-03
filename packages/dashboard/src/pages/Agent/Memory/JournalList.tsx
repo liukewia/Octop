@@ -15,7 +15,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { Card, Empty, Pagination, Select, Skeleton, Space, Tag } from "antd";
+import { Card, Empty, Pagination, Select, Skeleton, Space, Tag } from "@/ui";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 import {

@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Button, Input, Tooltip } from "antd";
+import { Button, Input, Tooltip } from "@/ui";
 import {
   ArrowLeft,
   ArrowRight,

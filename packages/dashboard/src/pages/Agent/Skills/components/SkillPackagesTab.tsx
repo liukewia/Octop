@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Alert, Checkbox, Drawer, Empty, Modal, Spin, Switch } from "antd";
+import { Alert, Checkbox, Drawer, Empty, Modal, Spin, Switch } from "@/ui";
 import { Copy, Info, Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { useTranslation } from "react-i18next";
 import { skillPackagesApi } from "../../../../api/modules/skillPackages";
 import type {

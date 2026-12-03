@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { App } from "antd";
+import { App } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import {

@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -31,11 +31,10 @@ async function openDingtalkManual() {
 
 async function selectKind(label: string) {
   await userEvent.click(screen.getByRole("combobox"));
-  await userEvent.click(
-    await screen.findByText(label, {
-      selector: ".ant-select-item-option-content",
-    }),
-  );
+  // Scope to the listbox so a same-named label elsewhere on the page (the
+  // closed trigger keeps showing the previous value) is never a match.
+  const listbox = await screen.findByRole("listbox");
+  await userEvent.click(await within(listbox).findByText(label));
 }
 
 describe("channel QR lifecycle (#2314)", () => {

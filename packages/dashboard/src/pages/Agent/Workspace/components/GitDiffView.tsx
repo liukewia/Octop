@@ -5,7 +5,7 @@
 
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert } from "antd";
+import { Alert } from "@/ui";
 import styles from "../index.module.less";
 
 export interface DiffRow {

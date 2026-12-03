@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ShieldAlert, ShieldOff } from "lucide-react";
-import { Popover, Tooltip } from "antd";
+import { Popover, Tooltip } from "@/ui";
 import cx from "classnames";
 import type { HitlSessionPolicy } from "../utils/hitlSessionPolicy";
 import styles from "../index.module.less";

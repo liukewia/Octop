@@ -1,5 +1,12 @@
 /* Tailwind v4 theme + utilities only (no preflight reset) so shadcn/ui
-   components coexist cleanly with Ant Design 5 and existing dashboard styles. */
+   components coexist cleanly with the dashboard's own styles.
+   Every semantic token is derived from the Octop design-system variables
+   (`--fn-*`, see packages/dashboard/src/styles/theme-vars.css) so light/dark
+   and all brand palettes (`html[data-palette]`) flow through automatically. */
+/* Explicit cascade-layer order: the kit's own reset (below) must lose to
+   utility classes, so `base` is declared before `utilities`. */
+@layer theme, base, components, utilities;
+
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
@@ -7,27 +14,30 @@
 
 @custom-variant dark (&:is(html[data-theme="dark"] *));
 
-:root {
+/* ---------- LIGHT ---------- */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
   --background: var(--fn-bg-primary, #ffffff);
-  --foreground: var(--fn-text-primary, #111827);
+  --foreground: var(--fn-text-primary, rgba(0, 0, 0, 0.9));
   --card: var(--fn-bg-elevated, #ffffff);
-  --card-foreground: var(--fn-text-primary, #111827);
+  --card-foreground: var(--fn-text-primary, rgba(0, 0, 0, 0.9));
   --popover: var(--fn-bg-elevated, #ffffff);
-  --popover-foreground: var(--fn-text-primary, #111827);
-  --primary: var(--fn-color-brand, #e85d75);
-  --primary-foreground: var(--fn-text-inverse, #ffffff);
-  --secondary: var(--fn-bg-secondary, #f7f8fa);
-  --secondary-foreground: var(--fn-text-primary, #111827);
-  --muted: var(--fn-bg-tertiary, #f0f1f3);
-  --muted-foreground: var(--fn-text-secondary, #4b5563);
-  --accent: var(--fn-bg-hover, rgba(232, 93, 117, 0.04));
-  --accent-foreground: var(--fn-text-primary, #111827);
-  --destructive: var(--fn-text-danger, #ef4444);
+  --popover-foreground: var(--fn-text-primary, rgba(0, 0, 0, 0.9));
+  --primary: var(--fn-color-brand, #000000);
+  --primary-foreground: var(--fn-on-brand, #ffffff);
+  --secondary: var(--fn-bg-tertiary, #f5f5f5);
+  --secondary-foreground: var(--fn-text-primary, rgba(0, 0, 0, 0.85));
+  --muted: var(--fn-bg-tertiary, #f5f5f5);
+  --muted-foreground: var(--fn-text-tertiary, rgba(0, 0, 0, 0.5));
+  --accent: var(--fn-bg-hover, rgba(0, 0, 0, 0.05));
+  --accent-foreground: var(--fn-text-primary, rgba(0, 0, 0, 0.9));
+  --destructive: var(--fn-color-danger, #ef4444);
   --destructive-foreground: #ffffff;
-  --border: var(--fn-border-primary, #e5e7eb);
-  --input: var(--fn-border-input, #d1d5db);
-  --ring: var(--fn-border-focus, #e85d75);
-  --sidebar: var(--fn-sidebar-bg, #f9f9f9);
+  --border: var(--fn-border, rgba(0, 0, 0, 0.08));
+  --input: var(--fn-border-input, rgba(0, 0, 0, 0.14));
+  --ring: var(--fn-color-brand-border, rgba(0, 0, 0, 0.3));
+  --sidebar: var(--fn-bg-sidebar, #f9f9f9);
   --sidebar-foreground: var(--fn-sidebar-item-text, rgba(0, 0, 0, 0.65));
   --sidebar-accent: var(--fn-sidebar-item-active-bg, #efefef);
   --sidebar-accent-foreground: var(
@@ -35,7 +45,13 @@
     rgba(0, 0, 0, 0.9)
   );
   --sidebar-border: var(--fn-sidebar-border, #ebebeb);
-  --radius: 0.625rem;
+  --radius: 8px;
+}
+
+/* ---------- DARK ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --radius: 8px;
 }
 
 @theme inline {
@@ -63,8 +79,48 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --color-success: var(--fn-color-success, #16a34a);
+  --color-warning: var(--fn-color-warning, #d97706);
+  --color-info: var(--fn-color-info, #2563eb);
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ---------- form-control reset ----------
+   Preflight is intentionally omitted (the dashboard ships its own legacy
+   stylesheets). Without it, native <button> keeps the UA background, padding
+   and border, which collapses icon-only buttons sized with `size-*` to zero
+   content width and paints a grey box behind transparent buttons. Reset only
+   the controls the kit renders itself. */
+@layer base {
+  /* The one preflight rule the kit cannot live without: every utility here
+     assumes border-box (w-full + px-* + border), and content-box makes such
+     elements overflow their container by their padding + border. */
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
 }

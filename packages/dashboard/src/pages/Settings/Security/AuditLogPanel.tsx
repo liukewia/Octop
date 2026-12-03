@@ -13,8 +13,8 @@ import {
   DatePicker,
   Form,
   Tag,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
 import { RefreshCw, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";

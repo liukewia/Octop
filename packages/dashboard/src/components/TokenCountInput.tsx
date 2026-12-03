@@ -2,7 +2,7 @@
  * Numeric token input with quick presets and a human-readable K/M preview.
  * Stores absolute token counts; presets/preview prefer K (or M when ≥1M).
  */
-import { InputNumber } from "antd";
+import { InputNumber } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import styles from "./TokenCountInput.module.less";

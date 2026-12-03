@@ -72,22 +72,19 @@
   flex: 1;
   min-height: 0;
 
-  :global(.octop-tabs),
-  :global(.ant-tabs) {
+  :global(.octop-tabs) {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
   }
 
-  :global(.octop-tabs-nav),
-  :global(.ant-tabs-nav) {
+  :global(.octop-tabs-nav) {
     flex-shrink: 0;
     margin-bottom: 12px;
   }
 
-  :global(.octop-tabs-content-holder),
-  :global(.ant-tabs-content-holder) {
+  :global(.octop-tabs-content-holder) {
     flex: 1;
     min-height: 0;
     overflow: auto;
@@ -95,14 +92,12 @@
     padding-right: 12px;
   }
 
-  :global(.octop-tabs-content),
-  :global(.ant-tabs-content) {
+  :global(.octop-tabs-content) {
     height: 100% !important;
   }
 
   @media (max-width: 767px) {
-    :global(.octop-tabs-content-holder),
-    :global(.ant-tabs-content-holder) {
+    :global(.octop-tabs-content-holder) {
       padding-right: 0;
     }
   }
@@ -256,22 +251,17 @@
 .skillsTable {
   width: 100%;
 
-  :global(.ant-table-wrapper),
   :global(.octop-ant-table-wrapper) {
     overflow-x: clip;
   }
 
-  :global(.ant-table),
   :global(.octop-ant-table) {
     width: 100% !important;
     min-width: 0 !important;
   }
 
-  :global(.ant-table-container),
   :global(.octop-ant-table-container),
-  :global(.ant-table-content),
   :global(.octop-ant-table-content),
-  :global(.ant-table-body),
   :global(.octop-ant-table-body) {
     overflow-x: hidden !important;
   }
@@ -756,10 +746,6 @@
   max-height: 280px;
   margin-bottom: 16px;
   overflow-y: auto;
-
-  :global(.ant-checkbox-wrapper) {
-    align-items: flex-start;
-  }
 }
 
 .skillTransferSkillName,
@@ -984,10 +970,6 @@
 .rankingTabs {
   width: 100%;
   margin-bottom: 16px;
-
-  :global(.ant-segmented-item-label) {
-    font-weight: 500;
-  }
 }
 
 .importHintBlock {

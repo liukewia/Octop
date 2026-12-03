@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore, useState } from "react";
 import { createPortal } from "react-dom";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { useTranslation } from "react-i18next";
 import { Download, MonitorDown, Share, X } from "lucide-react";
 import cx from "classnames";

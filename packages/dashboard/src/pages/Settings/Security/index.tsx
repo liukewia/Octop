@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button, Form, Input, Modal, Select, Switch, Typography } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Form, Input, Modal, Select, Switch, Typography } from "@/ui";
+import { message } from "@/utils/message";
 import {
   EyeOff,
   FileSearch,

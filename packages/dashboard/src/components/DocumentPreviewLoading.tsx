@@ -3,7 +3,7 @@
  * Prefer Spin + short tip over blank white canvases while bytes parse or pages paint.
  */
 
-import { Progress, Spin } from "antd";
+import { Progress, Spin } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import styles from "./DocumentPreviewLoading.module.less";

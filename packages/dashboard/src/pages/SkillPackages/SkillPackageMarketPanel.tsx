@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Empty, Spin, Tooltip } from "antd";
+import { Empty, Spin, Tooltip } from "@/ui";
 import { Download, RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

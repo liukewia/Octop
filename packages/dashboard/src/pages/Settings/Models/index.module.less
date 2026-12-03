@@ -31,18 +31,15 @@
 .modelTabNav {
   flex-shrink: 0;
 
-  :global(.octop-tabs-nav),
-  :global(.ant-tabs-nav) {
+  :global(.octop-tabs-nav) {
     margin-bottom: 4px;
   }
 
-  :global(.octop-tabs-nav .octop-tabs-tab),
-  :global(.ant-tabs-nav .ant-tabs-tab) {
+  :global(.octop-tabs-nav .octop-tabs-tab) {
     padding-top: 6px;
   }
 
-  :global(.octop-tabs-content-holder),
-  :global(.ant-tabs-content-holder) {
+  :global(.octop-tabs-content-holder) {
     display: none;
   }
 }
@@ -198,18 +195,6 @@
     }
   }
 
-  :global(.ant-card-body) {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    height: 100%;
-    padding: 20px !important;
-
-    @media (max-width: 767px) {
-      padding: 16px !important;
-    }
-  }
-
   /* dashed "+" card — must follow the shared body rules so centering wins */
   &.addProviderCard {
     border-style: dashed;
@@ -229,16 +214,6 @@
       .addProviderLabel {
         color: var(--fn-text-primary);
       }
-    }
-
-    :global(.ant-card-body) {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex: 1;
-      height: 100%;
-      min-height: 108px;
     }
   }
 }
@@ -324,15 +299,6 @@
   background: var(--fn-bg-secondary);
   border-radius: var(--fn-radius-md);
   border: 1px solid var(--fn-border-secondary);
-
-  :global(.ant-steps-item-title) {
-    font-size: 12px !important;
-    line-height: 1.3 !important;
-  }
-
-  :global(.ant-steps-item-description) {
-    display: none;
-  }
 }
 
 .statusContainer {
@@ -1419,54 +1385,6 @@
   max-height: 320px;
   overflow-y: auto;
   padding: 2px;
-}
-
-.presetModelTile {
-  &:global(.ant-checkbox-wrapper) {
-    position: relative;
-    margin: 0 !important;
-    padding: 12px 12px 10px !important;
-    border: 1px solid var(--fn-border-input);
-    border-radius: var(--fn-radius-md);
-    cursor: pointer;
-    background: var(--fn-bg-elevated);
-    align-items: flex-start !important;
-    height: 100%;
-    min-height: 118px;
-    transition:
-      border-color 0.15s ease,
-      background 0.15s ease,
-      box-shadow 0.15s ease;
-
-    &:hover {
-      border-color: var(--fn-color-brand, #635bff);
-      background: var(--fn-bg-hover);
-    }
-  }
-
-  &:global(.ant-checkbox-wrapper-checked) {
-    border-color: var(--fn-color-brand, #635bff);
-    background: color-mix(
-      in srgb,
-      var(--fn-color-brand, #635bff) 8%,
-      transparent
-    );
-    box-shadow: 0 0 0 1px
-      color-mix(in srgb, var(--fn-color-brand, #635bff) 20%, transparent);
-  }
-
-  :global(.ant-checkbox) {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 1;
-  }
-
-  :global(.ant-checkbox + span) {
-    padding: 0 !important;
-    width: 100%;
-    padding-right: 22px !important;
-  }
 }
 
 .presetModelTileBody {

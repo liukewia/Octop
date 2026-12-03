@@ -164,10 +164,7 @@ describe("desktopChrome", () => {
       "utf8",
     );
     expect(css).toMatch(
-      /html\[data-octop-desktop-chrome="mac"\] \.octop-drawer-header,[\s\S]*?-webkit-app-region:\s*drag/,
-    );
-    expect(css).toMatch(
-      /html\[data-octop-desktop-chrome="mac"\] \.ant-drawer-header[\s\S]*?-webkit-app-region:\s*drag/,
+      /html\[data-octop-desktop-chrome="mac"\] \.octop-drawer-header[\s\S]*?-webkit-app-region:\s*drag/,
     );
     expect(css).not.toMatch(
       /html\[data-octop-desktop-chrome="windows"\][^{]*drawer-header/,
@@ -239,7 +236,7 @@ describe("desktopChrome", () => {
       "utf8",
     );
     const native = readFileSync(
-      resolve(__dirname, "../../../desktop/src/main/windows/chrome.ts"),
+      resolve(__dirname, "../../../../desktop/src/main/windows/chrome.ts"),
       "utf8",
     );
     expect(native).toContain(`CHROME_ROW_HEIGHT = ${DESKTOP_CHROME_HEIGHT}`);

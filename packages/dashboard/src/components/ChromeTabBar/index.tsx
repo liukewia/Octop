@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from "react";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { Plus, X } from "lucide-react";
 import cx from "classnames";
 import styles from "./index.module.less";

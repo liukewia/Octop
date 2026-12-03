@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { Alert, Button, Drawer, Form, Input, Modal, Space, Spin } from "antd";
+import { Alert, Button, Drawer, Form, Input, Modal, Space, Spin } from "@/ui";
 import {
   Fingerprint,
   KeyRound,
@@ -11,7 +11,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   authApi,
   type MfaPasskeyInfo,

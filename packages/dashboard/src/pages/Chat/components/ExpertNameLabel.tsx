@@ -1,4 +1,4 @@
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 
 /** Expert title that ellipsizes, with a hover tip for the full name. */
 export default function ExpertNameLabel({

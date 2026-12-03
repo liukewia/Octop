@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { App, Collapse, Switch } from "antd";
+import { App, Collapse, Switch } from "@/ui";
 import {
   BookOpen,
   CheckCircle,

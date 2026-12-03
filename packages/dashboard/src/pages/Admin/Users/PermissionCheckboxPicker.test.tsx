@@ -9,7 +9,7 @@ vi.mock("react-pdf", () => ({
   pdfjs: { GlobalWorkerOptions: {} },
 }));
 
-import { Form } from "antd";
+import { Form } from "@/ui";
 import { preferencesApi } from "../../../api/modules/preferences";
 import {
   CollapsiblePermissionsField,

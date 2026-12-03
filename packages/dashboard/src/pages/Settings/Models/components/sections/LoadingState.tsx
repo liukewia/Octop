@@ -5,7 +5,7 @@
  * ``dashboard/src/pages/Settings/Models/components/sections/LoadingState.tsx``
  * except labels are translated via i18n.
  */
-import { Button } from "antd";
+import { Button } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import styles from "../../index.module.less";

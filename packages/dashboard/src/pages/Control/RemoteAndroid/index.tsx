@@ -11,8 +11,8 @@ import type {
   MouseEvent as ReactMouseEvent,
   ReactNode,
 } from "react";
-import { Alert, Button, Select, Space, Spin, Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Alert, Button, Select, Space, Spin, Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 import {
   Bot,
   Camera,

@@ -4,7 +4,7 @@
  * unstage or discard with confirmation.
  */
 
-import { Popconfirm, Tooltip } from "antd";
+import { Popconfirm, Tooltip } from "@/ui";
 import { Plus, RotateCcw, Undo2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { GitFileChange, GitStatus } from "../../../api/modules/git";

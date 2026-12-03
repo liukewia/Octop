@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { Spin, Tooltip, Tree } from "antd";
-import type { TreeDataNode } from "antd";
+import { Spin, Tooltip, Tree } from "@/ui";
+import type { TreeDataNode } from "@/ui";
 import { Folder, PanelLeftClose } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { request } from "../../../../api/request";
 import { withFromWorkspace } from "../../../../utils/fromWorkspace";
 import { fileTreeIcon } from "../../../../utils/fileTreeIcon";

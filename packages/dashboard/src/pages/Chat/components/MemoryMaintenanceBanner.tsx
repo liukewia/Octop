@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Progress, Spin } from "antd";
+import { Button, Progress, Spin } from "@/ui";
 import { useTranslation } from "react-i18next";
 import type { MemoryMaintenanceStatus } from "../hooks/useMemoryMaintenance";
 import styles from "./MemoryMaintenanceBanner.module.less";

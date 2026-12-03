@@ -21,9 +21,9 @@ import {
   Dropdown,
   Popconfirm,
   Input,
-} from "antd";
+} from "@/ui";
 
-import type { TreeDataNode, TreeProps } from "antd";
+import type { TreeDataNode, TreeProps } from "@/ui";
 import {
   Folder,
   RefreshCw,

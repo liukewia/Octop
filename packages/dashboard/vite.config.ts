@@ -75,8 +75,8 @@ export default defineConfig(({ mode }) => {
       emptyOutDir: true,
       chunkSizeWarningLimit: 1600,
       // Limit Rollup worker concurrency to prevent OOM on memory-constrained hosts.
-      // Without this, Rollup spawns one worker per CPU core and antd's 7000+ modules
-      // exhaust available RAM when there is no swap space.
+      // Without this, Rollup spawns one worker per CPU core and the dependency
+      // graph's thousands of modules exhaust available RAM when there is no swap.
       rollupOptions: {
         maxParallelFileOps: 3,
         output: {
@@ -94,13 +94,6 @@ export default defineConfig(({ mode }) => {
               if (pkgPath.startsWith("react-dom/")) return "vendor-react";
               if (pkgPath.startsWith("react-router")) return "vendor-react";
               if (pkgPath.startsWith("react/")) return "vendor-react";
-              // Keep rc-* with antd in one chunk. Splitting rc-* into vendor-rc
-              // creates a circular chunk (vendor-rc ↔ vendor-antd) that breaks
-              // production with "Cannot access 'FastColor' before initialization".
-              if (pkgPath.startsWith("rc-")) return "vendor-antd";
-              if (pkgPath.startsWith("antd/")) return "vendor-antd";
-              if (pkgPath.startsWith("antd-style/")) return "vendor-antd";
-              if (pkgPath.startsWith("@ant-design/")) return "vendor-antd";
               if (pkgPath.startsWith("@xterm/")) return "vendor-xterm";
               // mermaid + deps are dynamically imported — skip manualChunks so
               // Vite generates async chunks automatically.
@@ -195,10 +188,10 @@ export default defineConfig(({ mode }) => {
             "assets/vendor-*.js",
             "assets/*.{css,woff2}",
           ],
-          // vendor-antd (incl. the ColorPicker color engine) exceeds the
-          // 2 MiB workbox default; raise the precache limit so it stays
+          // The entry chunk (app shell + inlined UI kit) exceeds the 2 MiB
+          // workbox default; raise the precache limit so it stays
           // offline-available instead of silently skipped.
-          maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+          maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           // FastAPI already serves the SPA fallback. A Workbox NavigationRoute
           // would Cache-First the old shell; use NetworkFirst below instead.
           navigateFallback: null,

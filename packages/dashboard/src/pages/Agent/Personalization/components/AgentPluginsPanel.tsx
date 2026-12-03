@@ -10,7 +10,7 @@ import {
   Segmented,
   Spin,
   Switch,
-} from "antd";
+} from "@/ui";
 import { Info, Settings2, Wrench } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -42,7 +42,7 @@ import {
   PLUGIN_GROUP_ORDER,
   isKnownPluginGroup,
 } from "../../../Admin/Plugins/pluginGroups";
-import { message } from "../../../../utils/antdMessage";
+import { message } from "../../../../utils/message";
 import { apiErrorMessage } from "../../../../utils/apiError";
 import pluginStyles from "../../../Admin/Plugins/index.module.less";
 import styles from "./AgentPluginsPanel.module.less";

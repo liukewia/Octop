@@ -22,8 +22,8 @@ import {
   Tabs,
   Tag,
   Typography,
-} from "antd";
-import type { TableColumnsType } from "antd";
+} from "@/ui";
+import type { TableColumnsType } from "@/ui";
 import { KeyRound, Plus, Terminal, Trash2, UserRoundCog } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -41,7 +41,7 @@ import {
 } from "../../../api/modules/memoryMcp";
 import { useAgent } from "../../../context/AgentContext";
 import { useServerTimezone } from "../../../hooks/useServerTimezone";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { copyText } from "../../../utils/copyText";
 import { formatServerIsoDateTime } from "../../../utils/formatMessageTime";
 import CodexModelSetup from "./CodexModelSetup";
@@ -587,7 +587,7 @@ export default function McpAccess() {
       dataIndex: "expert_ids",
       key: "expert_ids",
       render: (_: unknown, token) => {
-        const ids = token.expert_ids ?? [];
+        const ids: string[] = token.expert_ids ?? [];
         if (ids.length === 0) {
           return <Tag>{t("memory.mcp.allExperts", "不限")}</Tag>;
         }
@@ -987,7 +987,10 @@ export default function McpAccess() {
         />
       ) : null}
 
-      {!sharingSession || (canListTokens && loading && tokens.length === 0) ? (
+      {/* Skeleton is for the very first load only. Once a list exists, a
+          reload (space switch, retry) keeps the table mounted so rows are not
+          torn down and rebuilt; `loading` paints the overlay instead. */}
+      {!sharingSession || (canListTokens && loading && !tokenList) ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : canListTokens ? (
         <Table<MemoryMcpToken>

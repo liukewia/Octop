@@ -1,4 +1,4 @@
-import { Checkbox, Button } from "antd";
+import { Checkbox, Button } from "@/ui";
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

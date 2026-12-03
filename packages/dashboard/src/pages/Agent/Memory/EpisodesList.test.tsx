@@ -87,6 +87,6 @@ describe("<EpisodesList />", () => {
     api.listEpisodes.mockResolvedValue(listEpisodesResp([]));
     render(<EpisodesList agentId="ZYWZTD" />);
     await waitFor(() => expect(api.listEpisodes).toHaveBeenCalled());
-    expect(document.querySelector(".ant-empty-image")).not.toBeNull();
+    expect(document.querySelector('[data-slot="empty-image"]')).not.toBeNull();
   });
 });

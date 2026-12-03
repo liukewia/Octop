@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Drawer, Form, Input, Segmented, Select } from "antd";
+import { Button, Drawer, Form, Input, Segmented, Select } from "@/ui";
 import { Eye, Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

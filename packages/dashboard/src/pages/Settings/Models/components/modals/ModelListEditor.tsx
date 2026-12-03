@@ -5,7 +5,7 @@
  * Connectivity tests still hit the live provider endpoint.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { App, Button, Form, Input, Select, Switch, Tooltip } from "antd";
+import { App, Button, Form, Input, Select, Switch, Tooltip } from "@/ui";
 
 import {
   Check,
@@ -818,7 +818,7 @@ export function ModelListEditor({
                   <div
                     style={{
                       background:
-                        "var(--ant-color-fill-quaternary, rgba(0,0,0,0.02))",
+                        "var(--fn-bg-tertiary, rgba(0,0,0,0.02))",
                       borderRadius: 6,
                       padding: "12px 12px 4px",
                       marginBottom: 12,

@@ -1,8 +1,8 @@
 /**
  * editAtom — shared confirmation flow for replacing one memory's assertion.
  */
-import { Input, Modal, Typography } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Input, Modal, Typography } from "@/ui";
+import { message } from "@/utils/message";
 import i18n from "@/i18n";
 
 import {

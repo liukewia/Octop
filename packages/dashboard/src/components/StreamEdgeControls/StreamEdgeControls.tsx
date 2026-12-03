@@ -1,5 +1,5 @@
 import { Maximize2, SlidersHorizontal } from "lucide-react";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import cx from "classnames";
 
 import styles from "./StreamEdgeControls.module.less";

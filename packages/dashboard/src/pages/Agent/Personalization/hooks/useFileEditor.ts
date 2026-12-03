@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { copyText } from "@/utils/copyText";
 
 export interface FileEditorState {

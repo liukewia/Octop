@@ -445,14 +445,12 @@
 
 /* App uses ConfigProvider prefixCls="octop"; keep ant-* as fallback. */
 .contextUsagePopover {
-  :global(.ant-popover-inner),
   :global(.octop-popover-inner) {
     padding: 0;
     border-radius: 12px;
     background: var(--fn-bg-elevated, #1f1f1f);
   }
 
-  :global(.ant-popover-arrow)::before,
   :global(.octop-popover-arrow)::before {
     background: var(--fn-bg-elevated, #1f1f1f);
   }
@@ -778,11 +776,6 @@
   overflow: hidden;
   border: 1px solid var(--fn-border-secondary);
   line-height: 0;
-
-  :global(.ant-image) {
-    display: block;
-    line-height: 0;
-  }
 }
 
 .attachmentPreviewCard {

@@ -13,7 +13,7 @@ vi.mock("../../../api/request", () => ({
   request: vi.fn(),
 }));
 
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: {
     error: vi.fn(),
     success: vi.fn(),
@@ -26,6 +26,26 @@ import { request } from "../../../api/request";
 import RootDirSelect from "./RootDirSelect";
 
 const mockedRequest = vi.mocked(request);
+
+function treeNodes(tree: HTMLElement) {
+  return Array.from(tree.querySelectorAll<HTMLElement>('[role="treeitem"]'));
+}
+
+function nodeByText(tree: HTMLElement, text: string) {
+  const node = treeNodes(tree).find(
+    (n) => (n.textContent ?? "").trim() === text,
+  );
+  expect(node).toBeTruthy();
+  return node as HTMLElement;
+}
+
+function levelOf(node: HTMLElement) {
+  return Number(node.getAttribute("aria-level") ?? 1);
+}
+
+function expandNode(tree: HTMLElement, text: string) {
+  fireEvent.click(within(nodeByText(tree, text)).getByLabelText("Expand"));
+}
 
 describe("RootDirSelect expand nesting", () => {
   it("keeps loaded children indented under the expanded parent", async () => {
@@ -57,39 +77,23 @@ describe("RootDirSelect expand nesting", () => {
     );
 
     fireEvent.mouseDown(screen.getByRole("combobox"));
-    const dropdown = document.querySelector(
-      ".ant-select-dropdown",
-    ) as HTMLElement;
+    const dropdown = screen.getByRole("tree");
     expect(dropdown).toBeTruthy();
 
-    const rootSwitcher = dropdown.querySelector(".ant-select-tree-switcher");
-    expect(rootSwitcher).toBeTruthy();
-    fireEvent.click(rootSwitcher!);
+    expandNode(dropdown, "/");
 
     await waitFor(() => {
       expect(within(dropdown).getByText("Users")).toBeInTheDocument();
     });
 
-    const usersSwitcher = Array.from(
-      dropdown.querySelectorAll(".ant-select-tree-treenode"),
-    )
-      .find((n) => n.textContent?.includes("Users"))
-      ?.querySelector(".ant-select-tree-switcher");
-    expect(usersSwitcher).toBeTruthy();
-    fireEvent.click(usersSwitcher!);
+    expandNode(dropdown, "Users");
 
     await waitFor(() => {
       expect(within(dropdown).getByText("jubaoliang")).toBeInTheDocument();
     });
 
-    const childNode = Array.from(
-      dropdown.querySelectorAll(".ant-select-tree-treenode"),
-    ).find((n) => n.textContent?.includes("jubaoliang"));
-
-    const indentUnits =
-      childNode?.querySelectorAll(".ant-select-tree-indent-unit").length ?? 0;
-
-    expect(indentUnits).toBeGreaterThanOrEqual(2);
+    // `/` is level 1, `/Users` level 2, so its child must sit below that.
+    expect(levelOf(nodeByText(dropdown, "jubaoliang"))).toBeGreaterThanOrEqual(3);
   });
 
   it("does not hoist children to root level after expand", async () => {
@@ -121,34 +125,24 @@ describe("RootDirSelect expand nesting", () => {
     );
 
     fireEvent.mouseDown(screen.getByRole("combobox"));
-    const dropdown = document.querySelector(
-      ".ant-select-dropdown",
-    ) as HTMLElement;
+    const dropdown = screen.getByRole("tree");
 
-    fireEvent.click(dropdown.querySelector(".ant-select-tree-switcher")!);
+    expandNode(dropdown, "/");
     await waitFor(() => within(dropdown).getByText("Users"));
 
-    const usersNode = Array.from(
-      dropdown.querySelectorAll(".ant-select-tree-treenode"),
-    ).find((n) => n.textContent?.includes("Users"));
-    fireEvent.click(usersNode!.querySelector(".ant-select-tree-switcher")!);
-
+    expandNode(dropdown, "Users");
     await waitFor(() => within(dropdown).getByText("a"));
 
-    const treenodes = Array.from(
-      dropdown.querySelectorAll(".ant-select-tree-treenode"),
-    ).map((n) => ({
-      text: n.textContent,
-      level: n.querySelectorAll(".ant-select-tree-indent-unit").length,
+    const rows = treeNodes(dropdown).map((node) => ({
+      text: (node.textContent ?? "").trim(),
+      level: levelOf(node),
     }));
 
-    const rootLevel = treenodes.filter((n) => n.level === 0);
-    expect(rootLevel.some((n) => n.text?.includes("a"))).toBe(false);
-    expect(rootLevel.some((n) => n.text?.includes("b"))).toBe(false);
+    const rootLevel = rows.filter((row) => row.level === 1);
+    expect(rootLevel.some((row) => row.text === "a")).toBe(false);
+    expect(rootLevel.some((row) => row.text === "b")).toBe(false);
 
-    const a = treenodes.find((n) => n.text?.includes("a"));
-    const b = treenodes.find((n) => n.text?.includes("b"));
-    expect(a?.level).toBe(2);
-    expect(b?.level).toBe(2);
+    expect(rows.find((row) => row.text === "a")?.level).toBe(3);
+    expect(rows.find((row) => row.text === "b")?.level).toBe(3);
   });
 });

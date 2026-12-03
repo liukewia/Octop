@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Button, Card, Select, Skeleton } from "antd";
+import { Alert, Button, Card, Select, Skeleton } from "@/ui";
 import { Cpu, ScrollText } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   memoryDashboardApi,
   type GlobalMemoryDefaults,

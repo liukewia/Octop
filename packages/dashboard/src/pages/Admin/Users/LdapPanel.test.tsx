@@ -24,7 +24,7 @@ vi.mock("../../../api/modules/sso", () => ({
   },
 }));
 
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: { error: vi.fn(), success: vi.fn(), warning: vi.fn() },
 }));
 

@@ -1,4 +1,4 @@
-import { Button, Result } from "antd";
+import { Button, Result } from "@/ui";
 import { useTranslation } from "react-i18next";
 import { OctopEmptyMascot } from "../EmptyState";
 import styles from "./BootOfflinePanel.module.less";

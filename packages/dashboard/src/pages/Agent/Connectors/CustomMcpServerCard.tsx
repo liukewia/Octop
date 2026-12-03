@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Alert, App, Button, Input, Select, Switch, Typography } from "antd";
+import { Alert, App, Button, Input, Select, Switch, Typography } from "@/ui";
 import {
   Activity,
   Cable,

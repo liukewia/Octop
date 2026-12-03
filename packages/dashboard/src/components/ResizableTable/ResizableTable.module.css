@@ -26,7 +26,7 @@
   inset-inline-end: 3px;
   height: 60%;
   width: 2px;
-  background-color: var(--ant-color-border, rgba(0, 0, 0, 0.12));
+  background-color: var(--fn-border, rgba(0, 0, 0, 0.12));
   opacity: 0;
   transition: opacity 0.15s ease;
   content: "";

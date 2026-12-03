@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Alert, App, Button, Empty, Form, Switch } from "antd";
+import { Alert, App, Button, Empty, Form, Switch } from "@/ui";
 
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";

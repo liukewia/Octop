@@ -61,8 +61,7 @@
 
 @container workspace-embed (max-width: 520px) {
   .drawerTitleActions {
-    :global(.octop-btn),
-    :global(.ant-btn) {
+    :global(.octop-btn) {
       /* Icon-only: the labels otherwise run under the dock edge. */
       font-size: 0;
       gap: 0;
@@ -100,8 +99,7 @@
 .drawerTitleActions {
   flex-shrink: 0;
 
-  :global(.octop-btn),
-  :global(.ant-btn) {
+  :global(.octop-btn) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -115,8 +113,7 @@
   }
 
   .drawerTitleActions {
-    :global(.octop-btn),
-    :global(.ant-btn) {
+    :global(.octop-btn) {
       min-width: 32px;
       padding-inline: 8px;
     }
@@ -224,10 +221,6 @@
   &:hover {
     color: var(--fn-text-secondary);
   }
-}
-
-:global(.ant-tree-treenode:hover) .treeNodeMenu {
-  opacity: 1;
 }
 
 @media (max-width: 767px) {

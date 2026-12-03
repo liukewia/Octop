@@ -10,7 +10,7 @@
  */
 
 import { useMemo, useState } from "react";
-import { Empty, Tabs } from "antd";
+import { Empty, Tabs } from "@/ui";
 import { useTranslation } from "react-i18next";
 import InstalledSkillsTab from "./InstalledSkillsTab";
 import SkillPackagesTab from "./SkillPackagesTab";

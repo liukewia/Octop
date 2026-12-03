@@ -1,0 +1,1413 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import {
+  Fragment,
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import dayjs, { type Dayjs } from "dayjs";
+import { CalendarIcon, Check, ChevronLeft, ChevronRight } from "lucide-react";
+
+import { cn } from "../lib/utils";
+import { Portal, useDismiss, useFloating } from "../lib/floating";
+import { XIcon } from "./icons";
+
+/* --------------------------------- Switch ---------------------------------- */
+
+export function Switch({
+  checked,
+  defaultChecked,
+  onChange,
+  onClick,
+  disabled,
+  loading,
+  size = "default",
+  checkedChildren,
+  unCheckedChildren,
+  className,
+  style,
+  ...rest
+}: {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onChange?: (checked: boolean, event: React.MouseEvent) => void;
+  onClick?: (checked: boolean, event: React.MouseEvent) => void;
+  disabled?: boolean;
+  loading?: boolean;
+  size?: "default" | "small";
+  checkedChildren?: ReactNode;
+  unCheckedChildren?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}) {
+  const [inner, setInner] = useState(Boolean(defaultChecked));
+  const value = checked ?? inner;
+  const height = size === "small" ? 16 : 20;
+  const width = size === "small" ? 28 : 36;
+  const knob = height - 4;
+
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={value}
+      disabled={disabled || loading}
+      onClick={(event) => {
+        if (checked === undefined) setInner(!value);
+        onChange?.(!value, event);
+        onClick?.(!value, event);
+      }}
+      className={cn(
+        "relative inline-flex shrink-0 cursor-pointer items-center rounded-full transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50",
+        value ? "bg-primary" : "bg-muted-foreground/30",
+        className,
+      )}
+      style={{ width, height, ...style }}
+      {...rest}
+    >
+      <span
+        className={cn(
+          "absolute left-0.5 flex items-center justify-center rounded-full bg-white shadow-sm transition-transform",
+          value && "translate-x-[calc(100%-2px)]",
+        )}
+        style={{ width: knob, height: knob }}
+      >
+        {loading ? (
+          <span className="size-2 animate-spin rounded-full border border-current border-t-transparent" />
+        ) : null}
+      </span>
+      {checkedChildren || unCheckedChildren ? (
+        <span
+          className={cn(
+            "pointer-events-none absolute inset-0 flex items-center px-1 text-[10px] font-medium leading-none",
+            value
+              ? "justify-start pl-1.5 text-primary-foreground"
+              : "justify-end pr-1.5 text-foreground/60",
+          )}
+        >
+          {value ? checkedChildren : unCheckedChildren}
+        </span>
+      ) : null}
+    </button>
+  );
+}
+
+/* -------------------------------- Checkbox --------------------------------- */
+
+interface CheckboxGroupCtx {
+  values: Array<string | number>;
+  disabled?: boolean;
+  toggle: (key: string | number, checked: boolean) => void;
+}
+
+const CheckboxCtx = createContext<CheckboxGroupCtx | null>(null);
+
+export interface CheckboxProps {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  indeterminate?: boolean;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
+  disabled?: boolean;
+  children?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  value?: string | number;
+  name?: string;
+  [key: string]: any;
+}
+
+export function Checkbox({
+  checked,
+  defaultChecked,
+  indeterminate,
+  onChange,
+  onClick,
+  disabled,
+  children,
+  className,
+  style,
+  value: ownValue,
+  ...rest
+}: CheckboxProps) {
+  const ctx = useContext(CheckboxCtx);
+  const [inner, setInner] = useState(Boolean(defaultChecked));
+  const fromCtx =
+    ctx && ownValue !== undefined ? ctx.values.includes(ownValue) : undefined;
+  const value = checked ?? fromCtx ?? inner;
+  const isDisabled = disabled || ctx?.disabled;
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (ref.current)
+      ref.current.indeterminate = Boolean(indeterminate) && !value;
+  }, [indeterminate, value]);
+
+  return (
+    <label
+      onClick={onClick}
+      data-slot="checkbox"
+      className={cn(
+        "inline-flex cursor-pointer items-center gap-2 text-[13px] text-foreground/85",
+        isDisabled && "cursor-not-allowed opacity-55",
+        className,
+      )}
+      style={style}
+    >
+      <span className="relative flex size-4 shrink-0 items-center justify-center">
+        <input
+          ref={ref}
+          type="checkbox"
+          className="peer size-4 cursor-pointer appearance-none rounded-[4px] border border-input bg-background transition-colors checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary disabled:cursor-not-allowed"
+          checked={value}
+          disabled={isDisabled}
+          onChange={(event) => {
+            if (ctx && ownValue !== undefined)
+              ctx.toggle(ownValue, event.target.checked);
+            else if (checked === undefined) setInner(event.target.checked);
+            onChange?.(event);
+          }}
+          {...rest}
+        />
+        {value ? (
+          <Check
+            className="pointer-events-none absolute size-3 text-primary-foreground"
+            strokeWidth={3}
+          />
+        ) : null}
+        {!value && indeterminate ? (
+          <span className="pointer-events-none absolute h-0.5 w-2 rounded bg-primary-foreground" />
+        ) : null}
+      </span>
+      {children ? <span className="min-w-0 text-left">{children}</span> : null}
+    </label>
+  );
+}
+
+Checkbox.Group = function CheckboxGroup({
+  value,
+  defaultValue,
+  onChange,
+  options,
+  disabled,
+  className,
+  style,
+  children,
+}: {
+  value?: Array<string | number>;
+  defaultValue?: Array<string | number>;
+  onChange?: (values: any[]) => void;
+  options?: Array<
+    | { label?: ReactNode; value?: string | number; disabled?: boolean }
+    | string
+    | number
+  >;
+  disabled?: boolean;
+  className?: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+  [key: string]: any;
+}) {
+  const [inner, setInner] = useState<Array<string | number>>(
+    defaultValue ?? [],
+  );
+  const current = value ?? inner;
+
+  const toggle = (key: string | number, checked: boolean) => {
+    const next = checked
+      ? [...current, key]
+      : current.filter((item) => item !== key);
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+  };
+
+  const ctx: CheckboxGroupCtx = { values: current, disabled, toggle };
+
+  return (
+    <CheckboxCtx.Provider value={ctx}>
+      <div
+        className={cn("flex flex-wrap items-center gap-x-4 gap-y-2", className)}
+        style={style}
+      >
+        {options
+          ? options.map((option) => {
+              const item =
+                typeof option === "object" && option !== null
+                  ? option
+                  : { label: String(option), value: option };
+              return (
+                <Checkbox
+                  key={String(item.value)}
+                  value={item.value as string | number}
+                  disabled={disabled || item.disabled}
+                >
+                  {item.label}
+                </Checkbox>
+              );
+            })
+          : children}
+      </div>
+    </CheckboxCtx.Provider>
+  );
+};
+
+/* ---------------------------------- Radio ---------------------------------- */
+
+interface RadioGroupCtx {
+  value?: string | number;
+  disabled?: boolean;
+  name?: string;
+  optionType: "default" | "button";
+  buttonStyle: "outline" | "solid";
+  select: (next: string | number) => void;
+}
+
+const RadioCtx = createContext<RadioGroupCtx | null>(null);
+
+export interface RadioProps {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
+  disabled?: boolean;
+  children?: ReactNode;
+  value?: string | number;
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}
+
+export function Radio({
+  checked,
+  defaultChecked,
+  onChange,
+  onClick,
+  disabled,
+  children,
+  className,
+  style,
+  value: ownValue,
+  ...rest
+}: RadioProps) {
+  const ctx = useContext(RadioCtx);
+  const [inner, setInner] = useState(Boolean(defaultChecked));
+  const fromCtx =
+    ctx && ownValue !== undefined ? ctx.value === ownValue : undefined;
+  const value = checked ?? fromCtx ?? inner;
+  const isDisabled = disabled || ctx?.disabled;
+
+  return (
+    <label
+      onClick={onClick}
+      data-slot="radio"
+      className={cn(
+        "inline-flex cursor-pointer items-center gap-2 text-[13px] text-foreground/85",
+        isDisabled && "cursor-not-allowed opacity-55",
+        className,
+      )}
+      style={style}
+    >
+      <input
+        type="radio"
+        name={ctx?.name}
+        className="peer size-4 cursor-pointer appearance-none rounded-full border border-input bg-background transition-colors checked:border-[5px] checked:border-primary disabled:cursor-not-allowed"
+        checked={value}
+        disabled={isDisabled}
+        onChange={(event) => {
+          if (ctx && ownValue !== undefined) ctx.select(ownValue);
+          else if (checked === undefined) setInner(event.target.checked);
+          onChange?.(event);
+        }}
+        {...rest}
+      />
+      {children ? <span className="min-w-0 text-left">{children}</span> : null}
+    </label>
+  );
+}
+
+Radio.Group = function RadioGroup({
+  value,
+  defaultValue,
+  onChange,
+  options,
+  disabled,
+  optionType = "default",
+  buttonStyle = "outline",
+  name,
+  className,
+  style,
+  children,
+}: {
+  value?: string | number;
+  defaultValue?: string | number;
+  onChange?: (event: { target: { value: any } } & Record<string, any>) => void;
+  options?: Array<
+    | { label?: ReactNode; value?: string | number; disabled?: boolean }
+    | string
+    | number
+  >;
+  disabled?: boolean;
+  optionType?: "default" | "button";
+  buttonStyle?: "outline" | "solid";
+  name?: string;
+  className?: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+  [key: string]: any;
+}) {
+  const [inner, setInner] = useState(defaultValue);
+  const current = value ?? inner;
+
+  const select = (next: string | number) => {
+    if (value === undefined) setInner(next);
+    onChange?.({ target: { value: next } });
+  };
+
+  const ctx: RadioGroupCtx = {
+    value: current,
+    disabled,
+    name,
+    optionType,
+    buttonStyle,
+    select,
+  };
+
+  return (
+    <RadioCtx.Provider value={ctx}>
+      <div
+        className={cn(
+          optionType === "button"
+            ? "inline-flex overflow-hidden rounded-md border border-input p-0.5"
+            : "flex flex-wrap items-center gap-x-4 gap-y-2",
+          className,
+        )}
+        style={style}
+      >
+        {options
+          ? options.map((option) => {
+              const item =
+                typeof option === "object" && option !== null
+                  ? option
+                  : { label: String(option), value: option };
+              return optionType === "button" ? (
+                <Radio.Button
+                  key={String(item.value)}
+                  value={item.value as string | number}
+                  disabled={disabled || item.disabled}
+                >
+                  {item.label}
+                </Radio.Button>
+              ) : (
+                <Radio
+                  key={String(item.value)}
+                  value={item.value as string | number}
+                  disabled={disabled || item.disabled}
+                >
+                  {item.label}
+                </Radio>
+              );
+            })
+          : children}
+      </div>
+    </RadioCtx.Provider>
+  );
+};
+
+Radio.Button = function RadioButton({
+  value: ownValue,
+  disabled,
+  children,
+  className,
+  style,
+}: {
+  value?: string | number;
+  disabled?: boolean;
+  children?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}) {
+  const ctx = useContext(RadioCtx);
+  const active = ctx ? ctx.value === ownValue : false;
+  const isDisabled = disabled || ctx?.disabled;
+  const solid = ctx?.buttonStyle === "solid";
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={active}
+      disabled={isDisabled}
+      onClick={() => {
+        if (ownValue !== undefined) ctx?.select(ownValue);
+      }}
+      className={cn(
+        "rounded-[5px] px-2.5 py-1 text-[12px] font-medium transition-colors",
+        active
+          ? solid
+            ? "bg-primary text-primary-foreground"
+            : "bg-accent text-foreground"
+          : "text-muted-foreground hover:text-foreground",
+        isDisabled && "pointer-events-none opacity-50",
+        className,
+      )}
+      style={style}
+    >
+      {children}
+    </button>
+  );
+};
+
+/* ---------------------------------- Slider --------------------------------- */
+
+export function Slider({
+  value,
+  defaultValue,
+  onChange,
+  onChangeComplete,
+  min = 0,
+  max = 100,
+  step = 1,
+  marks,
+  disabled,
+  range,
+  className,
+  style,
+  tooltip,
+  ...rest
+}: {
+  value?: number | number[];
+  defaultValue?: number | number[];
+  onChange?: (value: number | number[]) => void;
+  onChangeComplete?: (value: number | number[]) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  marks?: Record<string | number, ReactNode>;
+  disabled?: boolean;
+  range?: boolean;
+  className?: string;
+  style?: CSSProperties;
+  tooltip?: { formatter?: (value?: number) => ReactNode };
+  [key: string]: any;
+}) {
+  const initial = defaultValue ?? (range ? [min, max] : min);
+  const [inner, setInner] = useState<number | number[]>(initial);
+  const current = value ?? inner;
+  const values = Array.isArray(current) ? current : [current];
+  const percent = (v: number) => ((v - min) / Math.max(1, max - min)) * 100;
+  const railRef = useRef<HTMLDivElement>(null);
+  void tooltip;
+
+  const commit = (next: number | number[], done = false) => {
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+    if (done) onChangeComplete?.(next);
+  };
+
+  const startDrag = (index: number) => (event: React.PointerEvent) => {
+    if (disabled) return;
+    event.preventDefault();
+    const rail = railRef.current;
+    if (!rail) return;
+    const rect = rail.getBoundingClientRect();
+    const move = (clientX: number, done = false) => {
+      const ratio = Math.min(
+        1,
+        Math.max(0, (clientX - rect.left) / rect.width),
+      );
+      const raw = min + ratio * (max - min);
+      const snapped = Math.round(raw / step) * step;
+      const next = [...(Array.isArray(current) ? current : [current])];
+      next[index] = Math.min(max, Math.max(min, Number(snapped.toFixed(6))));
+      commit(range ? next.sort((a, b) => a - b) : next[0], done);
+    };
+    const onMove = (e: PointerEvent) => move(e.clientX);
+    const onUp = (e: PointerEvent) => {
+      move(e.clientX, true);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
+
+  const markEntries = Object.entries(marks ?? {}).map(([key, label]) => ({
+    value: Number(key),
+    label,
+  }));
+
+  return (
+    <div
+      className={cn("w-full py-3", disabled && "opacity-55", className)}
+      style={style}
+      {...rest}
+    >
+      <div ref={railRef} className="relative mx-1.5 h-1 rounded-full bg-border">
+        {range ? (
+          <span
+            className="absolute h-1 rounded-full bg-primary"
+            style={{
+              left: `${percent(values[0])}%`,
+              right: `${100 - percent(values[1])}%`,
+            }}
+          />
+        ) : (
+          <span
+            className="absolute left-0 h-1 rounded-full bg-primary"
+            style={{ width: `${percent(values[0])}%` }}
+          />
+        )}
+        {values.map((v, index) => (
+          <button
+            key={index}
+            type="button"
+            role="slider"
+            aria-valuenow={v}
+            aria-valuemin={min}
+            aria-valuemax={max}
+            disabled={disabled}
+            onPointerDown={startDrag(index)}
+            className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full border-2 border-primary bg-background shadow-sm transition-transform hover:scale-110 active:cursor-grabbing"
+            style={{ left: `${percent(v)}%` }}
+          />
+        ))}
+      </div>
+      {markEntries.length > 0 ? (
+        <div className="relative mt-2 h-4">
+          {markEntries.map((entry) => (
+            <span
+              key={entry.value}
+              className="absolute -translate-x-1/2 whitespace-nowrap text-[11px] text-muted-foreground"
+              style={{ left: `${percent(entry.value)}%` }}
+            >
+              {entry.label}
+            </span>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/* ------------------------------- ColorPicker ------------------------------- */
+
+interface AggregationColor {
+  toHexString: () => string;
+  toRgbString?: () => string;
+  setAlpha?: (alpha: number) => AggregationColor;
+  isEmpty?: () => boolean;
+}
+
+function makeColor(hex: string): AggregationColor {
+  return {
+    toHexString: () => hex,
+    toRgbString: () => hex,
+    isEmpty: () => !hex,
+  };
+}
+
+const colorPresets = [
+  "#000000",
+  "#e11d48",
+  "#f97316",
+  "#f59e0b",
+  "#16a34a",
+  "#0d9488",
+  "#0ea5e9",
+  "#4f46e5",
+  "#7c3aed",
+  "#db2777",
+];
+
+export function ColorPicker({
+  value,
+  defaultValue,
+  onChange,
+  onChangeComplete,
+  children,
+  disabled,
+  disabledAlpha,
+  presets = [],
+  showText,
+  className,
+  style,
+  ...rest
+}: {
+  value?: string | AggregationColor;
+  defaultValue?: string;
+  onChange?: (value: AggregationColor, hex: string) => void;
+  onChangeComplete?: (value: AggregationColor) => void;
+  children?: ReactNode;
+  disabled?: boolean;
+  disabledAlpha?: boolean;
+  presets?: Array<{ label?: ReactNode; colors?: string[] }>;
+  showText?: boolean | ((color: AggregationColor) => ReactNode);
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}) {
+  void disabledAlpha;
+  const toHex = (input: string | AggregationColor | undefined) =>
+    typeof input === "string" ? input : input?.toHexString?.() ?? "#000000";
+  const [inner, setInner] = useState(defaultValue ?? "#000000");
+  const current = value === undefined ? inner : toHex(value);
+  const [open, setOpen] = useState(false);
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const { surfaceRef, style: popupStyle } = useFloating(anchorRef, open, {
+    placement: "bottom",
+    offset: 6,
+    alignEnd: true,
+    minWidth: 216,
+  });
+  useDismiss([anchorRef, surfaceRef], () => setOpen(false), open);
+
+  const update = (hex: string, done = false) => {
+    if (value === undefined) setInner(hex);
+    onChange?.(makeColor(hex), hex);
+    if (done) onChangeComplete?.(makeColor(hex));
+  };
+
+  const swatches = presets.flatMap((preset) => preset.colors ?? []);
+
+  return (
+    <>
+      <span
+        ref={anchorRef}
+        onClick={() => !disabled && setOpen(!open)}
+        className={cn(
+          "inline-flex cursor-pointer items-center gap-1.5",
+          disabled && "cursor-not-allowed opacity-55",
+          className,
+        )}
+        style={style}
+        {...rest}
+      >
+        {children ?? (
+          <>
+            <span
+              className="inline-block size-5 rounded-[4px] border border-border"
+              style={{ background: current }}
+            />
+            {showText ? (
+              <span className="text-[12px] text-foreground/75">{current}</span>
+            ) : null}
+          </>
+        )}
+      </span>
+      {open ? (
+        <Portal>
+          <div
+            ref={surfaceRef}
+            style={popupStyle}
+            className="rounded-lg border border-border bg-popover p-2.5 shadow-lg animate-in"
+          >
+            <div className="flex items-center gap-2">
+              <input
+                type="color"
+                value={current}
+                onChange={(event) => update(event.target.value)}
+                className="size-8 cursor-pointer rounded border border-border bg-transparent p-0"
+              />
+              <input
+                value={current}
+                onChange={(event) => update(event.target.value)}
+                className="h-7 min-w-0 flex-1 rounded-md border border-input bg-background px-2 font-mono text-[12px] outline-none focus-visible:border-ring"
+              />
+            </div>
+            {swatches.length > 0 ? (
+              <div className="mt-2 grid grid-cols-8 gap-1.5">
+                {swatches.map((color) => (
+                  <button
+                    key={color}
+                    type="button"
+                    aria-label={color}
+                    onClick={() => update(color, true)}
+                    className={cn(
+                      "size-4 rounded-[4px] border transition-transform hover:scale-110",
+                      color.toLowerCase() === current.toLowerCase()
+                        ? "border-foreground"
+                        : "border-transparent",
+                    )}
+                    style={{ background: color }}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-2 grid grid-cols-10 gap-1.5">
+                {colorPresets.map((color) => (
+                  <button
+                    key={color}
+                    type="button"
+                    aria-label={color}
+                    onClick={() => update(color, true)}
+                    className="size-4 rounded-[4px] border border-transparent transition-transform hover:scale-110"
+                    style={{ background: color }}
+                  />
+                ))}
+              </div>
+            )}
+            <div className="mt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  update(current, true);
+                  setOpen(false);
+                }}
+                className="rounded-md border border-input px-2 py-1 text-[12px] text-foreground/80 hover:bg-accent"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </Portal>
+      ) : null}
+    </>
+  );
+}
+
+/* -------------------------------- DatePicker ------------------------------- */
+
+function toDayjs(input: unknown): Dayjs | null {
+  if (!input) return null;
+  if (dayjs.isDayjs(input)) return input as Dayjs;
+  const parsed = dayjs(input as string);
+  return parsed.isValid() ? parsed : null;
+}
+
+const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+
+function CalendarPanel({
+  value,
+  onSelect,
+  allowClear,
+  onClear,
+}: {
+  value: Dayjs | null;
+  onSelect: (date: Dayjs) => void;
+  allowClear?: boolean;
+  onClear: () => void;
+}) {
+  const [view, setView] = useState(() => (value ?? dayjs()).startOf("month"));
+  useEffect(() => {
+    if (value) setView(value.startOf("month"));
+  }, [value]);
+  const start = view.startOf("month");
+  const startWeekday = start.day();
+  const daysInMonth = view.daysInMonth();
+  const cells: Array<number | null> = [
+    ...Array.from({ length: startWeekday }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, index) => index + 1),
+  ];
+  while (cells.length % 7 !== 0) cells.push(null);
+
+  return (
+    <div className="w-[248px] p-2">
+      <div className="mb-1 flex items-center justify-between">
+        <button
+          type="button"
+          aria-label="Previous month"
+          onClick={() => setView(view.subtract(1, "month"))}
+          className="flex size-6 items-center justify-center rounded hover:bg-accent"
+        >
+          <ChevronLeft className="size-3.5" />
+        </button>
+        <div className="text-[12px] font-medium text-foreground">
+          {view.format("YYYY MMM")}
+        </div>
+        <button
+          type="button"
+          aria-label="Next month"
+          onClick={() => setView(view.add(1, "month"))}
+          className="flex size-6 items-center justify-center rounded hover:bg-accent"
+        >
+          <ChevronRight className="size-3.5" />
+        </button>
+      </div>
+      <div className="grid grid-cols-7">
+        {WEEKDAYS.map((day) => (
+          <div
+            key={day}
+            className="py-1 text-center text-[10px] text-muted-foreground"
+          >
+            {day}
+          </div>
+        ))}
+        {cells.map((day, index) => {
+          if (day === null) return <div key={`empty-${index}`} />;
+          const date = view.date(day);
+          const selected = value?.isSame(date, "day");
+          const today = date.isSame(dayjs(), "day");
+          return (
+            <button
+              key={day}
+              type="button"
+              onClick={() => onSelect(date)}
+              className={cn(
+                "mx-auto flex size-7 items-center justify-center rounded-[5px] text-[12px] transition-colors hover:bg-accent",
+                selected &&
+                  "bg-primary text-primary-foreground hover:bg-primary/90",
+                !selected && today && "text-primary font-semibold",
+              )}
+            >
+              {day}
+            </button>
+          );
+        })}
+      </div>
+      {allowClear ? (
+        <div className="mt-1 flex justify-end border-t border-border pt-1">
+          <button
+            type="button"
+            onClick={onClear}
+            className="text-[11px] text-muted-foreground hover:text-foreground"
+          >
+            Clear
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function DatePicker({
+  value,
+  defaultValue,
+  onChange,
+  format = "YYYY-MM-DD",
+  showTime,
+  placeholder = "Select date",
+  disabled,
+  allowClear = true,
+  picker: _picker,
+  disabledDate,
+  size = "middle",
+  status,
+  className,
+  style,
+  ...rest
+}: {
+  value?: unknown;
+  defaultValue?: unknown;
+  onChange?: (date: Dayjs | null, dateString: string) => void;
+  format?: string;
+  showTime?: boolean | Record<string, unknown>;
+  placeholder?: string;
+  disabled?: boolean;
+  allowClear?: boolean;
+  picker?: string;
+  disabledDate?: (date: Dayjs) => boolean;
+  size?: "small" | "middle" | "large";
+  status?: "error" | "warning";
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}) {
+  const [inner, setInner] = useState<Dayjs | null>(() => toDayjs(defaultValue));
+  const current = value !== undefined ? toDayjs(value) : inner;
+  const [open, setOpen] = useState(false);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const { surfaceRef, style: popupStyle } = useFloating(anchorRef, open, {
+    placement: "bottom",
+    offset: 4,
+    minWidth: 250,
+  });
+  useDismiss([anchorRef, surfaceRef], () => setOpen(false), open);
+  const realFormat = showTime === true ? `${format} HH:mm:ss` : format;
+
+  const pick = (date: Dayjs) => {
+    if (disabledDate?.(date)) return;
+    setInner(date);
+    onChange?.(date, date.format(realFormat));
+    if (!showTime) setOpen(false);
+  };
+
+  return (
+    <div className={cn("relative w-full", className)} style={style} {...rest}>
+      <div
+        ref={anchorRef}
+        onClick={() => !disabled && setOpen(!open)}
+        className={cn(
+          "flex w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-background px-2.5 shadow-xs transition-colors",
+          size === "small" ? "h-7" : size === "large" ? "h-10" : "h-8",
+          open && "border-ring ring-[3px] ring-ring/20",
+          status === "error" && "border-destructive",
+          disabled && "cursor-not-allowed opacity-55",
+        )}
+      >
+        <input
+          readOnly
+          value={current ? current.format(realFormat) : ""}
+          placeholder={placeholder}
+          className="min-w-0 flex-1 cursor-pointer border-0 bg-transparent p-0 text-[13px] outline-none placeholder:text-muted-foreground/70"
+        />
+        {allowClear && current ? (
+          <button
+            type="button"
+            aria-label="clear"
+            onClick={(event) => {
+              event.stopPropagation();
+              setInner(null);
+              onChange?.(null, "");
+            }}
+            className="text-muted-foreground hover:text-foreground"
+          >
+            <XIcon className="size-3.5" />
+          </button>
+        ) : (
+          <CalendarIcon className="size-3.5 shrink-0 text-muted-foreground" />
+        )}
+      </div>
+      {open ? (
+        <Portal>
+          <div
+            ref={surfaceRef}
+            style={popupStyle}
+            className="rounded-lg border border-border bg-popover shadow-lg animate-in"
+          >
+            <CalendarPanel
+              value={current}
+              allowClear={allowClear}
+              onSelect={pick}
+              onClear={() => {
+                setInner(null);
+                onChange?.(null, "");
+                setOpen(false);
+              }}
+            />
+          </div>
+        </Portal>
+      ) : null}
+    </div>
+  );
+}
+
+function RangePicker({
+  value,
+  defaultValue,
+  onChange,
+  format = "YYYY-MM-DD",
+  placeholder = ["Start date", "End date"],
+  disabled,
+  allowClear = true,
+  disabledDate,
+  size = "middle",
+  status,
+  className,
+  style,
+  ...rest
+}: {
+  value?: unknown;
+  defaultValue?: unknown;
+  onChange?: (
+    dates: Array<Dayjs | null> | null,
+    dateStrings: [string, string],
+  ) => void;
+  format?: string;
+  placeholder?: [string, string] | string;
+  disabled?: boolean;
+  allowClear?: boolean;
+  disabledDate?: (date: Dayjs) => boolean;
+  size?: "small" | "middle" | "large";
+  status?: "error" | "warning";
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}) {
+  const readPair = (input: unknown): [Dayjs | null, Dayjs | null] => {
+    if (!Array.isArray(input) || input.length === 0) return [null, null];
+    return [toDayjs(input[0]), toDayjs(input[1])];
+  };
+  const [inner, setInner] = useState<[Dayjs | null, Dayjs | null]>(() =>
+    readPair(defaultValue),
+  );
+  const current = value !== undefined ? readPair(value) : inner;
+  const [startPlaceholder, endPlaceholder] = Array.isArray(placeholder)
+    ? placeholder
+    : [placeholder, placeholder];
+
+  const emit = (next: [Dayjs | null, Dayjs | null]) => {
+    if (value === undefined) setInner(next);
+    onChange?.(next[0] || next[1] ? next : null, [
+      next[0]?.format(format) ?? "",
+      next[1]?.format(format) ?? "",
+    ]);
+  };
+
+  const update = (index: 0 | 1, raw: string) => {
+    const parsed = raw ? toDayjs(raw) : null;
+    if (parsed && disabledDate?.(parsed)) return;
+    const next: [Dayjs | null, Dayjs | null] = [current[0], current[1]];
+    next[index] = parsed;
+    emit(next);
+  };
+
+  const height = size === "small" ? "h-7" : size === "large" ? "h-9" : "h-8";
+
+  return (
+    <div
+      className={cn(
+        "flex w-full items-center gap-1.5 rounded-md border bg-background px-2 transition-colors",
+        height,
+        status === "error" && "border-destructive",
+        status === "warning" && "border-[var(--fn-color-warning)]",
+        !status &&
+          "border-input focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/20",
+        disabled && "cursor-not-allowed opacity-55",
+        className,
+      )}
+      style={style}
+      {...rest}
+    >
+      {[startPlaceholder, endPlaceholder].map((hint, index) => {
+        const part = current[index];
+        return (
+          <Fragment key={index}>
+            {index === 1 ? (
+              <span className="shrink-0 text-[12px] text-muted-foreground">
+                ~
+              </span>
+            ) : null}
+            <span className="relative flex min-w-0 flex-1 items-center">
+              {/* A native date input cannot take a placeholder, so the hint is
+                  painted on top and swapped out as soon as the field has text. */}
+              <input
+                type="date"
+                disabled={disabled}
+                aria-label={hint}
+                value={part ? part.format("YYYY-MM-DD") : ""}
+                onChange={(event) => update(index as 0 | 1, event.target.value)}
+                className={cn(
+                  "peer w-full min-w-0 border-0 bg-transparent p-0 text-[13px] outline-none disabled:cursor-not-allowed",
+                  // The native picker glyph renders as a heavy black box on
+                  // macOS; tone it down to match the lucide icon used by the
+                  // single DatePicker.
+                  "[&::-webkit-calendar-picker-indicator]:size-3.5 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-45 [&::-webkit-calendar-picker-indicator]:transition-opacity hover:[&::-webkit-calendar-picker-indicator]:opacity-80",
+                  part
+                    ? "text-foreground"
+                    : "text-transparent focus:text-foreground",
+                )}
+              />
+              {!part ? (
+                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-[13px] text-muted-foreground peer-focus:opacity-0">
+                  {hint}
+                </span>
+              ) : null}
+            </span>
+          </Fragment>
+        );
+      })}
+      {allowClear && (current[0] || current[1]) && !disabled ? (
+        <button
+          type="button"
+          aria-label="Clear range"
+          onClick={() => emit([null, null])}
+          className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <XIcon className="size-3.5" />
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+DatePicker.RangePicker = RangePicker;
+
+/* -------------------------------- TimePicker ------------------------------- */
+
+export function TimePicker({
+  value,
+  defaultValue,
+  onChange,
+  format = "HH:mm:ss",
+  placeholder = "Select time",
+  disabled,
+  className,
+  style,
+  ...rest
+}: {
+  value?: unknown;
+  defaultValue?: unknown;
+  onChange?: (time: Dayjs | null, timeString: string) => void;
+  format?: string;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}) {
+  const [inner, setInner] = useState<Dayjs | null>(() => toDayjs(defaultValue));
+  const current = value !== undefined ? toDayjs(value) : inner;
+  return (
+    <input
+      type="time"
+      step={format.includes("ss") ? 1 : undefined}
+      disabled={disabled}
+      value={current ? current.format("HH:mm:ss") : ""}
+      placeholder={placeholder}
+      onChange={(event) => {
+        const next = event.target.value
+          ? dayjs(`2000-01-01T${event.target.value}`)
+          : null;
+        setInner(next);
+        onChange?.(next, next ? next.format(format) : "");
+      }}
+      className={cn(
+        "h-8 w-full rounded-md border border-input bg-background px-2.5 text-[13px] text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/20 disabled:opacity-55",
+        className,
+      )}
+      style={style}
+      {...rest}
+    />
+  );
+}
+
+/* --------------------------------- Upload ---------------------------------- */
+
+export interface UploadFile {
+  uid: string;
+  name: string;
+  size?: number;
+  status?: "uploading" | "done" | "error" | "removed";
+  percent?: number;
+  originFileObj?: File;
+  [key: string]: any;
+}
+
+export function Upload({
+  children,
+  accept,
+  multiple,
+  disabled,
+  maxCount,
+  beforeUpload,
+  onChange,
+  showUploadList = true,
+  fileList,
+  onRemove,
+  className,
+  style,
+  ...rest
+}: {
+  children?: ReactNode;
+  accept?: string;
+  multiple?: boolean;
+  disabled?: boolean;
+  maxCount?: number;
+  beforeUpload?: (
+    file: File,
+    fileList: File[],
+  ) => boolean | Promise<unknown> | unknown;
+  onChange?: (info: { file: UploadFile; fileList: UploadFile[] }) => void;
+  showUploadList?: boolean | { showRemoveIcon?: boolean };
+  fileList?: UploadFile[];
+  onRemove?: (file: UploadFile) => void;
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [innerList, setInnerList] = useState<UploadFile[]>([]);
+  const list = fileList ?? innerList;
+
+  const handleFiles = async (files: File[]) => {
+    const next = [...list];
+    for (const file of files) {
+      const item: UploadFile = {
+        uid: `${Date.now()}-${file.name}`,
+        name: file.name,
+        size: file.size,
+        status: "done",
+        originFileObj: file,
+      };
+      next.push(item);
+      onChange?.({ file: item, fileList: [...next] });
+      await beforeUpload?.(file, files);
+    }
+    if (fileList === undefined) setInnerList(next);
+    if (inputRef.current) inputRef.current.value = "";
+  };
+
+  return (
+    <div
+      className={cn("inline-flex flex-col gap-1.5", className)}
+      style={style}
+    >
+      <span
+        onClick={() => !disabled && inputRef.current?.click()}
+        className={cn(
+          "inline-flex",
+          disabled && "cursor-not-allowed opacity-55",
+        )}
+      >
+        {children}
+      </span>
+      <input
+        ref={inputRef}
+        type="file"
+        accept={accept}
+        multiple={multiple}
+        disabled={disabled}
+        maxLength={maxCount}
+        className="hidden"
+        onChange={(event) =>
+          void handleFiles(Array.from(event.target.files ?? []))
+        }
+        {...rest}
+      />
+      {showUploadList && list.length > 0 ? (
+        <div className="flex flex-col gap-1">
+          {list.map((file) => (
+            <div
+              key={file.uid}
+              className="flex items-center gap-2 text-[12px] text-muted-foreground"
+            >
+              <span className="truncate">{file.name}</span>
+              {onRemove ? (
+                <button
+                  type="button"
+                  aria-label="remove"
+                  onClick={() => onRemove(file)}
+                  className="text-muted-foreground hover:text-destructive"
+                >
+                  <XIcon className="size-3" />
+                </button>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+Upload.LIST_IGNORE = "LIST_IGNORE";
+
+/* ------------------------------- AutoComplete ------------------------------ */
+
+export function AutoComplete({
+  value,
+  defaultValue,
+  onChange,
+  onSelect,
+  options = [],
+  filterOption,
+  placeholder,
+  disabled,
+  allowClear,
+  className,
+  style,
+  ...rest
+}: {
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  onSelect?: (value: string, option: unknown) => void;
+  options?: Array<{ label?: ReactNode; value?: string; [key: string]: any }>;
+  filterOption?:
+    | boolean
+    | ((input: string, option?: Record<string, unknown>) => boolean);
+  placeholder?: string;
+  disabled?: boolean;
+  allowClear?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onDropdownVisibleChange?: (open: boolean) => void;
+  loadData?: (node: any) => Promise<unknown> | unknown;
+  notFoundContent?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: any;
+}) {
+  const [inner, setInner] = useState(defaultValue ?? "");
+  const current = value ?? inner;
+  const [open, setOpen] = useState(false);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const { surfaceRef, style: popupStyle } = useFloating(anchorRef, open, {
+    placement: "bottom",
+    offset: 4,
+    matchWidth: true,
+  });
+  useDismiss([anchorRef, surfaceRef], () => setOpen(false), open);
+
+  const filtered = useMemo(() => {
+    if (!current) return options;
+    if (filterOption === false) return options;
+    if (typeof filterOption === "function") {
+      return options.filter((option) =>
+        filterOption(current, option as Record<string, unknown>),
+      );
+    }
+    const lower = current.toLowerCase();
+    return options.filter((option) =>
+      `${option.value ?? ""} ${String(option.label ?? "")}`
+        .toLowerCase()
+        .includes(lower),
+    );
+  }, [options, current, filterOption]);
+
+  const update = (next: string) => {
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+  };
+
+  return (
+    <div className={cn("relative w-full", className)} style={style}>
+      <div ref={anchorRef} className="relative">
+        <input
+          value={current}
+          placeholder={placeholder}
+          disabled={disabled}
+          onFocus={() => setOpen(true)}
+          onChange={(event) => {
+            update(event.target.value);
+            setOpen(true);
+          }}
+          className="h-8 w-full rounded-md border border-input bg-background px-2.5 pr-7 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/20 disabled:opacity-55"
+          {...rest}
+        />
+        {allowClear && current ? (
+          <button
+            type="button"
+            aria-label="clear"
+            onClick={() => update("")}
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+          >
+            <XIcon className="size-3.5" />
+          </button>
+        ) : null}
+      </div>
+      {open && filtered.length > 0 ? (
+        <div
+          ref={surfaceRef}
+          style={popupStyle}
+          className="max-h-[240px] overflow-y-auto rounded-lg border border-border bg-popover p-1 shadow-lg animate-in"
+        >
+          {filtered.map((option, index) => (
+            <button
+              key={`${option.value}-${index}`}
+              type="button"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                update(String(option.value ?? ""));
+                onSelect?.(String(option.value ?? ""), option);
+                setOpen(false);
+              }}
+              className="flex w-full items-center gap-2 rounded-[5px] px-2 py-1.5 text-left text-[13px] text-foreground/85 hover:bg-accent hover:text-foreground"
+            >
+              {option.label ?? option.value}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/* --------------------------------- Exports --------------------------------- */
+
+export type { AggregationColor };

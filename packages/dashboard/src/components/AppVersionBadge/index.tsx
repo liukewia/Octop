@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { ArrowUpCircle } from "lucide-react";
 import cx from "classnames";
 import { useUpdateStatus } from "../../hooks/useUpdateStatus";

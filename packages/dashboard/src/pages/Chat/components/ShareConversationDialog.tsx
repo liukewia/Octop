@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button, Input, Modal, Popconfirm, Space, Spin } from "antd";
+import { Button, Input, Modal, Popconfirm, Space, Spin } from "@/ui";
 import { useTranslation } from "react-i18next";
 import {
   octopThreadsApi,
   type ThreadShareLink,
 } from "../../../api/modules/octopThreads";
-import { message } from "../../../utils/antdMessage";
+import { message } from "../../../utils/message";
 import { apiErrorMessage } from "../../../utils/apiError";
 import { copyText } from "../../../utils/copyText";
 import { publicUrl } from "../../../utils/publicUrl";

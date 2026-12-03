@@ -1,13 +1,13 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Switch } from "antd";
+import { Switch } from "@/ui";
 import { Info, Settings2 } from "lucide-react";
 import cx from "classnames";
 import SearchablePickerPanel, {
   pickerStyles,
 } from "../../../components/ChatPicker/SearchablePickerPanel";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import type { KnowledgeBase } from "../../../api/modules/knowledgeBases";
 import { useCurrentUser } from "../../../hooks/useCurrentUser";
 import { knowledgeIconForName } from "../../KnowledgeBases/knowledgeIcons";

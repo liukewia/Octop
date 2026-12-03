@@ -5,8 +5,8 @@
  * Opening settings auto-provisions the provider row when missing, then opens config.
  */
 import { useEffect, useState } from "react";
-import { Button, Card, Switch, Tag, Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Card, Switch, Tag, Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 import { Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

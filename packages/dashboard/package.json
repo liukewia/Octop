@@ -23,7 +23,6 @@
   },
   "dependencies": {
     "@aiden0z/pptx-renderer": "^1.2.4",
-    "@ant-design/icons": "^5.6.1",
     "@hookform/resolvers": "catalog:",
     "@mermaid-js/parser": "^1.1.0",
     "@monaco-editor/react": "^4.7.0",
@@ -34,8 +33,6 @@
     "@xterm/addon-web-links": "0.11.0",
     "@xterm/xterm": "5.5.0",
     "ahooks": "catalog:",
-    "antd": "^5.29.1",
-    "antd-style": "^3.7.1",
     "axios": "catalog:",
     "build": "^0.1.4",
     "classnames": "^2.5.1",

@@ -1,4 +1,4 @@
-import { Modal, Button } from "antd";
+import { Modal, Button } from "@/ui";
 import { useTranslation } from "react-i18next";
 import type { CronJobSpecOutput } from "../../../../api/types";
 import styles from "../index.module.less";

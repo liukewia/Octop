@@ -5,8 +5,8 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Dropdown, Tooltip } from "antd";
-import type { MenuProps } from "antd";
+import { Dropdown, Tooltip } from "@/ui";
+import type { MenuProps } from "@/ui";
 import { useTranslation } from "react-i18next";
 import {
   Check,
@@ -235,9 +235,9 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
         target.closest("a") ||
         target.closest('[role="button"]') ||
         target.closest('[role="tab"]') ||
-        target.closest(".octop-select, .ant-select") ||
-        target.closest(".octop-segmented, .ant-segmented") ||
-        target.closest(".octop-dropdown, .ant-dropdown") ||
+        target.closest('[data-slot="select-trigger"]') ||
+        target.closest('[data-slot="segmented"]') ||
+        target.closest('[data-slot="dropdown-trigger"]') ||
         target.closest(`.${styles.popupResizeHandle}`)
       ) {
         return;

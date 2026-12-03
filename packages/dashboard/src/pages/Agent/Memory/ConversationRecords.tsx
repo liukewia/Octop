@@ -19,10 +19,10 @@ import {
   Tag,
   Tooltip,
   Typography,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
-import type { ColumnsType } from "antd/es/table";
+import type { ColumnsType } from "@/ui";
 import { Eye, RefreshCw, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -274,7 +274,7 @@ export default function ConversationRecords({
     }
 
     const drawerBody = messagesContainerRef.current?.closest(
-      ".octop-drawer-body, .ant-drawer-body",
+      ".octop-drawer-body",
     );
     if (drawerBody instanceof HTMLElement) {
       scrollHeightBeforePrependRef.current = drawerBody.scrollHeight;
@@ -308,7 +308,7 @@ export default function ConversationRecords({
   useLayoutEffect(() => {
     if (scrollHeightBeforePrependRef.current === null) return;
     const drawerBody = messagesContainerRef.current?.closest(
-      ".octop-drawer-body, .ant-drawer-body",
+      ".octop-drawer-body",
     );
     if (drawerBody instanceof HTMLElement) {
       const delta =

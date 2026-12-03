@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Collapse } from "antd";
+import { Collapse } from "@/ui";
 import styles from "./index.module.less";
 
 interface SsoProviderCardProps {

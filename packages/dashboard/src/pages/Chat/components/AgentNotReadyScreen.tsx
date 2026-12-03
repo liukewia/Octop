@@ -1,4 +1,4 @@
-import { Button, Result, Spin } from "antd";
+import { Button, Result, Spin } from "@/ui";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { OctopEmptyMascot } from "../../../components/EmptyState";

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Button, Tooltip } from "antd";
+import { Button, Tooltip } from "@/ui";
 
-import { QuestionCircleOutlined } from "@ant-design/icons";
+import { CircleHelp } from "lucide-react";
 
 import styles from "./expertDrawer.module.less";
 
@@ -36,7 +36,7 @@ export default function ExpertFieldLabel({
               className={styles.fieldLabelHelp}
               aria-label={tooltip}
             >
-              <QuestionCircleOutlined />
+              <CircleHelp />
             </button>
           </Tooltip>
         )}

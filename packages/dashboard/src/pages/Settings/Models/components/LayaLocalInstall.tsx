@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, App, Button } from "antd";
+import { Alert, App, Button } from "@/ui";
 import { Copy, RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

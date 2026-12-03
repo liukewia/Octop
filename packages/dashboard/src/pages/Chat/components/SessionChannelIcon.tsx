@@ -1,4 +1,4 @@
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { MessageSquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {

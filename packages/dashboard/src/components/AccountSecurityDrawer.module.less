@@ -1,24 +1,4 @@
-.drawer {
-  :global(.ant-drawer-header) {
-    padding: 16px 22px;
-    border-bottom: 1px solid var(--fn-border-subtle, rgba(0, 0, 0, 0.06));
-  }
 
-  :global(.ant-drawer-title) {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.011em;
-    color: var(--fn-text-primary);
-  }
-
-  :global(.ant-drawer-body) {
-    padding: 16px 18px 28px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-    background: var(--fn-bg-secondary, #f7f8fa);
-  }
-}
 
 .body {
   display: flex;
@@ -183,8 +163,7 @@
 }
 
 .passwordForm {
-  :global(.octop-form-item),
-  :global(.ant-form-item) {
+  :global(.octop-form-item) {
     margin-bottom: 12px;
   }
 }
@@ -196,14 +175,6 @@
   justify-content: flex-end;
   gap: 8px;
   max-width: 100%;
-
-  :global(.ant-btn) {
-    max-width: 100%;
-    height: auto;
-    min-height: 32px;
-    white-space: normal;
-    line-height: 1.3;
-  }
 }
 
 .statusPill {
@@ -285,10 +256,6 @@
   padding: 12px;
   border-radius: 10px;
   background: var(--fn-bg-secondary, #f7f8fa);
-
-  :global(.ant-input) {
-    width: 100%;
-  }
 }
 
 .qrWrap {

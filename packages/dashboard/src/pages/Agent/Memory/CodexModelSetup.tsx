@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Alert, Button, Input, Select, Tag, Typography } from "antd";
+import { Alert, Button, Input, Select, Tag, Typography } from "@/ui";
 import { ArrowRight, Copy, RefreshCw, Terminal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -12,7 +12,7 @@ import {
   modelOptionLabel,
   modelOptionValue,
 } from "../../../utils/modelOptions";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 import { useServerTimezone } from "../../../hooks/useServerTimezone";
 import { formatServerIsoDateTime } from "../../../utils/formatMessageTime";

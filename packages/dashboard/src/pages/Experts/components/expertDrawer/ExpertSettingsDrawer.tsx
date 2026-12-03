@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Form } from "antd";
+import { Form } from "@/ui";
 import ExpertConfigDrawer from "./ExpertConfigDrawer";
 
 type FieldPath = string | string[];

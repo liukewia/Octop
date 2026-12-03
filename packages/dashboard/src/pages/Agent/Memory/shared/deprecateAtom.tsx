@@ -4,9 +4,9 @@
  * Reuses the same confirm dialog, optional reason input, deprecateAtom call,
  * and toast behavior across tree and list drawers.
  */
-import { Input, Typography } from "antd";
-import { message } from "@/utils/antdMessage";
-import { modal } from "@/utils/antdModal";
+import { Input, Typography } from "@/ui";
+import { message } from "@/utils/message";
+import { modal } from "@/utils/modal";
 import i18n from "@/i18n";
 
 import {

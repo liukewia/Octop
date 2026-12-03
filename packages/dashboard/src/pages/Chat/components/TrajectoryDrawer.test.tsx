@@ -37,7 +37,7 @@ vi.mock("../../../hooks/useIsMobile", () => ({
   useIsMobile: () => false,
 }));
 
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: { error: (...args: unknown[]) => messageError(...args) },
 }));
 
@@ -393,7 +393,7 @@ describe("TrajectoryDrawer", () => {
     await act(async () => {
       await Promise.resolve();
     });
-    expect(document.querySelector(".ant-spin")).not.toBeNull();
+    expect(document.querySelector('[data-slot="spin"]')).not.toBeNull();
 
     session.loading = false;
     session.error = true;

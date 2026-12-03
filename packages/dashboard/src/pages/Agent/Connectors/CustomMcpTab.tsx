@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Button, Checkbox, Input, Segmented, Spin } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Checkbox, Input, Segmented, Spin } from "@/ui";
+import { message } from "@/utils/message";
 
 import { Globe, Plus, Terminal } from "lucide-react";
 import { useTranslation } from "react-i18next";

@@ -9,10 +9,10 @@ import {
   Table,
   Tag,
   Typography,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
-import type { ColumnsType } from "antd/es/table";
+import type { ColumnsType } from "@/ui";
 import { useTranslation } from "react-i18next";
 import { securityApi, type ToolGuardRule } from "../../../api/modules/security";
 import styles from "./index.module.less";

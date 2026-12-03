@@ -41,7 +41,7 @@ vi.mock("../../../api/modules/memorySharing", () => ({
   },
 }));
 
-vi.mock("../../../utils/antdMessage", () => ({
+vi.mock("../../../utils/message", () => ({
   message: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
 }));
 
@@ -78,7 +78,7 @@ import {
   type MemoryMcpToken,
 } from "../../../api/modules/memoryMcp";
 import { memorySharingApi } from "../../../api/modules/memorySharing";
-import { message } from "../../../utils/antdMessage";
+import { message } from "../../../utils/message";
 import { copyText } from "../../../utils/copyText";
 import McpAccess from "./McpAccess";
 
@@ -357,7 +357,11 @@ describe("<McpAccess />", () => {
   it("renders the token hint, unscoped experts and active status", async () => {
     render(<McpAccess />);
 
-    expect(await screen.findByText("codex@macbook")).toBeInTheDocument();
+    // Concurrent rendering can replace the row node right after it appears, so
+    // assert against a fresh query instead of the node `findBy*` returned.
+    await waitFor(() =>
+      expect(screen.getByText("codex@macbook")).toBeInTheDocument(),
+    );
     expect(screen.getByText("omcp_…abcd")).toBeInTheDocument();
     expect(screen.getByText("不限")).toBeInTheDocument();
     expect(screen.getByText("有效")).toBeInTheDocument();
@@ -560,7 +564,9 @@ describe("<McpAccess />", () => {
     ]);
     render(<McpAccess />);
 
-    expect(await screen.findByText("已撤销")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByText("已撤销")).toBeInTheDocument(),
+    );
     expect(screen.getByRole("button", { name: /撤\s*销/ })).toBeDisabled();
     expect(screen.getByRole("button", { name: /切换专家/ })).toBeDisabled();
   });
@@ -654,7 +660,9 @@ describe("<McpAccess />", () => {
     ]);
     render(<McpAccess />);
 
-    expect(await screen.findByText("已撤销")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByText("已撤销")).toBeInTheDocument(),
+    );
     expect(screen.getByRole("button", { name: /接入配置/ })).toBeDisabled();
   });
 });

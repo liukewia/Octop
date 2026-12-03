@@ -1,7 +1,7 @@
 /**
  * Shared helpers for rendering model capability metadata (modalities, token limits).
  */
-import { Tag } from "antd";
+import { Tag } from "@/ui";
 import { useTranslation } from "react-i18next";
 import styles from "./index.module.less";
 

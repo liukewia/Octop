@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Alert, Drawer } from "antd";
+import { Alert, Drawer } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { useIsMobile } from "../../../hooks/useIsMobile";

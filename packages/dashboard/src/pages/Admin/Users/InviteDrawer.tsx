@@ -14,7 +14,7 @@ import {
   Switch,
   Tag,
   Typography,
-} from "antd";
+} from "@/ui";
 import { Copy, Link2, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -32,7 +32,7 @@ import {
   type InviteStatus,
   type InviteUsersResponse,
 } from "../../../api/modules/invites";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { apiErrorMessage, parseApiError } from "../../../utils/apiError";
 import { copyText } from "../../../utils/copyText";
 import { useCurrentUser } from "../../../hooks/useCurrentUser";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Checkbox, Input } from "antd";
+import { Checkbox, Input } from "@/ui";
 import { Plus, Trash2, Eye, EyeOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

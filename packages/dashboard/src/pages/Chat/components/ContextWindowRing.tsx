@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Popover, Spin, Drawer } from "antd";
+import { Popover, Spin, Drawer } from "@/ui";
 import {
   octopThreadsApi,
   type ContextUsageBreakdown,

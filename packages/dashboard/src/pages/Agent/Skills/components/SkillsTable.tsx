@@ -1,5 +1,5 @@
-import { Popconfirm, Switch, Table, Tag, Tooltip } from "antd";
-import type { ColumnsType } from "antd/es/table";
+import { Popconfirm, Switch, Table, Tag, Tooltip } from "@/ui";
+import type { ColumnsType } from "@/ui";
 import { Eye, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -147,7 +147,7 @@ export default function SkillsTable({
       onRow={(row) => ({
         onClick: (event) => {
           const target = event.target as HTMLElement;
-          if (target.closest(".ant-checkbox, .ant-checkbox-wrapper")) return;
+          if (target.closest('[data-slot="checkbox"]')) return;
           onView(row);
         },
         style: { cursor: "pointer" },

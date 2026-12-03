@@ -1,8 +1,8 @@
 import { memo, useCallback, useMemo, useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Dropdown } from "antd";
-import type { MenuProps } from "antd";
+import { Dropdown } from "@/ui";
+import type { MenuProps } from "@/ui";
 import {
   GitFork,
   Link2,

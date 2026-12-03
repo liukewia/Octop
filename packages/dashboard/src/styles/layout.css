@@ -268,10 +268,7 @@ html[data-octop-desktop-chrome] [data-octop-chrome-end-pad] {
 
 html[data-octop-desktop-chrome]:not([data-octop-caption-row])
   .octop-drawer-right
-  .octop-drawer-header,
-html[data-octop-desktop-chrome]:not([data-octop-caption-row])
-  .ant-drawer-right
-  .ant-drawer-header {
+  .octop-drawer-header {
   padding-inline-end: max(
     24px,
     var(--window-controls-inset-end, 0px)
@@ -280,10 +277,7 @@ html[data-octop-desktop-chrome]:not([data-octop-caption-row])
 
 html[data-octop-desktop-chrome]:not([data-octop-caption-row])
   .octop-drawer-right
-  .octop-drawer-close,
-html[data-octop-desktop-chrome]:not([data-octop-caption-row])
-  .ant-drawer-right
-  .ant-drawer-close {
+  .octop-drawer-close {
   inset-inline-end: var(--window-controls-inset-end, 0px) !important;
 }
 
@@ -291,8 +285,7 @@ html[data-octop-desktop-chrome]:not([data-octop-caption-row])
    no-drag. The header is the replacement hit target. Controls inside stay
    clickable via the no-drag rules above. Windows and Linux drag from the
    caption menu. */
-html[data-octop-desktop-chrome="mac"] .octop-drawer-header,
-html[data-octop-desktop-chrome="mac"] .ant-drawer-header {
+html[data-octop-desktop-chrome="mac"] .octop-drawer-header {
   -webkit-app-region: drag;
   app-region: drag;
   user-select: none;
@@ -309,10 +302,9 @@ html[data-octop-desktop-chrome="mac"] .ant-drawer-header {
   overscroll-behavior: none;
 }
 
-/* ConfigProvider prefixCls="octop" → antd <App> is .octop-app.
-   Without an explicit height, MainLayout's height:100% cannot fill #root. */
-.octop-app,
-.ant-app {
+/* The UI kit's <App> host renders fragments, so MainLayout sits directly in
+   #root. This rule stays for desktop shells that still wrap the tree. */
+.octop-app {
   height: 100%;
 }
 
@@ -336,14 +328,12 @@ a,
   touch-action: manipulation;
 }
 
-.ant-layout,
 .octop-layout {
   min-height: 0;
   max-height: 100%;
   overflow: hidden;
 }
 
-.ant-layout-content,
 .octop-layout-content {
   overflow: hidden;
   height: 100%;
@@ -382,239 +372,13 @@ a,
 }
 
 /* ---- Sidebar transition ---- */
-.ant-layout-sider,
 [class*="-layout-sider"] {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-.ant-card-body,
 [class*="-card-body"] {
   height: 100%;
   padding: 0;
-}
-
-/* ---- Dark mode: force antd component backgrounds ---- */
-/* Cards */
-html[data-theme="dark"] .ant-card,
-html[data-theme="dark"] .octop-ant-card,
-html[data-theme="dark"] [class$="-card"]:not([class*="-card-"]) {
-  background-color: var(--fn-bg-secondary) !important;
-  border-color: var(--fn-border-primary) !important;
-}
-
-/* Tables */
-html[data-theme="dark"] .ant-table-wrapper,
-html[data-theme="dark"] .octop-ant-table-wrapper {
-  background-color: transparent !important;
-}
-
-html[data-theme="dark"] .ant-table,
-html[data-theme="dark"] .octop-ant-table {
-  background-color: var(--fn-bg-primary) !important;
-}
-
-html[data-theme="dark"] .ant-table-container,
-html[data-theme="dark"] .octop-ant-table-container {
-  border-color: var(--fn-border-primary) !important;
-}
-
-html[data-theme="dark"] .ant-table-thead > tr > th,
-html[data-theme="dark"] .octop-ant-table-thead > tr > th,
-html[data-theme="dark"] .ant-table-thead > tr > td,
-html[data-theme="dark"] .octop-ant-table-thead > tr > td {
-  background-color: var(--fn-bg-tertiary) !important;
-  border-color: var(--fn-border-primary) !important;
-  color: var(--fn-text-secondary) !important;
-}
-
-html[data-theme="dark"] .ant-table-tbody > tr > td,
-html[data-theme="dark"] .octop-ant-table-tbody > tr > td {
-  border-color: var(--fn-border-primary) !important;
-  color: var(--fn-text-primary) !important;
-}
-
-html[data-theme="dark"] .ant-table-tbody > tr.ant-table-row:hover > td,
-html[data-theme="dark"] .octop-ant-table-tbody > tr:hover > td {
-  background-color: var(--fn-bg-hover) !important;
-}
-
-html[data-theme="dark"] .ant-table-cell-row-hover,
-html[data-theme="dark"] .octop-ant-table-cell-row-hover {
-  background-color: var(--fn-bg-hover) !important;
-}
-
-html[data-theme="dark"] .ant-table-placeholder td,
-html[data-theme="dark"] .octop-ant-table-placeholder td {
-  background-color: transparent !important;
-}
-
-html[data-theme="dark"] .ant-empty-description,
-html[data-theme="dark"] .octop-ant-empty-description {
-  color: var(--fn-text-tertiary) !important;
-}
-
-/* Inputs — leave focused border to Ant Design tokens (thin ring). */
-html[data-theme="dark"] .ant-input,
-html[data-theme="dark"] .octop-input,
-html[data-theme="dark"] .ant-input-affix-wrapper,
-html[data-theme="dark"] .octop-input-affix-wrapper {
-  background-color: var(--fn-bg-primary) !important;
-  color: var(--fn-text-primary) !important;
-}
-
-html[data-theme="dark"] .ant-input:not(:focus):not(.ant-input-focused),
-html[data-theme="dark"] .octop-input:not(:focus):not(.octop-input-focused),
-html[data-theme="dark"]
-  .ant-input-affix-wrapper:not(.ant-input-affix-wrapper-focused),
-html[data-theme="dark"]
-  .octop-input-affix-wrapper:not(.octop-input-affix-wrapper-focused) {
-  border-color: var(--fn-border-input) !important;
-}
-
-html[data-theme="dark"] .ant-input::placeholder,
-html[data-theme="dark"] .octop-input::placeholder {
-  color: var(--fn-text-placeholder) !important;
-}
-
-/* Select */
-html[data-theme="dark"] .ant-select-selector,
-html[data-theme="dark"] .octop-select-selector {
-  background-color: var(--fn-bg-primary) !important;
-  color: var(--fn-text-primary) !important;
-}
-
-html[data-theme="dark"]
-  .ant-select:not(.ant-select-focused)
-  .ant-select-selector,
-html[data-theme="dark"]
-  .octop-select:not(.octop-select-focused)
-  .octop-select-selector {
-  border-color: var(--fn-border-input) !important;
-}
-
-html[data-theme="dark"] .ant-select-dropdown,
-html[data-theme="dark"] .octop-ant-select-dropdown {
-  background-color: var(--fn-bg-elevated) !important;
-}
-
-html[data-theme="dark"] .ant-select-item-option-active,
-html[data-theme="dark"] .octop-ant-select-item-option-active {
-  background-color: var(--fn-bg-hover) !important;
-}
-
-html[data-theme="dark"] .ant-select-item-option-selected,
-html[data-theme="dark"] .octop-ant-select-item-option-selected {
-  background-color: var(--fn-bg-active) !important;
-}
-
-/* InputNumber */
-html[data-theme="dark"] .ant-input-number,
-html[data-theme="dark"] .octop-input-number {
-  background-color: var(--fn-bg-primary) !important;
-  color: var(--fn-text-primary) !important;
-}
-
-html[data-theme="dark"]
-  .ant-input-number:not(.ant-input-number-focused):not(:focus-within),
-html[data-theme="dark"]
-  .octop-input-number:not(.octop-input-number-focused):not(:focus-within) {
-  border-color: var(--fn-border-input) !important;
-}
-
-/* Modal */
-html[data-theme="dark"] .ant-modal-content,
-html[data-theme="dark"] .octop-ant-modal-content {
-  background-color: var(--fn-bg-elevated) !important;
-}
-
-html[data-theme="dark"] .ant-modal-header,
-html[data-theme="dark"] .octop-ant-modal-header {
-  background-color: var(--fn-bg-elevated) !important;
-}
-
-/* Form */
-.octop-form-item-extra,
-.ant-form-item-extra {
-  font-size: 12px;
-  color: var(--fn-text-tertiary);
-  line-height: 1.5;
-}
-
-html[data-theme="dark"] .ant-form-item-label > label,
-html[data-theme="dark"] .octop-ant-form-item-label > label {
-  color: var(--fn-text-secondary) !important;
-}
-
-/* Drawer */
-html[data-theme="dark"] .ant-drawer-content,
-html[data-theme="dark"] .octop-ant-drawer-content {
-  background-color: var(--fn-bg-elevated) !important;
-}
-
-/* Pagination */
-html[data-theme="dark"] .ant-pagination-item,
-html[data-theme="dark"] .octop-ant-pagination-item {
-  background-color: transparent !important;
-  border-color: var(--fn-border-input) !important;
-}
-
-html[data-theme="dark"] .ant-pagination-item a,
-html[data-theme="dark"] .octop-ant-pagination-item a {
-  color: var(--fn-text-primary) !important;
-}
-
-/* Checkbox */
-html[data-theme="dark"] .ant-checkbox-inner,
-html[data-theme="dark"] .octop-ant-checkbox-inner {
-  background-color: transparent !important;
-  border-color: var(--fn-border-input) !important;
-}
-
-/* Tabs */
-html[data-theme="dark"] .ant-tabs-tab,
-html[data-theme="dark"] .octop-ant-tabs-tab {
-  color: var(--fn-text-secondary) !important;
-}
-
-/* Tooltip */
-html[data-theme="dark"] .ant-tooltip-inner,
-html[data-theme="dark"] .octop-ant-tooltip-inner {
-  background-color: var(--fn-bg-elevated) !important;
-}
-
-/* Popover */
-html[data-theme="dark"] .ant-popover-inner,
-html[data-theme="dark"] .octop-ant-popover-inner {
-  background-color: var(--fn-bg-elevated) !important;
-}
-
-/* Tag */
-html[data-theme="dark"] .ant-tag,
-html[data-theme="dark"] .octop-ant-tag {
-  border-color: var(--fn-border-primary) !important;
-}
-
-/* Switch — ConfigProvider prefixCls is `octop` → `.octop-switch`.
-   Monochrome dark brand is near-white; keep the handle dark so the knob
-   stays visible on the checked track. */
-html[data-theme="dark"] .ant-switch,
-html[data-theme="dark"] .octop-switch,
-html[data-theme="dark"] .octop-ant-switch {
-  background: rgba(255, 255, 255, 0.22) !important;
-}
-
-html[data-theme="dark"] .ant-switch-checked,
-html[data-theme="dark"] .octop-switch-checked,
-html[data-theme="dark"] .octop-ant-switch-checked {
-  background: var(--fn-btn-solid-bg) !important;
-}
-
-html[data-theme="dark"] .ant-switch-checked .ant-switch-handle::before,
-html[data-theme="dark"] .octop-switch-checked .octop-switch-handle::before,
-html[data-theme="dark"]
-  .octop-ant-switch-checked
-  .octop-ant-switch-handle::before {
-  background: var(--fn-btn-solid-text) !important;
 }
 
 /* ---- Mobile responsive ---- */
@@ -629,34 +393,42 @@ html[data-theme="dark"]
     width: 14px !important;
     height: 14px !important;
   }
+
   #root .lucide[width="14"] {
     width: 16px !important;
     height: 16px !important;
   }
+
   #root .lucide[width="16"] {
     width: 18px !important;
     height: 18px !important;
   }
+
   #root .lucide[width="18"] {
     width: 20px !important;
     height: 20px !important;
   }
+
   #root .lucide[width="20"] {
     width: 22px !important;
     height: 22px !important;
   }
+
   #root .lucide[width="22"] {
     width: 24px !important;
     height: 24px !important;
   }
+
   #root .lucide[width="24"] {
     width: 26px !important;
     height: 26px !important;
   }
+
   #root .lucide[width="26"] {
     width: 28px !important;
     height: 28px !important;
   }
+
   #root .lucide[width="28"] {
     width: 30px !important;
     height: 30px !important;
@@ -669,14 +441,12 @@ html[data-theme="dark"]
   /* Tables scroll inside their own wrapper on mobile — do not set
      min-width on .octop-table (that expands the page and creates a
      second, page-level horizontal scrollbar). */
-  .ant-table-wrapper,
   .octop-table-wrapper {
     max-width: 100%;
     min-width: 0;
   }
 
   /* Modal responsive — max width on mobile */
-  .ant-modal,
   [class*="-modal"] {
     max-width: calc(100vw - 24px) !important;
     margin: max(12px, env(safe-area-inset-top, 0px)) auto
@@ -684,31 +454,23 @@ html[data-theme="dark"]
   }
 
   /* Edge drawers (not bottom sheets): keep chrome out of the iOS PWA insets. */
-  .ant-drawer-left .ant-drawer-header,
-  .ant-drawer-right .ant-drawer-header,
-  .ant-drawer-top .ant-drawer-header,
   .octop-drawer-left .octop-drawer-header,
   .octop-drawer-right .octop-drawer-header,
   .octop-drawer-top .octop-drawer-header {
     padding-top: max(16px, env(safe-area-inset-top, 0px));
   }
 
-  .ant-drawer-left .ant-drawer-footer,
-  .ant-drawer-right .ant-drawer-footer,
-  .ant-drawer-bottom .ant-drawer-footer,
   .octop-drawer-left .octop-drawer-footer,
   .octop-drawer-right .octop-drawer-footer,
   .octop-drawer-bottom .octop-drawer-footer {
     padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
   }
 
-  .ant-modal-content,
   [class*="-modal-content"] {
     padding: 16px !important;
   }
 
   /* Drawer responsive */
-  .ant-drawer-content-wrapper,
   [class*="-drawer-content-wrapper"] {
     max-width: 100vw !important;
   }
@@ -783,13 +545,16 @@ html[data-theme="dark"]
   width: 5px;
   height: 5px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--fn-text-quaternary);
   border-radius: var(--fn-radius-full);
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--fn-text-tertiary);
 }
@@ -797,6 +562,7 @@ html[data-theme="dark"]
 html[data-theme="dark"] ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.1);
 }
+
 html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.18);
 }

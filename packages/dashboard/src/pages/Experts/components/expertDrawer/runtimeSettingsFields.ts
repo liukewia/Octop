@@ -1,4 +1,4 @@
-import type { FormInstance } from "antd";
+import type { FormInstance } from "@/ui";
 import { AGENT_RUNTIME_CONFIG_KEYS } from "@/utils/agentRuntimeConfig";
 
 export const runtimeSettingsFields = [

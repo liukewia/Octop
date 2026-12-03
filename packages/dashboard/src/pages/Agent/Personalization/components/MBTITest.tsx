@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { Modal } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Modal } from "@/ui";
+import { message } from "@/utils/message";
 
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";

@@ -23,8 +23,8 @@ import {
   Space,
   Popconfirm,
   Typography,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
 import { Plus, RefreshCw } from "lucide-react";
 import { request } from "../../../api/request";

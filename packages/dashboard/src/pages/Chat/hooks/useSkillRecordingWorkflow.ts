@@ -16,7 +16,7 @@ import { browserApi } from "../../../api/modules/browser";
 import { request } from "../../../api/request";
 import * as chatStore from "../hooks/chatStore";
 
-import { message as antMessage } from "@/utils/antdMessage";
+import { message as antMessage } from "@/utils/message";
 
 interface UseSkillRecordingWorkflowParams {
   agentId: string | null;

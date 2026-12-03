@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Modal, Segmented, Typography } from "antd";
+import { Button, Modal, Segmented, Typography } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import styles from "./ForgotPasswordModal.module.less";

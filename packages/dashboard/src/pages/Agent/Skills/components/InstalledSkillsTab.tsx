@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useEffect } from "react";
-import { Checkbox, Form, Segmented, Tooltip } from "antd";
+import { Checkbox, Form, Segmented, Tooltip } from "@/ui";
 import {
   Download,
   FileDown,

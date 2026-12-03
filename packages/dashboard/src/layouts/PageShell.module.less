@@ -40,7 +40,6 @@
 .pathTabsMobileSegmented {
   width: 100%;
 
-  :global(.ant-segmented-item-label),
   :global(.octop-segmented-item-label) {
     font-size: 13px;
     white-space: nowrap;
@@ -59,27 +58,23 @@
   overflow: hidden;
 
   /* App uses ConfigProvider prefixCls="octop"; keep ant-* as fallback. */
-  :global(.octop-tabs),
-  :global(.ant-tabs) {
+  :global(.octop-tabs) {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
   }
 
-  :global(.octop-tabs-nav),
-  :global(.ant-tabs-nav) {
+  :global(.octop-tabs-nav) {
     margin-bottom: 12px;
     flex-shrink: 0;
   }
 
-  :global(.octop-tabs-nav .octop-tabs-tab),
-  :global(.ant-tabs-nav .ant-tabs-tab) {
+  :global(.octop-tabs-nav .octop-tabs-tab) {
     padding-top: 6px;
   }
 
-  :global(.octop-tabs-content-holder),
-  :global(.ant-tabs-content-holder) {
+  :global(.octop-tabs-content-holder) {
     flex: 1;
     min-height: 0;
     overflow: auto;
@@ -87,13 +82,11 @@
     padding-right: 12px;
   }
 
-  :global(.octop-tabs-content),
-  :global(.ant-tabs-content) {
+  :global(.octop-tabs-content) {
     height: 100% !important;
   }
 
-  :global(.octop-tabs-tabpane),
-  :global(.ant-tabs-tabpane) {
+  :global(.octop-tabs-tabpane) {
     height: 100% !important;
   }
 
@@ -103,11 +96,8 @@
     overflow-y: visible;
 
     :global(.octop-tabs-content-holder),
-    :global(.ant-tabs-content-holder),
     :global(.octop-tabs-content),
-    :global(.ant-tabs-content),
-    :global(.octop-tabs-tabpane),
-    :global(.ant-tabs-tabpane) {
+    :global(.octop-tabs-tabpane) {
       height: auto !important;
       max-width: 100%;
       overflow-x: hidden;

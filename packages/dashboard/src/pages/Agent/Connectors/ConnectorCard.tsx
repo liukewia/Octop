@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Button } from "antd";
+import { Button } from "@/ui";
 import { CheckCircle2, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {

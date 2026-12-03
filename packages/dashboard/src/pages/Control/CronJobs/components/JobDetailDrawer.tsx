@@ -7,7 +7,7 @@ import {
   Typography,
   Divider,
   Alert,
-} from "antd";
+} from "@/ui";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { MessageSquare } from "lucide-react";

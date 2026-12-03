@@ -14,8 +14,11 @@ describe("HitlPolicyPicker", () => {
       <HitlPolicyPicker policy={{ mode: "allow_all" }} onChange={onChange} />,
     );
     fireEvent.click(screen.getByTestId("hitl-policy-picker"));
+    // The popup is the portal that owns the policy options.
+    const popup = await screen.findByText("chat.hitl.policy.ask");
+    expect(popup.closest('[data-slot="popover"]')).not.toBeNull();
     expect(
-      document.querySelectorAll(".ant-popover svg").length,
+      popup.closest('[data-slot="popover"]')!.querySelectorAll("svg").length,
     ).toBeGreaterThan(0);
     fireEvent.click(await screen.findByText("chat.hitl.policy.ask"));
     expect(onChange).toHaveBeenCalledWith({ mode: "ask" });
@@ -38,6 +41,6 @@ describe("HitlPolicyPicker", () => {
       mode: "allow_tools",
       tools: ["write_file"],
     });
-    expect(document.querySelector(".ant-popover")).toBeInTheDocument();
+    expect(document.querySelector('[data-slot="popover"]')).toBeInTheDocument();
   });
 });

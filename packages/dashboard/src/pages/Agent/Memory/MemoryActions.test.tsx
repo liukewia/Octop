@@ -7,7 +7,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Modal, type ModalFuncProps } from "antd";
+import { Modal, type ModalFuncProps } from "@/ui";
 import { makeAtom, makeEntity } from "../../../test/memoryFixtures";
 
 const mocks = vi.hoisted(() => ({
@@ -30,7 +30,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: mocks.t }) }));
 vi.mock("../../../i18n", () => ({ default: { t: mocks.t } }));
-vi.mock("../../../utils/antdMessage", () => ({
+vi.mock("../../../utils/message", () => ({
   message: {
     error: mocks.error,
     success: mocks.success,

@@ -12,12 +12,12 @@ vi.mock("../../../api/modules/memoryDashboard", () => ({
     reviewManualMemory: vi.fn(),
   },
 }));
-vi.mock("../../../utils/antdMessage", () => ({
+vi.mock("../../../utils/message", () => ({
   message: { success: vi.fn(), error: vi.fn() },
 }));
 
 import memoryApi from "../../../api/modules/memoryDashboard";
-import { message } from "../../../utils/antdMessage";
+import { message } from "../../../utils/message";
 import StrongMemory from "./StrongMemory";
 
 const api = vi.mocked(memoryApi);

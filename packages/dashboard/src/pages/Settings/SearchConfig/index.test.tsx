@@ -11,7 +11,7 @@
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { App } from "antd";
+import { App } from "@/ui";
 
 vi.mock("../../../api/modules/env", () => ({
   envsApi: {

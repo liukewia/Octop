@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Form } from "antd";
+import { Form } from "@/ui";
 import { describe, expect, it } from "vitest";
 import { StreamUsageAdvanced } from "./StreamUsageAdvanced";
 

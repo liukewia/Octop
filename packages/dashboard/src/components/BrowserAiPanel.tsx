@@ -5,8 +5,8 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Button, Input, Tooltip, Tag, Spin } from "antd";
-import { message as antMessage } from "@/utils/antdMessage";
+import { Button, Input, Tooltip, Tag, Spin } from "@/ui";
+import { message as antMessage } from "@/utils/message";
 
 import { Bot, Square, Play, Loader2, Send } from "lucide-react";
 import AssistantFrame, {

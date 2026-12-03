@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Switch } from "antd";
+import { Switch } from "@/ui";
 import { Settings2 } from "lucide-react";
 import cx from "classnames";
 import SearchablePickerPanel, {

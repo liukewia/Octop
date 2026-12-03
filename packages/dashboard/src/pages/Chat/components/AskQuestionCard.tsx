@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Input } from "antd";
+import { Input } from "@/ui";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

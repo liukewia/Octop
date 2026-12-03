@@ -20,9 +20,9 @@ import {
   Table,
   Tag,
   Tooltip,
-} from "antd";
-import type { ColumnsType } from "antd/es/table";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import type { ColumnsType } from "@/ui";
+import { message } from "@/utils/message";
 import {
   Activity,
   Globe,

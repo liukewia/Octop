@@ -1,4 +1,4 @@
-import { Segmented } from "antd";
+import { Segmented } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 type Props = {

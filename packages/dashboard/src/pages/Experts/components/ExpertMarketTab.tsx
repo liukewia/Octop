@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { Button, Drawer, Input, Result, Spin, Tag, Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Drawer, Input, Result, Spin, Tag, Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 
 import {
   Bookmark,

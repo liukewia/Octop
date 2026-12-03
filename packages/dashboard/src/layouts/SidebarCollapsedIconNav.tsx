@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import cx from "classnames";
 import { prefetchRoute } from "../routes/prefetch";
 import type { NavItem } from "./sidebarNav";

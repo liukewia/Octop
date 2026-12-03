@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Button, Drawer, Empty, Input, List, Spin } from "antd";
+import { Button, Drawer, Empty, Input, List, Spin } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -10,7 +10,7 @@ import {
 import { apiErrorMessage } from "../../../utils/apiError";
 import { normalizeUiLocale } from "../../../utils/locale";
 import { pickLocale } from "../../../utils/localizedText";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 export interface PickedCatalogSubagent {
   slug: string;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Drawer, Form, Input } from "antd";
+import { Button, Drawer, Form, Input } from "@/ui";
 import {
   fireEvent,
   render,
@@ -48,7 +48,7 @@ it("registers closed settings and restores unset and nested values on cancel", a
 
   const open = within(main).getByRole("button", { name: /Runtime options/ });
   fireEvent.click(open);
-  const settings = within((await screen.findAllByRole("dialog"))[1]);
+  const settings = within(await screen.findByRole("dialog", { name: "Runtime" }));
   fireEvent.change(settings.getByLabelText("Limit"), {
     target: { value: "9" },
   });
@@ -64,7 +64,7 @@ it("registers closed settings and restores unset and nested values on cancel", a
   });
 });
 
-it("pushes the settings drawer and returns to it when the file editor closes", async () => {
+it("keeps the settings drawer reachable when the file editor opens on top", async () => {
   function Fixture() {
     const [fileOpen, setFileOpen] = useState(false);
     return (
@@ -88,17 +88,19 @@ it("pushes the settings drawer and returns to it when the file editor closes", a
 
   render(<Fixture />);
   fireEvent.click(screen.getByRole("button", { name: /Configuration files/ }));
-  const settings = (await screen.findAllByRole("dialog"))[1];
-  const settingsWrapper = settings.closest<HTMLElement>(
-    ".ant-drawer-content-wrapper",
-  );
+  const settings = await screen.findByRole("dialog", { name: "Files" });
   fireEvent.click(
     within(settings).getByRole("button", { name: "Edit action guide" }),
   );
   await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(3));
-  expect(settingsWrapper?.style.transform).toContain("translateX(-180px)");
 
+  // Drawers stack in mount order, so the editor layer paints above the
+  // settings panel it was opened from.
   const editor = screen.getAllByRole("dialog")[2];
+  expect(
+    settings.compareDocumentPosition(editor) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+
   fireEvent.keyDown(editor, { key: "Escape", keyCode: 27 });
   await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(2));
   expect(

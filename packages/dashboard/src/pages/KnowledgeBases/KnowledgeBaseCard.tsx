@@ -1,5 +1,5 @@
-import type { MenuProps } from "antd";
-import { Dropdown, Tooltip } from "antd";
+import type { MenuProps } from "@/ui";
+import { Dropdown, Tooltip } from "@/ui";
 import { MoreHorizontal, Waypoints } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { uploadFile } from "../../../api/modules/upload";
 import { agentAttachmentAccessUrl } from "../../../utils/toolMediaBlocks";
 import type { ChatAttachment } from "./useChat";
-import { message as antMessage } from "@/utils/antdMessage";
+import { message as antMessage } from "@/utils/message";
 import { apiErrorMessage } from "../../../utils/apiError";
 
 import { inferAttachmentKind } from "../utils/chatAttachments";

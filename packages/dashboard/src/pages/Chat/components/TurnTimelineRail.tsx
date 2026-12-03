@@ -7,7 +7,7 @@ import {
   type MutableRefObject,
   type RefObject,
 } from "react";
-import { Popover } from "antd";
+import { Popover } from "@/ui";
 import type { VirtuosoHandle } from "react-virtuoso";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

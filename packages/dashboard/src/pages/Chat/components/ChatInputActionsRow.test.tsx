@@ -409,7 +409,7 @@ describe("ChatInputActionsRow plus menu", () => {
     fireEvent.click(screen.getByTestId("composer-plus"));
 
     await waitFor(() => {
-      expect(document.querySelector(".ant-popover")).toBeInTheDocument();
+      expect(document.querySelector('[data-slot="popover"]')).toBeInTheDocument();
     });
     expect(screen.getByText("Model")).toBeInTheDocument();
     expect(screen.queryByTestId("composer-plus-panel")).not.toBeInTheDocument();
@@ -425,8 +425,8 @@ describe("ChatInputActionsRow plus menu", () => {
         Number.parseFloat(getComputedStyle(panel).maxHeight),
       ).toBeGreaterThanOrEqual(Math.round(menu.getBoundingClientRect().height));
     }
-    expect(document.querySelector(".ant-drawer-content")).toBeNull();
-    expect(document.querySelector(".ant-popover")).toBeInTheDocument();
+    expect(document.querySelector(".octop-drawer")).toBeNull();
+    expect(document.querySelector('[data-slot="popover"]')).toBeInTheDocument();
     expect(screen.getByText("Model")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Search models")).toBeInTheDocument();
   });

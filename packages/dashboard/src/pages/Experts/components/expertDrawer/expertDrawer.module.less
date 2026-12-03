@@ -15,13 +15,11 @@
   --ed-space-title: 12px;
 
   /* The form and sections own the drawer's vertical and horizontal padding. */
-  :global(.octop-drawer-body),
-  :global(.ant-drawer-body) {
+  :global(.octop-drawer-body) {
     padding: 0;
   }
 
-  :global(.octop-form-item-extra),
-  :global(.ant-form-item-extra) {
+  :global(.octop-form-item-extra) {
     min-height: unset;
     margin-top: 4px;
     font-size: var(--ed-fs-aux);
@@ -29,31 +27,29 @@
     color: var(--fn-text-tertiary);
   }
 
-  :global(.octop-form-item-explain-error),
-  :global(.ant-form-item-explain-error) {
+  :global(.octop-form-item-explain-error) {
     font-size: var(--ed-fs-aux);
     line-height: 1.5;
   }
 
   /* Field labels use secondary text and medium weight. */
-  :global(.octop-form-item-label > label),
-  :global(.ant-form-item-label > label) {
+  :global(.octop-form-item-label > label) {
     font-weight: 500;
     color: var(--fn-text-secondary);
   }
 
-  /* In-group rhythm: 20px between fields (antd default 24), tighter than
+  /* In-group rhythm: 20px between fields (antd default 24),
+  tighter than
    * the 32px between groups. */
-  :global(.octop-form-item),
-  :global(.ant-form-item) {
+  :global(.octop-form-item) {
     margin-bottom: var(--ed-space-field);
   }
 
   /* Field labels with an inline action link (ExpertFieldLabel): make the
    * label box full-width so the link's margin-left:auto reaches the right
-   * edge, and keep it on the label's text baseline. */
-  :global(.octop-form-item-label),
-  :global(.ant-form-item-label) {
+   * edge,
+  and keep it on the label's text baseline. */
+  :global(.octop-form-item-label) {
     display: flex;
     align-items: baseline;
     width: 100%;
@@ -354,8 +350,7 @@
 }
 
 .previewList {
-  :global(.octop-collapse-header-text),
-  :global(.ant-collapse-header-text) {
+  :global(.octop-collapse-header-text) {
     min-width: 0;
   }
 }
@@ -475,8 +470,7 @@
 .assistField {
   position: relative;
 
-  :global(.octop-form-item-label),
-  :global(.ant-form-item-label) {
+  :global(.octop-form-item-label) {
     padding-inline-end: 100px;
   }
 }

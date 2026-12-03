@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Button, Form, Input, Segmented, Steps, Typography } from "antd";
+import { Button, Form, Input, Segmented, Steps, Typography } from "@/ui";
 import {
   CheckCircle2,
   IdCard,
@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { setAuthToken } from "../../api";
 import { invitesApi } from "../../api/modules/invites";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { apiErrorMessage } from "../../utils/apiError";
 import {
   applyGuestLocale,

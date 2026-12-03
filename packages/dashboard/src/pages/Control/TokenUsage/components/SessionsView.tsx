@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Empty, Input, Pagination } from "antd";
+import { Empty, Input, Pagination } from "@/ui";
 import { Search, Wrench } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {

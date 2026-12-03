@@ -5,9 +5,9 @@ import type {
   TdHTMLAttributes,
   ThHTMLAttributes,
 } from "react";
-import { Table } from "antd";
-import type { TableProps } from "antd";
-import type { ColumnsType, ColumnType, ColumnGroupType } from "antd/es/table";
+import { Table } from "@/ui";
+import type { TableProps } from "@/ui";
+import type { ColumnsType, ColumnType, ColumnGroupType } from "@/ui";
 import cx from "classnames";
 import styles from "./ResizableTable.module.css";
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, Button, Input, Spin, Steps, Switch, Table } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Alert, Button, Input, Spin, Steps, Switch, Table } from "@/ui";
+import { message } from "@/utils/message";
 
 import { Lock, Power, RefreshCw, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";

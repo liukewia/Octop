@@ -1,4 +1,4 @@
-import { Alert, Typography } from "antd";
+import { Alert, Typography } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import type {

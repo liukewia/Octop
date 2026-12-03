@@ -1,5 +1,5 @@
 import type { AriaAttributes, ReactNode } from "react";
-import { Button, Drawer, Space } from "antd";
+import { Button, Drawer, Space } from "@/ui";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { expertDrawerWidth } from "./expertDrawerWidth";

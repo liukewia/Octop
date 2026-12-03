@@ -1,6 +1,6 @@
 import { memo, useMemo, useState, useCallback, useRef, useEffect } from "react";
-import { Image, Tooltip } from "antd";
-import { message as antMessage } from "@/utils/antdMessage";
+import { Image, Tooltip } from "@/ui";
+import { message as antMessage } from "@/utils/message";
 
 import Markdown from "../../../components/Markdown/LazyMarkdown";
 import {

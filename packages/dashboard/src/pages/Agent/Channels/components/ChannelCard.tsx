@@ -1,4 +1,4 @@
-import { Switch, Tooltip } from "antd";
+import { Switch, Tooltip } from "@/ui";
 import { CheckCircle, Loader2, Plug } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {

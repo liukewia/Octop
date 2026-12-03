@@ -23,7 +23,7 @@ vi.mock("../../../Experts/components/agentBackendForm", () => ({
 
 vi.mock("../../../../utils/showApiToast", () => ({ showApiError: vi.fn() }));
 
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: { success: vi.fn(), warning: vi.fn(), error: vi.fn() },
 }));
 

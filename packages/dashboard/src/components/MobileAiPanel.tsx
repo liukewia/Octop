@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { Button, Spin, Tooltip } from "antd";
+import { Button, Spin, Tooltip } from "@/ui";
 import { Bot, Send, Square, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

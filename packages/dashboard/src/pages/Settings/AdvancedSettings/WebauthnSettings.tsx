@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button, Form, Input, Switch } from "antd";
+import { Button, Form, Input, Switch } from "@/ui";
 import { KeyRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   octopSettingsApi,
   type WebauthnSettings,

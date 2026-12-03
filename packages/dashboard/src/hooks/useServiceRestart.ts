@@ -5,7 +5,7 @@ import { updateApi } from "../api/modules/update";
 import { ApiResponseError } from "../api/responseError";
 import { bustServiceWorkerAndReload } from "../utils/reloadOnStaleChunk";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 const RESTART_POLL_TIMEOUT = 120_000;
 const RESTART_POLL_INTERVAL = 800;

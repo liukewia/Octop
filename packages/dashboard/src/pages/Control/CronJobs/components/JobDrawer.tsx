@@ -10,10 +10,10 @@ import {
   Typography,
   Alert,
   DatePicker,
-} from "antd";
+} from "@/ui";
 import dayjs, { type Dayjs } from "dayjs";
 import { useTranslation } from "react-i18next";
-import type { FormInstance } from "antd";
+import type { FormInstance } from "@/ui";
 import { providerApi } from "../../../../api/modules/provider";
 import { connectorsApi } from "../../../../api/modules/connectors";
 import { octopThreadsApi } from "../../../../api/modules/octopThreads";

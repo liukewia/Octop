@@ -5,7 +5,7 @@
  * sections, optional review action, and no fabricated backend-unsupported data.
  */
 import { useCallback, useEffect, useState } from "react";
-import { Button, Skeleton, Space, Tag, Tooltip } from "antd";
+import { Button, Skeleton, Space, Tag, Tooltip } from "@/ui";
 import {
   ChevronRight,
   Crosshair,

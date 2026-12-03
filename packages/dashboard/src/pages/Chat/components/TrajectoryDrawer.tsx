@@ -1,4 +1,4 @@
-import { Button, Drawer, Empty, Space, Spin } from "antd";
+import { Button, Drawer, Empty, Space, Spin } from "@/ui";
 import { Download, RefreshCw, X } from "lucide-react";
 import {
   useEffect,
@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { trajectoryApi } from "../../../api/modules/trajectory";
 import { saveBlobAsFile } from "../../../utils/saveBlobAsFile";
 import { useIsMobile } from "../../../hooks/useIsMobile";

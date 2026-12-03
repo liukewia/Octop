@@ -16,7 +16,7 @@ import { isProbablyText } from "../../Agent/Workspace/utils/fileKind";
 import { useChatFilePreview } from "../ChatFilePreviewContext";
 import styles from "../index.module.less";
 
-import { message as antMessage } from "@/utils/antdMessage";
+import { message as antMessage } from "@/utils/message";
 
 /** Files the browser can render inline (vs. pure binary blobs). */
 function isPreviewable(name: string): boolean {

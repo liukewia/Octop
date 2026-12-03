@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
  */
 
 import type { ReactNode } from "react";
-import { Drawer, Empty, Pagination, Skeleton } from "antd";
+import { Drawer, Empty, Pagination, Skeleton } from "@/ui";
 import { useIsMobile } from "../../../../hooks/useIsMobile";
 
 interface MemoryLayerViewProps<T> {

@@ -1,4 +1,4 @@
-import { Popconfirm } from "antd";
+import { Popconfirm } from "@/ui";
 import { FileCode2, Info, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { SkillPackageSkill } from "../../api/types/skillPackage";

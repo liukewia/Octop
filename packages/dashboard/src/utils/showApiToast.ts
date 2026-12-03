@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { apiErrorMessage } from "./apiError";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 /** Show an API error toast with optional i18n fallback and code translation. */
 export function showApiError(

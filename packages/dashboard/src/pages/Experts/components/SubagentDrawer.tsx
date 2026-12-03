@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Button, Drawer, Form, Input, Segmented, Spin } from "antd";
-import { message } from "@/utils/antdMessage";
-import type { FormInstance } from "antd";
+import { Button, Drawer, Form, Input, Segmented, Spin } from "@/ui";
+import { message } from "@/utils/message";
+import type { FormInstance } from "@/ui";
 import { useTranslation } from "react-i18next";
 import ExpertColorPicker from "../../../components/ExpertColorPicker";
 import EmojiPicker from "../../../components/EmojiPicker";

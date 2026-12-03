@@ -9,7 +9,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
-import { Popover } from "antd";
+import { Popover } from "@/ui";
 import cx from "classnames";
 import RootDirSelect from "../../Experts/components/RootDirSelect";
 import { fetchFilesystemDefaults } from "../../Experts/components/agentBackendForm";

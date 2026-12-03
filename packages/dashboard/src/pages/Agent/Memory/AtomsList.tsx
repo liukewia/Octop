@@ -21,7 +21,7 @@ import {
   Tag,
   Tooltip,
   Typography,
-} from "antd";
+} from "@/ui";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

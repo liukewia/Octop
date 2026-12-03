@@ -3,9 +3,9 @@
  */
 import { useMemo, useState } from "react";
 import { Check, Info, X, Zap } from "lucide-react";
-import { Button, Empty, Space, Tag, Tooltip } from "antd";
+import { Button, Empty, Space, Tag, Tooltip } from "@/ui";
 import { Link } from "react-router-dom";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { request } from "../../../../api/request";

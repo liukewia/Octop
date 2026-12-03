@@ -1,4 +1,4 @@
-import { Tag } from "antd";
+import { Tag } from "@/ui";
 import { useTranslation } from "react-i18next";
 import { isKnownPluginGroup } from "./pluginGroups";
 

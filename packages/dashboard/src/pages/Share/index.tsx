@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Button } from "antd";
+import { Button } from "@/ui";
 import { useTranslation } from "react-i18next";
 import {
   fetchPublicShare,

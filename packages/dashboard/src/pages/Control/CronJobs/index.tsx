@@ -8,7 +8,7 @@ import {
   Spin,
   Tooltip,
   Alert,
-} from "antd";
+} from "@/ui";
 import { LayoutGrid, List, RefreshCw } from "lucide-react";
 import type { CronJobSpecOutput } from "../../../api/types";
 import { useTranslation } from "react-i18next";

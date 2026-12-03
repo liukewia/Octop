@@ -5,7 +5,7 @@
  * Configured: segmented tabs switch between site-specific ProviderCards.
  */
 import { useMemo, useState } from "react";
-import { Card, Drawer, Tag } from "antd";
+import { Card, Drawer, Tag } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import type { ProviderPreset, ProviderRow } from "../../useProviders";

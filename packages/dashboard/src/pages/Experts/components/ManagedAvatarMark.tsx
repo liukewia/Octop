@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 

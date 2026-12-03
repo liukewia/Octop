@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Form, Input, Button, Alert, Typography, Space } from "antd";
+import { Form, Input, Button, Alert, Typography, Space } from "@/ui";
 import { User, Lock, IdCard, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

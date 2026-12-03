@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { App, Select, Input, Button, Spin, Progress, Alert } from "antd";
+import { App, Select, Input, Button, Spin, Progress, Alert } from "@/ui";
 
 import { Download, CheckCircle, AlertCircle } from "lucide-react";
 import cx from "classnames";

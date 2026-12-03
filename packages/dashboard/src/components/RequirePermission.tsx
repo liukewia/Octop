@@ -1,4 +1,4 @@
-import { Spin } from "antd";
+import { Spin } from "@/ui";
 import { useLocation } from "react-router-dom";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import { canAccessPath } from "../utils/permissions";

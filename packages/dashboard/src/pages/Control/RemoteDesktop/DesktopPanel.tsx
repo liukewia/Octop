@@ -11,7 +11,7 @@ import {
   Spin,
   Tag,
   Tooltip,
-} from "antd";
+} from "@/ui";
 
 import {
   CheckCircle2,

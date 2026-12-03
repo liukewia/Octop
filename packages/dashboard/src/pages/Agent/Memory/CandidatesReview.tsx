@@ -42,8 +42,8 @@ import {
   Space,
   Tag,
   Typography,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
 import { useTranslation } from "react-i18next";
 

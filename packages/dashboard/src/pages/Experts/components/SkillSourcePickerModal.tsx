@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { Button, Drawer, Empty, Input, List, Segmented, Spin } from "antd";
+import { Button, Drawer, Empty, Input, List, Segmented, Spin } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 import { request } from "../../../api/request";
 import { useAgent } from "../../../context/AgentContext";
 import { ownedSoloExperts } from "../../../utils/sharedExpert";
 import { apiErrorMessage } from "../../../utils/apiError";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import SkillHubTab, {
   hubInstallPresentation,
 } from "../../Agent/Skills/components/SkillHubTab";

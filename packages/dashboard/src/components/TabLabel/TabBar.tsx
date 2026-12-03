@@ -1,4 +1,4 @@
-import { Tabs } from "antd";
+import { Tabs } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import TabLabel, { type TabIcon } from "./index";

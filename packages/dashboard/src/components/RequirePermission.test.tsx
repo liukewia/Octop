@@ -27,7 +27,7 @@ afterEach(() => {
 describe("RequirePermission", () => {
   it("用户信息尚未加载时展示加载状态且不渲染受保护内容", () => {
     const { container } = renderGuard("/admin/users", null);
-    expect(container.querySelector(".ant-spin")).not.toBeNull();
+    expect(container.querySelector('[data-slot="spin"]')).not.toBeNull();
     expect(screen.queryByTestId("protected-content")).toBeNull();
   });
 

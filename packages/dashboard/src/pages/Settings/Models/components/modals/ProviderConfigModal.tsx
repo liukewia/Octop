@@ -18,7 +18,7 @@ import {
   Modal,
   Progress,
   Select,
-} from "antd";
+} from "@/ui";
 
 import { Download, Key, Loader2, Trash2, X, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -1361,7 +1361,7 @@ export function ProviderConfigModal({
                         justifyContent: "space-between",
                         padding: "6px 0",
                         borderBottom:
-                          "1px solid var(--ant-color-split, rgba(0,0,0,0.06))",
+                          "1px solid var(--fn-border, rgba(0,0,0,0.06))",
                       }}
                     >
                       <div>
@@ -1402,7 +1402,7 @@ export function ProviderConfigModal({
                     gap: 8,
                     padding: "6px 0",
                     borderBottom:
-                      "1px solid var(--ant-color-split, rgba(0,0,0,0.06))",
+                      "1px solid var(--fn-border, rgba(0,0,0,0.06))",
                   }}
                 >
                   <Loader2 size={12} />

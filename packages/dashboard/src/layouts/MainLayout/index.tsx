@@ -1,4 +1,4 @@
-import { Layout } from "antd";
+import { Layout } from "@/ui";
 import { lazy, Suspense, useEffect, useState, useCallback } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../Sidebar";

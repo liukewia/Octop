@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Switch } from "antd";
+import { Switch } from "@/ui";
 import { RefreshCw, Sparkles } from "lucide-react";
-import { modal } from "../../../utils/antdModal";
+import { modal } from "../../../utils/modal";
 import {
   getDesktopBridge,
   type DesktopClientSettings,

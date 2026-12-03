@@ -8,8 +8,8 @@ import {
   Select,
   Switch,
   Typography,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
 import { Activity, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";

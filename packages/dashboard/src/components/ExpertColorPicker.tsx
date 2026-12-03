@@ -1,6 +1,6 @@
-import { ColorPicker, Tooltip } from "antd";
+import { ColorPicker, Tooltip } from "@/ui";
 import { useTranslation } from "react-i18next";
-import type { AggregationColor } from "antd/es/color-picker/color";
+import type { AggregationColor } from "@/ui";
 import cx from "classnames";
 import {
   DEFAULT_PALETTE,

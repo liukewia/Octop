@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Button, Form, Radio, Select, Tag } from "antd";
+import { Button, Form, Radio, Select, Tag } from "@/ui";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -228,7 +228,7 @@ export function ResourceVisibilityFields({
             );
           }}
           tagRender={(props) => {
-            const group = byId.get(props.value);
+            const group = byId.get(String(props.value));
             return (
               <Tag
                 className={styles.groupTag}

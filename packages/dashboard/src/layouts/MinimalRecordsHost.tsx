@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { message as antMessage } from "@/utils/antdMessage";
+import { message as antMessage } from "@/utils/message";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "../utils/apiError";
 import { useAgent, selectEnabledExperts } from "../context/AgentContext";

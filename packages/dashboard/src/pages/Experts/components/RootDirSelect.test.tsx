@@ -13,7 +13,7 @@ vi.mock("../../../api/request", () => ({
   request: vi.fn(),
 }));
 
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: {
     error: vi.fn(),
     success: vi.fn(),
@@ -27,19 +27,38 @@ import RootDirSelect from "./RootDirSelect";
 
 const mockedRequest = vi.mocked(request);
 
+/** The picker is a combobox that reveals a `role="tree"` surface. */
 function openDropdown() {
   fireEvent.mouseDown(screen.getByRole("combobox"));
-  return document.querySelector(".ant-select-dropdown") as HTMLElement;
+  return screen.getByRole("tree");
+}
+
+function treeNodes(tree: HTMLElement) {
+  return Array.from(tree.querySelectorAll<HTMLElement>('[role="treeitem"]'));
+}
+
+/** Nesting is exposed as `aria-level` (1 = tree root). */
+function levelOf(node: HTMLElement) {
+  return Number(node.getAttribute("aria-level") ?? 1);
+}
+
+function nodeByText(tree: HTMLElement, text: string) {
+  const node = treeNodes(tree).find(
+    (n) => (n.textContent ?? "").trim() === text,
+  );
+  expect(node).toBeTruthy();
+  return node as HTMLElement;
+}
+
+function expandNode(tree: HTMLElement, text: string) {
+  fireEvent.click(within(nodeByText(tree, text)).getByLabelText("Expand"));
 }
 
 /** Action buttons are hover-only; reveal them before clicking. */
-function hoverTreeNode(dropdown: HTMLElement, text: string) {
-  const node = Array.from(
-    dropdown.querySelectorAll(".ant-select-tree-treenode"),
-  ).find((n) => n.textContent?.includes(text));
-  expect(node).toBeTruthy();
-  fireEvent.mouseEnter(node!);
-  return node as HTMLElement;
+function hoverTreeNode(tree: HTMLElement, text: string) {
+  const node = nodeByText(tree, text);
+  fireEvent.mouseEnter(node);
+  return node;
 }
 
 describe("<RootDirSelect /> mkdir + rename", () => {
@@ -115,10 +134,7 @@ describe("<RootDirSelect /> mkdir + rename", () => {
       </I18nextProvider>,
     );
 
-    fireEvent.mouseDown(screen.getByRole("combobox"));
-    const dropdown = document.querySelector(
-      ".ant-select-dropdown",
-    ) as HTMLElement;
+    const dropdown = openDropdown();
 
     await waitFor(() => within(dropdown).getByText("wally"));
     await waitFor(() => within(dropdown).getByText("tmp"));
@@ -157,10 +173,7 @@ describe("<RootDirSelect /> mkdir + rename", () => {
       </I18nextProvider>,
     );
 
-    fireEvent.mouseDown(screen.getByRole("combobox"));
-    const dropdown = document.querySelector(
-      ".ant-select-dropdown",
-    ) as HTMLElement;
+    const dropdown = openDropdown();
 
     // Selected value and siblings come from ancestor prefetch (API only).
     await waitFor(() => within(dropdown).getByText("jubaoliang"));
@@ -184,13 +197,9 @@ describe("<RootDirSelect /> mkdir + rename", () => {
     expect(onChange).not.toHaveBeenCalled();
 
     // No root-level duplicate titled with the absolute path.
-    const rootLevelTitles = Array.from(
-      dropdown.querySelectorAll(".ant-select-tree-treenode"),
-    )
-      .filter(
-        (n) => n.querySelectorAll(".ant-select-tree-indent-unit").length === 0,
-      )
-      .map((n) => n.textContent ?? "");
+    const rootLevelTitles = treeNodes(dropdown)
+      .filter((node) => levelOf(node) === 1)
+      .map((node) => node.textContent ?? "");
     expect(
       rootLevelTitles.some((text) =>
         text.includes("/Users/jubaoliang/新建文件夹"),
@@ -219,7 +228,7 @@ describe("<RootDirSelect /> mkdir + rename", () => {
     );
 
     const dropdown = openDropdown();
-    fireEvent.click(dropdown.querySelector(".ant-select-tree-switcher")!);
+    expandNode(dropdown, "/");
     await waitFor(() => within(dropdown).getByText("Users"));
 
     hoverTreeNode(dropdown, "Users");
@@ -242,7 +251,7 @@ describe("<RootDirSelect /> mkdir + rename", () => {
       </I18nextProvider>,
     );
 
-    const item = container.querySelector(".ant-select-selection-item");
+    const item = container.querySelector('[data-slot="tree-select-value"]');
     expect(item).toHaveTextContent("/Users/jubaoliang/workspace");
   });
 
@@ -255,7 +264,9 @@ describe("<RootDirSelect /> mkdir + rename", () => {
       </I18nextProvider>,
     );
 
-    const selector = container.querySelector(".ant-select-selector");
+    const selector = container.querySelector(
+      '[data-slot="tree-select-trigger"]',
+    );
     expect(selector).toBeTruthy();
     expect(
       selector!.querySelector('[data-testid="root-dir-mkdir-/"]'),
@@ -277,15 +288,15 @@ describe("<RootDirSelect /> mkdir + rename", () => {
     );
 
     const dropdown = openDropdown();
-    fireEvent.click(dropdown.querySelector(".ant-select-tree-switcher")!);
+    expandNode(dropdown, "/");
     await waitFor(() => within(dropdown).getByText("Users"));
 
     // Actions stay in the tree dropdown…
-    expect(
-      within(dropdown).getByTestId("root-dir-mkdir-/"),
-    ).toBeInTheDocument();
-    // …but never in the input chrome (treeNodeLabelProp=value, no treeTitleRender).
-    const selector = container.querySelector(".ant-select-selector");
+    expect(within(dropdown).getByTestId("root-dir-mkdir-/")).toBeInTheDocument();
+    // …but never in the input chrome (treeNodeLabelProp=value, no tree title).
+    const selector = container.querySelector(
+      '[data-slot="tree-select-trigger"]',
+    );
     expect(selector).toBeTruthy();
     expect(
       selector!.querySelector('[data-testid="root-dir-mkdir-/"]'),

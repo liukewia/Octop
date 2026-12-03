@@ -7,12 +7,12 @@ import {
   type ReactNode,
   type SyntheticEvent,
 } from "react";
-import { Input, Spin, TreeSelect } from "antd";
-import type { TreeSelectProps } from "antd";
+import { Input, Spin, TreeSelect } from "@/ui";
+import type { TreeSelectProps } from "@/ui";
 import { ChevronDown, FolderPlus, Pencil } from "lucide-react";
 import cx from "classnames";
 import { useTranslation } from "react-i18next";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { isImeComposing } from "@/utils/ime";
 import { request } from "../../../api/request";
 import {

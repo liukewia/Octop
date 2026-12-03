@@ -21,9 +21,9 @@ import {
   Tabs,
   Tag,
   Typography,
-} from "antd";
-import { message } from "@/utils/antdMessage";
-import { modal } from "@/utils/antdModal";
+} from "@/ui";
+import { message } from "@/utils/message";
+import { modal } from "@/utils/modal";
 
 import {
   BookOpen,

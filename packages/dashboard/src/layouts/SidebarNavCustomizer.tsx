@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
-import { Button, Drawer, Input, Popconfirm } from "antd";
+import { Button, Drawer, Input, Popconfirm } from "@/ui";
 import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, GripVertical, Plus, Trash2 } from "lucide-react";
-import { message } from "../utils/antdMessage";
+import { message } from "../utils/message";
 import { apiErrorMessage } from "../utils/apiError";
 import { preferencesApi } from "../api/modules/preferences";
 import {

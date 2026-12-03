@@ -6,8 +6,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 
 import {
   Pencil,

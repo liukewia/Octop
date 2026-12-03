@@ -13,7 +13,7 @@ import {
   Switch,
   Tooltip,
   Typography,
-} from "antd";
+} from "@/ui";
 import {
   LayoutGrid,
   List,
@@ -45,7 +45,7 @@ import {
   OctopCardState,
   OctopCardTitleBlock,
 } from "@/components/OctopCard";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { request } from "../../../api/request";
 import {
   userGroupsApi,

@@ -1,7 +1,7 @@
 /**
  * AddProviderCard — dashed "+" card that opens the custom-provider drawer.
  */
-import { Card } from "antd";
+import { Card } from "@/ui";
 import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

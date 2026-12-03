@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 
 import styles from "./MetricHeatmap.module.less";
 

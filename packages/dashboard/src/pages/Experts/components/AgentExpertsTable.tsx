@@ -8,12 +8,12 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Popconfirm, Switch, Tag, Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Popconfirm, Switch, Tag, Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 import { copyText } from "@/utils/copyText";
 import { ResizableTable } from "@/components/ResizableTable";
 
-import type { ColumnsType } from "antd/es/table";
+import type { ColumnsType } from "@/ui";
 import {
   Copy,
   Pencil,
@@ -137,11 +137,11 @@ export default function AgentExpertsTable({
       //   - table header row
       //   - gap + pagination row (measured live so i18n / pageSize changes
       //     and the body's horizontal scrollbar never overlap it)
-      const headerEl =
-        wrap.querySelector<HTMLElement>(".ant-table-thead") ??
-        wrap.querySelector<HTMLElement>(".ant-table-header");
+      const headerEl = wrap.querySelector<HTMLElement>(
+        '[data-slot="table-header"]',
+      );
       const paginationEl = wrap.querySelector<HTMLElement>(
-        ".ant-table-pagination",
+        '[data-slot="pagination"]',
       );
       const headerH = headerEl ? headerEl.getBoundingClientRect().height : 55;
       let paginationH = 0;

@@ -4,7 +4,7 @@
  * All providers are admin-managed. Local runtimes cannot be deleted.
  */
 import { useEffect, useState } from "react";
-import { App, Button, Card, Switch, Tooltip } from "antd";
+import { App, Button, Card, Switch, Tooltip } from "@/ui";
 
 import { Pencil, Trash2, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";

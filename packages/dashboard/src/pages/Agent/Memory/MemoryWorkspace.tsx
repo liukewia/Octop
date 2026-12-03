@@ -1,6 +1,6 @@
 import ui from "./LibraryPage.module.less";
 import { useEffect, useId, useRef, useState } from "react";
-import { Empty, Segmented } from "antd";
+import { Empty, Segmented } from "@/ui";
 import cx from "classnames";
 import { useTranslation } from "react-i18next";
 import tabStyles from "../../../components/TabLabel/index.module.less";

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Dropdown, Switch } from "antd";
-import type { MenuProps } from "antd";
+import { Dropdown, Switch } from "@/ui";
+import type { MenuProps } from "@/ui";
 import { useTranslation } from "react-i18next";
 import {
   MoreVertical,

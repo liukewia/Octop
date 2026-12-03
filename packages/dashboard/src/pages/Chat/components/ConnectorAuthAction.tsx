@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { KeyRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   connectorsApi,
   type ConnectorInstance,

@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { App } from "antd";
+import { App } from "@/ui";
 import cx from "classnames";
 
 import { useIsMobile } from "../../../hooks/useIsMobile";

@@ -177,30 +177,8 @@
   gap: 6px;
 }
 
-.baseDrawer :global(.ant-drawer-body) {
-  padding-top: 12px;
-}
-
-.baseForm :global(.ant-form-item) {
-  margin-bottom: 16px;
-}
-
-.baseForm :global(.ant-form-item:last-child) {
-  margin-bottom: 0;
-}
-
 .textAssistField {
   margin-bottom: 4px !important;
-}
-
-.baseForm :global(.ant-form-item-label) {
-  padding-bottom: 6px !important;
-}
-
-.baseForm :global(.ant-form-item-label > label) {
-  height: auto;
-  color: var(--fn-text-secondary);
-  font-size: 13px;
 }
 
 .iconPicker {
@@ -282,11 +260,6 @@
 
   & + & {
     border-top: 1px solid var(--fn-border-secondary);
-  }
-
-  :global(.ant-switch) {
-    flex-shrink: 0;
-    margin-top: 2px;
   }
 }
 
@@ -371,14 +344,6 @@
   overflow-y: auto;
   /* Keep list cards clear of the vertical scrollbar. */
   padding: 4px 12px 4px 2px;
-}
-
-.list :global(.ant-list-items) {
-  padding-bottom: 8px;
-}
-
-.list :global(.ant-list-item) {
-  border-bottom: none !important;
 }
 
 .listRow {
@@ -866,13 +831,11 @@
   overflow: auto;
   padding: 8px 8px 12px;
 
-  :global(.ant-tree),
   :global(.octop-tree) {
     background: transparent;
     font-size: 13px;
   }
 
-  :global(.ant-tree-switcher),
   :global(.octop-tree-switcher) {
     display: inline-flex;
     align-items: center;
@@ -881,18 +844,15 @@
     color: var(--fn-text-tertiary);
   }
 
-  :global(.ant-tree-treenode),
   :global(.octop-tree-treenode) {
     align-items: center;
     padding-bottom: 2px;
   }
 
-  :global(.ant-tree-indent-unit),
   :global(.octop-tree-indent-unit) {
     width: 14px;
   }
 
-  :global(.ant-tree-node-content-wrapper),
   :global(.octop-tree-node-content-wrapper) {
     display: inline-flex;
     align-items: center;
@@ -904,20 +864,16 @@
     transition: background 0.15s ease;
   }
 
-  :global(.ant-tree-node-content-wrapper:hover),
   :global(.octop-tree-node-content-wrapper:hover) {
     background: var(--fn-bg-hover);
   }
 
-  :global(.ant-tree-node-content-wrapper.ant-tree-node-selected),
-  :global(.ant-tree-node-content-wrapper.ant-tree-node-selected:hover),
   :global(.octop-tree-node-content-wrapper.octop-tree-node-selected),
   :global(.octop-tree-node-content-wrapper.octop-tree-node-selected:hover) {
     background: var(--fn-bg-hover) !important;
     color: var(--fn-text-primary) !important;
   }
 
-  :global(.ant-tree-title),
   :global(.octop-tree-title) {
     display: inline-flex;
     max-width: 100%;
@@ -1236,17 +1192,14 @@
 
 .pageTabs {
   @media (min-width: 768px) {
-    :global(.octop-tabs-content-holder),
-    :global(.ant-tabs-content-holder) {
+    :global(.octop-tabs-content-holder) {
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     :global(.octop-tabs-content),
-    :global(.ant-tabs-content),
-    :global(.octop-tabs-tabpane-active),
-    :global(.ant-tabs-tabpane-active) {
+    :global(.octop-tabs-tabpane-active) {
       display: flex;
       flex: 1 1 auto;
       flex-direction: column;
@@ -1268,11 +1221,8 @@
 
 .pageTabs:has(.graphPane) {
   :global(.octop-tabs-content-holder),
-  :global(.ant-tabs-content-holder),
   :global(.octop-tabs-content),
-  :global(.ant-tabs-content),
-  :global(.octop-tabs-tabpane-active),
-  :global(.ant-tabs-tabpane-active) {
+  :global(.octop-tabs-tabpane-active) {
     overflow: visible;
   }
 }
@@ -1962,32 +1912,6 @@
   min-height: 0;
 }
 
-.textEditorDrawer {
-  :global(.ant-drawer-header) {
-    border-bottom: 1px solid var(--fn-border-primary);
-    padding: 14px 20px;
-  }
-
-  :global(.ant-drawer-footer) {
-    border-top: 1px solid var(--fn-border-primary);
-  }
-
-  :global(.ant-drawer-content),
-  :global(.ant-drawer-wrapper-body) {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  :global(.ant-drawer-body) {
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-}
-
 .textEditorTitle {
   display: flex;
   flex-direction: column;
@@ -2088,13 +2012,6 @@
 
   &[hidden] {
     display: none !important;
-  }
-
-  :global(.ant-form-item),
-  :global(.ant-form-item-control),
-  :global(.ant-form-item-control-input),
-  :global(.ant-form-item-control-input-content) {
-    height: 100%;
   }
 }
 

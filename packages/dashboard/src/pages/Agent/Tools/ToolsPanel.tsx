@@ -5,10 +5,10 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { Empty, Segmented, Spin, Switch, Tooltip } from "antd";
+import { Empty, Segmented, Spin, Switch, Tooltip } from "@/ui";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   agentToolsApi,
   type ToolSettingsItem,

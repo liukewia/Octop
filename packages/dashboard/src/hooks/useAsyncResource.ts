@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { TFunction } from "i18next";
 import { apiErrorMessage } from "../utils/apiError";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 export interface UseAsyncResourceOptions {
   /** When false, skips fetch and resets to initialValue. */

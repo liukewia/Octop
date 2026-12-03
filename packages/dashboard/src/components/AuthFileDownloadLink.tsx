@@ -15,7 +15,7 @@ import { requestBlob } from "../api/request";
 import { saveBlobAsFile } from "../utils/saveBlobAsFile";
 import { isDataUrl, needsAuthBlobFetch } from "../utils/toolMediaBlocks";
 
-import { message as antMessage } from "@/utils/antdMessage";
+import { message as antMessage } from "@/utils/message";
 
 function apiPathForBlobFetch(fetchUrl: string): string {
   if (fetchUrl.startsWith("http")) {

@@ -9,7 +9,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { Alert, App, Empty, Form, Input, Spin, Tabs } from "antd";
+import { Alert, App, Empty, Form, Input, Spin, Tabs } from "@/ui";
 
 import {
   Download,

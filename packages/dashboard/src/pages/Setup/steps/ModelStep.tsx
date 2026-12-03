@@ -14,8 +14,8 @@ import {
   Divider,
   Switch,
   Modal,
-} from "antd";
-import { message } from "@/utils/antdMessage";
+} from "@/ui";
+import { message } from "@/utils/message";
 
 import { Plus, Trash2, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";

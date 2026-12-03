@@ -6,7 +6,7 @@ import {
   type CSSProperties,
   type ComponentType,
 } from "react";
-import { Button, Modal, Tour, theme, type TourStepProps } from "antd";
+import { Button, Modal, Tour, theme, type TourStepProps } from "@/ui";
 import {
   ArrowLeft,
   ArrowRight,

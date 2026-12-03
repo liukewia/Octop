@@ -9,9 +9,9 @@ import {
   Spin,
   Switch,
   Tooltip,
-} from "antd";
+} from "@/ui";
 import { MessageSquare } from "lucide-react";
-import type { FormInstance } from "antd";
+import type { FormInstance } from "@/ui";
 import cx from "classnames";
 import { useTranslation } from "react-i18next";
 import { acpApi } from "../../../../api/modules/acp";

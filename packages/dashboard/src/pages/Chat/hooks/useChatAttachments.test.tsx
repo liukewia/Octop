@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { DragEvent } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { uploadFile } from "../../../api/modules/upload";
 import { DESKTOP_FILE_DROP_EVENT } from "../../../utils/desktopFileDrop";
 import { useChatAttachments } from "./useChatAttachments";
@@ -14,7 +14,7 @@ vi.mock("../../../api/modules/upload", () => ({
   uploadFile: vi.fn(),
 }));
 
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: { error: vi.fn(), warning: vi.fn() },
 }));
 

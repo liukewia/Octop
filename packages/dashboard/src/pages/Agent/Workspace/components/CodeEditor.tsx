@@ -12,7 +12,7 @@
 
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Spin } from "antd";
+import { Spin } from "@/ui";
 import type { OnMount } from "@monaco-editor/react";
 import { useTheme } from "../../../../context/ThemeContext";
 import { getEditorLanguage } from "../utils/editorLanguage";

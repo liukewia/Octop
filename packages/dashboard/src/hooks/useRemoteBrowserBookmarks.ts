@@ -8,7 +8,7 @@ import {
 import { normalizeUrl } from "../utils/normalizeUrl";
 import { showApiError } from "../utils/showApiToast";
 
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 const MAX_BOOKMARKS = 12;
 

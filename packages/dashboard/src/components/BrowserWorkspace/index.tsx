@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Button, Select, Tag, Tooltip, Space } from "antd";
+import { Button, Select, Tag, Tooltip, Space } from "@/ui";
 import { useTranslation } from "react-i18next";
 import {
   AlertTriangle,

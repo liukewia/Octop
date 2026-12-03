@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
-import { Skeleton } from "antd";
+import { Skeleton } from "@/ui";
 import {
   ChevronDown,
   ChevronRight,

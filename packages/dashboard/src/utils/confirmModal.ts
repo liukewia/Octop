@@ -1,5 +1,5 @@
-import type { ModalFuncProps } from "antd";
-import { modal } from "./antdModal";
+import type { ModalFuncProps } from "@/ui";
+import { modal } from "./modal";
 
 const MOBILE_BREAKPOINT = 768;
 

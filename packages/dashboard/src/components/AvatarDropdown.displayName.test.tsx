@@ -88,7 +88,7 @@ describe("AvatarDropdown personal settings", () => {
 
     const cancel = await screen.findByRole("button", { name: "common.cancel" });
     const save = screen.getByRole("button", { name: "common.save" });
-    const footer = cancel.closest(".ant-drawer-footer");
+    const footer = cancel.closest(".octop-drawer-footer");
     expect(footer).toContainElement(save);
     expect(
       screen.queryByRole("button", { name: "account.saveDisplayName" }),
@@ -129,7 +129,7 @@ describe("AvatarDropdown personal settings", () => {
       screen.getByRole("button", { name: "account.changePassword" }),
     ).toBeInTheDocument();
     expect(
-      document.querySelector(".ant-drawer-right, .octop-drawer-right"),
+      document.querySelector(".octop-drawer-right"),
     ).toBeTruthy();
   });
 });

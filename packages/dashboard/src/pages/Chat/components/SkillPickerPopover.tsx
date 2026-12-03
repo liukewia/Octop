@@ -6,7 +6,7 @@ import cx from "classnames";
 import SearchablePickerPanel, {
   pickerStyles,
 } from "../../../components/ChatPicker/SearchablePickerPanel";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import type { SkillSpec } from "../../Agent/Skills/useSkills";
 import {
   resolveSkillDisplayName,

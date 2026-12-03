@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Button, Input, Modal, Select } from "antd";
+import { Alert, Button, Input, Modal, Select } from "@/ui";
 import { ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   octopSettingsApi,
   type CaptchaSettings,

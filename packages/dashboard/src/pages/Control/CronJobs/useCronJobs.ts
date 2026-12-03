@@ -18,7 +18,7 @@ import {
   onceRunAtFromTrigger,
   scheduleFieldFromTrigger,
 } from "./onceSchedule";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 
 import {
   defaultModelFromForm,

@@ -8,7 +8,7 @@ import {
   Radio,
   Typography,
   Spin,
-} from "antd";
+} from "@/ui";
 
 import { Activity, Check, CheckCircle, Search, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";

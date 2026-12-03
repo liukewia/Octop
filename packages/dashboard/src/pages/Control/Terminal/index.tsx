@@ -1,7 +1,7 @@
 import { useEffect, useRef, useCallback, useState, useMemo, memo } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Dropdown, Tooltip } from "antd";
-import type { MenuProps } from "antd";
+import { Button, Dropdown, Tooltip } from "@/ui";
+import type { MenuProps } from "@/ui";
 import {
   Plus,
   SquareTerminal,

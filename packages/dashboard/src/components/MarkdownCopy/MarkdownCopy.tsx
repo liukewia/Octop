@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
-import { Button, Switch, Input } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Button, Switch, Input } from "@/ui";
+import { message } from "@/utils/message";
 
 import { Copy } from "lucide-react";
 import Markdown from "../Markdown/LazyMarkdown";

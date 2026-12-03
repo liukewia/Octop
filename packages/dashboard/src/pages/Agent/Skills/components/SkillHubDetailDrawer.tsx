@@ -1,6 +1,6 @@
 // dashboard/src/pages/Agent/Skills/components/SkillHubDetailDrawer.tsx
 import type { ReactNode } from "react";
-import { Drawer, Button, Tag, Empty } from "antd";
+import { Drawer, Button, Tag, Empty } from "@/ui";
 import {
   CircleCheck,
   Download,

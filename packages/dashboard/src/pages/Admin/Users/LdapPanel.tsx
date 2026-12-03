@@ -9,7 +9,7 @@ import {
   Spin,
   Switch,
   Tag,
-} from "antd";
+} from "@/ui";
 import {
   Check,
   CheckCircle2,
@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import {
   ssoApi,
   type LdapConfig,

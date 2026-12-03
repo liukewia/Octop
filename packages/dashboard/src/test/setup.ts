@@ -42,27 +42,35 @@ vi.mock("react-i18next", async (importOriginal) => {
     );
   };
 
+  // The returned object and `t` are module-level constants on purpose: real
+  // i18next keeps them stable, and a fresh `t` per render makes every
+  // `useEffect(..., [t])` re-run forever (loading states then never settle).
+  const t = (
+    key: string,
+    fallback?: string | TOptions,
+    options?: TOptions,
+  ): string => {
+    if (typeof fallback === "string") return interpolate(fallback, options);
+    if (fallback && typeof fallback === "object") {
+      const template = fallback.defaultValue ?? key;
+      return interpolate(template, fallback);
+    }
+    return key;
+  };
+
+  const translation = {
+    t,
+    i18n: {
+      language: "zh",
+      changeLanguage: () => Promise.resolve(),
+      exists: () => false,
+    },
+    ready: true,
+  };
+
   return {
     ...actual,
-    useTranslation: () => ({
-      t: (
-        key: string,
-        fallback?: string | TOptions,
-        options?: TOptions,
-      ): string => {
-        if (typeof fallback === "string") return interpolate(fallback, options);
-        if (fallback && typeof fallback === "object") {
-          const template = fallback.defaultValue ?? key;
-          return interpolate(template, fallback);
-        }
-        return key;
-      },
-      i18n: {
-        language: "zh",
-        changeLanguage: () => Promise.resolve(),
-        exists: () => false,
-      },
-    }),
+    useTranslation: () => translation,
     Trans: ({ children }: { children?: React.ReactNode }) => children,
   };
 });
@@ -122,19 +130,15 @@ if (typeof window !== "undefined") {
   }
 
   // jsdom doesn't implement ``getComputedStyle().transition`` properly,
-  // so antd's wave / motion can throw — silence that one noisy console
+  // so motion-driven components can throw — silence that one noisy console
   // warning without hiding real errors.
   const _origError = console.error.bind(console);
   console.error = (...args: unknown[]) => {
     const first = args[0];
     if (
       typeof first === "string" &&
-      (first.includes(
-        "Not implemented: HTMLFormElement.prototype.requestSubmit",
-      ) ||
-        first.includes("React does not recognize the") ||
-        first.includes("antd: ") ||
-        first.includes("[antd:"))
+      (first.includes("Not implemented: HTMLFormElement.prototype.requestSubmit") ||
+        first.includes("React does not recognize the"))
     ) {
       return;
     }

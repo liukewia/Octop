@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { Button, ConfigProvider, Tooltip } from "antd";
+import { Button, ConfigProvider, Tooltip } from "@/ui";
 import {
   AppWindow,
   GripHorizontal,

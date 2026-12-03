@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { requestUpload } from "../api/request";
-import { modal } from "./antdModal";
+import { modal } from "./modal";
 import { copyText } from "./copyText";
 import { shareDownloadLink } from "./downloadLink";
 
@@ -9,9 +9,9 @@ vi.mock("../api/config", () => ({
   getApiUrl: (path: string) => `/api${path}`,
 }));
 vi.mock("../api/request", () => ({ requestUpload: vi.fn() }));
-vi.mock("./antdModal", () => ({ modal: { confirm: vi.fn() } }));
+vi.mock("./modal", () => ({ modal: { confirm: vi.fn() } }));
 vi.mock("./copyText", () => ({ copyText: vi.fn() }));
-vi.mock("./antdMessage", () => ({
+vi.mock("./message", () => ({
   message: { success: vi.fn(), error: vi.fn() },
 }));
 

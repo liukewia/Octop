@@ -2,8 +2,8 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Modal, Switch, Tag, Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Modal, Switch, Tag, Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 import { copyText } from "@/utils/copyText";
 
 import {

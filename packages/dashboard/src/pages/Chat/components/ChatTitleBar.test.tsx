@@ -4,12 +4,12 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { modal } from "../../../utils/antdModal";
+import { modal } from "../../../utils/modal";
 import ChatTitleBar, { ChatSidePanelToggle } from "./ChatTitleBar";
 import type { Session } from "../hooks/useSessions";
 import styles from "../index.module.less";
 
-vi.mock("../../../utils/antdModal", () => ({
+vi.mock("../../../utils/modal", () => ({
   modal: { confirm: vi.fn() },
 }));
 

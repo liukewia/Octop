@@ -8,7 +8,7 @@ import React, {
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import cx from "classnames";
-import { Button, Input, Spin, Segmented } from "antd";
+import { Button, Input, Spin, Segmented } from "@/ui";
 import { SquareTerminal, Send, Square } from "lucide-react";
 import AssistantFrame, {
   type AssistantPlacement,

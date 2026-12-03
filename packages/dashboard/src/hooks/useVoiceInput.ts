@@ -12,7 +12,7 @@ import {
   useVoiceConfig,
 } from "./useVoiceConfig";
 
-import { message as antMessage } from "@/utils/antdMessage";
+import { message as antMessage } from "@/utils/message";
 
 interface BrowserSpeechRecognitionAlternative {
   transcript?: string;

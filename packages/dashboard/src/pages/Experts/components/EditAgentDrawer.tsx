@@ -13,7 +13,7 @@ import {
   Select,
   Spin,
   Switch,
-} from "antd";
+} from "@/ui";
 
 import {
   acpApi,

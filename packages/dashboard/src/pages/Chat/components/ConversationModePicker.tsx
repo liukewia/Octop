@@ -6,7 +6,7 @@ import {
   MessageCircleQuestion,
   type LucideIcon,
 } from "lucide-react";
-import { Popover, Tooltip } from "antd";
+import { Popover, Tooltip } from "@/ui";
 import cx from "classnames";
 import type { ConversationMode } from "../utils/conversationMode";
 import styles from "../index.module.less";

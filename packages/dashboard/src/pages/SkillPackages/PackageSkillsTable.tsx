@@ -1,5 +1,5 @@
-import { Popconfirm, Tooltip } from "antd";
-import type { ColumnsType } from "antd/es/table";
+import { Popconfirm, Tooltip } from "@/ui";
+import type { ColumnsType } from "@/ui";
 import { Eye, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";

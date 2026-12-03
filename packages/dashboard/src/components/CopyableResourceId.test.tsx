@@ -14,7 +14,7 @@ vi.mock("@/utils/copyText", () => ({
   copyText: mocks.copyText,
 }));
 
-vi.mock("@/utils/antdMessage", () => ({
+vi.mock("@/utils/message", () => ({
   message: {
     success: mocks.success,
     error: mocks.error,

@@ -1,4 +1,4 @@
-import { Empty } from "antd";
+import { Empty } from "@/ui";
 import { useTranslation } from "react-i18next";
 import PageShell from "../../layouts/PageShell";
 

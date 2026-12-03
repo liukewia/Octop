@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Alert, Button, Spin } from "antd";
-import { CheckCircleOutlined } from "@ant-design/icons";
+import { Alert, Button, Spin } from "@/ui";
+import { CircleCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 
@@ -120,7 +120,7 @@ export function AgentlyAuth({
         }
         role="status"
       >
-        {auth?.status === "authorized" && <CheckCircleOutlined />}
+        {auth?.status === "authorized" && <CircleCheck />}
         {auth ? statusLabels[auth.status] : !error && <Spin size="small" />}
       </div>
       {(error || auth?.error) && (

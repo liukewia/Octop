@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Drawer, Tabs, type DrawerProps } from "antd";
+import { Drawer, Tabs, type DrawerProps } from "@/ui";
 import { useTranslation } from "react-i18next";
 
 export function KnowledgeSettingsDrawer({

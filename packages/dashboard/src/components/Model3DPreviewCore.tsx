@@ -5,7 +5,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button, Tooltip } from "antd";
+import { Button, Tooltip } from "@/ui";
 import {
   AlertCircle,
   ArrowDownToLine,

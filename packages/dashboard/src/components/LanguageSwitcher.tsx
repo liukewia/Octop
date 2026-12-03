@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Tooltip } from "@/ui";
+import { message } from "@/utils/message";
 
 import { preferencesApi } from "../api/modules/preferences";
 import { applyUserLocale } from "../utils/locale";

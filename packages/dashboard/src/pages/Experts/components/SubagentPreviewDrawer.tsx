@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Drawer, Spin } from "antd";
-import { message } from "@/utils/antdMessage";
+import { Drawer, Spin } from "@/ui";
+import { message } from "@/utils/message";
 
 import { useTranslation } from "react-i18next";
 import { getSubagentCatalogItem } from "../../../api/modules/subagents";

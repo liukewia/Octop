@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Segmented, Typography } from "antd";
+import { Segmented, Typography } from "@/ui";
 import AgentSelector from "../components/AgentSelector";
 import RemoteDisconnectBanner from "../components/RemoteDisconnectBanner";
 import { useAgent } from "../context/AgentContext";

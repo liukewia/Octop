@@ -1,5 +1,5 @@
 import { ArrowLeftRight, Sparkles } from "lucide-react";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { useTranslation } from "react-i18next";
 import { Button as UiButton } from "@octop/ui";
 import { useLayoutMode } from "../context/LayoutModeContext";

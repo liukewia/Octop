@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Checkbox, Drawer, Input, Spin } from "antd";
+import { Button, Checkbox, Drawer, Input, Spin } from "@/ui";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { message } from "@/utils/antdMessage";
+import { message } from "@/utils/message";
 import { useTranslation } from "react-i18next";
 
 import {

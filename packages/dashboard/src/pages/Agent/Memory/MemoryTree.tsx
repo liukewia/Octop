@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useId } from "react";
-import { Button, Drawer, Skeleton, Space, Tag, Typography } from "antd";
+import { Button, Drawer, Skeleton, Space, Tag, Typography } from "@/ui";
 import {
   ArrowRight,
   BookOpen,

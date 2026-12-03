@@ -4,7 +4,7 @@ import {
   type ReactNode,
 } from "react";
 import cx from "classnames";
-import { Tooltip } from "antd";
+import { Tooltip } from "@/ui";
 import { useTranslation } from "react-i18next";
 import ExpertAgentAvatar from "./ExpertAgentAvatar";
 import { useChatAgentProfile } from "../ChatAgentProfileContext";
