@@ -72,32 +72,31 @@
   flex: 1;
   min-height: 0;
 
-  :global(.octop-tabs) {
+  :global([data-slot="tabs"]) {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
   }
 
-  :global(.octop-tabs-nav) {
+  :global([data-slot="tabs-header"]) {
     flex-shrink: 0;
-    margin-bottom: 12px;
+    margin-bottom: 4px;
   }
 
-  :global(.octop-tabs-content-holder) {
+  :global([data-slot="tabs-content"]) {
     flex: 1;
     min-height: 0;
     overflow: auto;
-    /* Keep card tops / hover translateY inside the scrollport. */
     padding-right: 12px;
   }
 
-  :global(.octop-tabs-content) {
-    height: 100% !important;
+  :global([data-slot="tabs-panel"][data-state="active"]) {
+    height: 100%;
   }
 
   @media (max-width: 767px) {
-    :global(.octop-tabs-content-holder) {
+    :global([data-slot="tabs-content"]) {
       padding-right: 0;
     }
   }
@@ -549,33 +548,25 @@
   }
 }
 
-// Shared card chrome aligned with components/OctopCard (Experts language).
+// Shared card chrome aligned with components/OctopCard.
 #skills-card-shell() {
-  background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-card-border-subtle);
-  border-radius: var(--fn-radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   cursor: pointer;
   overflow: hidden;
   outline: none;
   min-height: 196px;
-  transition: transform 0.2s;
+  transition: border-color 0.15s ease;
 
   &:hover {
-    transform: translateY(-1px);
-
-    @media (max-width: 767px) {
-      transform: none;
-    }
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
-    outline-offset: 2px;
-  }
-
-  &:active {
-    transform: translateY(0);
-    transition-duration: 0.05s;
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
   }
 }
 

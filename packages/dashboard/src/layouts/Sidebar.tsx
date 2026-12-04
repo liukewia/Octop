@@ -178,12 +178,12 @@ function NavItemButton({
       className={styles.navItemRow}
       data-nav-key={item.key}
       style={{
-        background: active ? "var(--fn-sidebar-item-active-bg)" : "transparent",
+        background: active ? "var(--sidebar-accent)" : "transparent",
       }}
       onMouseEnter={(e) => {
         prefetchRoute(item.path);
         if (!active) {
-          e.currentTarget.style.background = "var(--fn-sidebar-item-hover)";
+          e.currentTarget.style.background = "var(--sidebar-accent)";
         }
       }}
       onMouseLeave={(e) => {
@@ -198,11 +198,11 @@ function NavItemButton({
         onClick={() => onNavigate(item.path)}
         style={{
           color: active
-            ? "var(--fn-sidebar-item-active-text)"
-            : "var(--fn-sidebar-item-text)",
-          fontSize: typeSize(14, isMobile),
-          fontWeight: 400,
-          paddingRight: showToggle ? 4 : 12,
+            ? "var(--sidebar-accent-foreground)"
+            : "var(--sidebar-foreground)",
+          fontSize: typeSize(13.5, isMobile),
+          fontWeight: active ? 500 : 400,
+          paddingRight: showToggle ? 4 : 8,
         }}
       >
         <span
@@ -211,8 +211,8 @@ function NavItemButton({
             display: "flex",
             alignItems: "center",
             color: active
-              ? "var(--fn-sidebar-item-active-text)"
-              : "var(--fn-sidebar-item-text)",
+              ? "var(--sidebar-accent-foreground)"
+              : "var(--muted-foreground)",
           }}
         >
           {item.icon}
@@ -546,6 +546,7 @@ export default function Sidebar({
       className={styles.sidebarUser}
       style={{
         flexShrink: 0,
+        borderTop: "1px solid var(--sidebar-border)",
         // Collapsed avatar is centered, so its left gap is half the leftover
         // rail width. The same gap sits under it. 32px is `.accountAvatar`.
         padding: isRailCollapsed
@@ -851,8 +852,8 @@ export default function Sidebar({
           minWidth: `max(${
             isRailCollapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH
           }px, var(--window-controls-inset-start, 0px))`,
-          background: "var(--fn-sidebar-bg)",
-          borderRight: "none",
+          background: "var(--sidebar, var(--fn-sidebar-bg))",
+          borderRight: "1px solid var(--sidebar-border)",
           transition:
             "width 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
           overflow: "hidden",

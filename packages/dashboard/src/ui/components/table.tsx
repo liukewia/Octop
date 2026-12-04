@@ -483,7 +483,7 @@ export function Table<T extends object = any>({
                                 );
                               }
                             }}
-                            className="peer size-4 cursor-pointer appearance-none rounded-[4px] border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30 dark:checked:bg-primary"
+                            className="peer m-0 size-4 cursor-pointer appearance-none rounded-[4px] border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30 dark:checked:bg-primary"
                           />
                           {allPageSelected ? (
                             <Check
@@ -672,7 +672,7 @@ export function Table<T extends object = any>({
                                   );
                                 }}
                                 className={cn(
-                                  "peer size-4 cursor-pointer appearance-none border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30",
+                                  "peer m-0 size-4 cursor-pointer appearance-none border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30",
                                   rowSelection.type === "radio"
                                     ? "rounded-full"
                                     : "rounded-[4px] checked:border-primary checked:bg-primary dark:checked:bg-primary",

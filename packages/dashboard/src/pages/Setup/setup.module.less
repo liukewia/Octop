@@ -4,11 +4,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--fn-bg-layout);
+  background: var(--muted);
   padding: max(24px, env(safe-area-inset-top, 0px))
     max(16px, env(safe-area-inset-right, 0px))
     max(24px, env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
+
+  :global(html[data-theme="dark"]) & {
+    background: var(--background);
+  }
 }
 
 .wizardCard {
@@ -19,10 +23,11 @@
   );
   display: flex;
   flex-direction: column;
-  background: var(--fn-bg-elevated);
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--fn-border-primary);
+  background: var(--card);
+  color: var(--card-foreground);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
 }
 
 .wizardCardNarrow {
@@ -206,32 +211,26 @@
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  border: 1px solid var(--fn-border-input);
+  border: 1px solid var(--border);
   border-radius: var(--fn-radius-md);
   cursor: pointer;
   text-align: left;
-  background: var(--fn-bg-primary);
+  background: var(--card);
   transition:
     border-color 0.15s ease,
-    background 0.15s ease,
-    box-shadow 0.15s ease;
+    background 0.15s ease;
 
   &:hover {
-    border-color: var(--fn-color-brand, #635bff);
-    background: var(--fn-bg-hover);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-color: color-mix(in srgb, var(--foreground) 25%, var(--border));
+    background: var(--accent);
+    box-shadow: none;
   }
 }
 
 .wizardPresetCardActive {
-  border-color: var(--fn-color-brand, #635bff);
-  background: color-mix(
-    in srgb,
-    var(--fn-color-brand, #635bff) 8%,
-    transparent
-  );
-  box-shadow: 0 0 0 1px
-    color-mix(in srgb, var(--fn-color-brand, #635bff) 25%, transparent);
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, var(--card));
+  box-shadow: 0 0 0 1px var(--primary);
 }
 
 .wizardPresetLogo {

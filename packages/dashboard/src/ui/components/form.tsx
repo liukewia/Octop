@@ -24,7 +24,10 @@ import {
   type UseFormReturn,
 } from "react-hook-form";
 
+import { CircleHelp } from "lucide-react";
+
 import { cn } from "../lib/utils";
+import { Tooltip } from "./overlay";
 
 /* -------------------------------------------------------------------------- */
 /*                                    types                                   */
@@ -758,7 +761,7 @@ export function FormItem({
       <label
         htmlFor={htmlFor ?? forId}
         className={cn(
-          "flex items-center gap-1 text-sm font-medium leading-none text-foreground",
+          "flex items-center gap-1.5 text-sm font-medium leading-none text-foreground",
           (config.layout === "horizontal" || config.labelAlign === "right") &&
             "justify-end text-right",
         )}
@@ -767,14 +770,31 @@ export function FormItem({
           <span className="text-destructive">*</span>
         ) : null}
         <span>{label}</span>
-        {tooltip ? (
-          <span
-            className="inline-flex cursor-help items-center text-muted-foreground"
-            title={typeof tooltip === "string" ? tooltip : undefined}
-          >
-            {tooltip}
-          </span>
-        ) : null}
+        {tooltip
+          ? (() => {
+              const tipObj =
+                !isValidElement(tooltip) &&
+                typeof tooltip === "object" &&
+                tooltip !== null &&
+                "title" in (tooltip as unknown as Record<string, unknown>)
+                  ? (tooltip as { title?: ReactNode; icon?: ReactNode })
+                  : null;
+              const tipTitle = tipObj ? tipObj.title : tooltip;
+              const tipIcon = tipObj?.icon ?? (
+                <CircleHelp className="size-3.5" />
+              );
+              return (
+                <Tooltip title={tipTitle}>
+                  <span
+                    className="inline-flex shrink-0 cursor-help items-center text-muted-foreground transition-colors hover:text-foreground"
+                    tabIndex={0}
+                  >
+                    {tipIcon}
+                  </span>
+                </Tooltip>
+              );
+            })()
+          : null}
       </label>
     ) : null;
 

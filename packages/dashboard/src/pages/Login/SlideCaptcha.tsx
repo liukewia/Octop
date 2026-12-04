@@ -151,14 +151,12 @@ export default function SlideCaptcha({
         position: "relative",
         width: "100%",
         height: THUMB_SIZE,
-        borderRadius: 10,
+        borderRadius: 8,
         background: verified
-          ? "var(--fn-success-bg, #e8f8ef)"
-          : "var(--fn-bg-layout)",
+          ? "var(--fn-success-bg, #ecfdf5)"
+          : "var(--muted)",
         border: `1px solid ${
-          verified
-            ? "var(--fn-success-border, #86d3a9)"
-            : "var(--fn-border-primary)"
+          verified ? "var(--fn-success-border, #86efac)" : "var(--input)"
         }`,
         overflow: "hidden",
         userSelect: "none",
@@ -178,7 +176,7 @@ export default function SlideCaptcha({
           fontSize: 13,
           color: verified
             ? "var(--fn-success, #16a34a)"
-            : "var(--fn-text-tertiary)",
+            : "var(--muted-foreground)",
           pointerEvents: "none",
           whiteSpace: "nowrap",
         }}
@@ -195,7 +193,7 @@ export default function SlideCaptcha({
             top: 0,
             bottom: 0,
             width: offset + THUMB_SIZE / 2,
-            background: "var(--fn-primary-bg, rgba(22, 119, 255, 0.12))",
+            background: "color-mix(in srgb, var(--primary) 10%, transparent)",
             pointerEvents: "none",
           }}
         />
@@ -219,20 +217,16 @@ export default function SlideCaptcha({
             : offset,
           top: 0,
           width: THUMB_SIZE,
-          height: THUMB_SIZE,
-          borderRadius: 10,
+          height: "100%",
+          borderRadius: 7,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: verified
-            ? "var(--fn-success, #16a34a)"
-            : "var(--fn-bg-elevated)",
-          border: `1px solid ${
-            verified ? "transparent" : "var(--fn-border-primary)"
-          }`,
-          boxShadow: "0 1px 4px rgba(0,0,0,0.12)",
+          background: verified ? "var(--fn-success, #16a34a)" : "var(--card)",
+          border: `1px solid ${verified ? "transparent" : "var(--border)"}`,
+          boxShadow: "0 1px 2px rgba(0, 0, 0, 0.06)",
           cursor: verified ? "default" : dragging ? "grabbing" : "grab",
-          color: verified ? "#fff" : "var(--fn-text-secondary)",
+          color: verified ? "#fff" : "var(--muted-foreground)",
         }}
       >
         {verified ? (

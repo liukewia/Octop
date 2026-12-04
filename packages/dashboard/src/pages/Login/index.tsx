@@ -530,18 +530,31 @@ export default function LoginPage() {
     return null;
   }
 
+  const pageStyle = {
+    minHeight: "100dvh",
+    boxSizing: "border-box" as const,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding:
+      "max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))",
+    background: isDark ? "var(--background)" : "var(--muted)",
+    transition: "background var(--fn-transition)",
+  };
+
   const cardStyle = {
     width: "100%",
-    maxWidth: 360,
-    padding: "48px 32px 40px",
-    background: "var(--fn-bg-elevated)",
-    borderRadius: 16,
-    boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
-    border: "1px solid var(--fn-border-primary)",
+    maxWidth: 384,
+    padding: "32px 28px",
+    background: "var(--card)",
+    color: "var(--card-foreground)",
+    borderRadius: 12,
+    boxShadow: "0 1px 2px rgba(0, 0, 0, 0.05)",
+    border: "1px solid var(--border)",
     display: "flex",
     flexDirection: "column" as const,
-    alignItems: "center",
-    gap: 20,
+    alignItems: "stretch",
+    gap: 16,
     margin: "0 16px",
   };
 
@@ -554,9 +567,9 @@ export default function LoginPage() {
       }
       alt="Octop"
       style={{
-        height: 48,
+        height: 36,
         width: "auto",
-        maxWidth: 260,
+        maxWidth: 220,
         objectFit: "contain",
         display: "block",
       }}
@@ -579,63 +592,62 @@ export default function LoginPage() {
         : t("login.mfaTotpPlaceholder");
 
     return (
-      <div
-        style={{
-          minHeight: "100dvh",
-          boxSizing: "border-box",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding:
-            "max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))",
-          background: "var(--fn-bg-layout)",
-          transition: "background var(--fn-transition)",
-        }}
-      >
+      <div style={pageStyle}>
         <div style={cardStyle}>
-          {logo}
-          <h2
+          <div
             style={{
-              fontSize: 20,
-              fontWeight: 600,
-              color: "var(--fn-text-primary)",
-              margin: 0,
-              textAlign: "center",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 10,
+              marginBottom: 4,
             }}
           >
-            {t("login.mfaTitle")}
-          </h2>
-          {mfaChallenge.user_hint ? (
+            {logo}
+            <h2
+              style={{
+                fontSize: 20,
+                fontWeight: 600,
+                letterSpacing: "-0.02em",
+                color: "var(--foreground)",
+                margin: 0,
+                textAlign: "center",
+              }}
+            >
+              {t("login.mfaTitle")}
+            </h2>
+            {mfaChallenge.user_hint ? (
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: 13,
+                  color: "var(--muted-foreground)",
+                  textAlign: "center",
+                }}
+              >
+                {mfaChallenge.user_hint}
+              </p>
+            ) : null}
             <p
               style={{
                 margin: 0,
                 fontSize: 13,
-                color: "var(--fn-text-tertiary)",
+                lineHeight: 1.5,
+                color: "var(--muted-foreground)",
                 textAlign: "center",
               }}
             >
-              {mfaChallenge.user_hint}
+              {t(mfaHintKey(methods, mfaMode))}
             </p>
-          ) : null}
-          <p
-            style={{
-              margin: 0,
-              fontSize: 13,
-              lineHeight: 1.5,
-              color: "var(--fn-text-tertiary)",
-              textAlign: "center",
-            }}
-          >
-            {t(mfaHintKey(methods, mfaMode))}
-          </p>
+          </div>
 
           {showCodeField ? (
             <>
               <Input
                 prefix={
                   <Lock
-                    size={16}
-                    style={{ color: "var(--fn-text-quaternary)" }}
+                    size={15}
+                    style={{ color: "var(--muted-foreground)" }}
                   />
                 }
                 placeholder={codePlaceholder}
@@ -646,7 +658,6 @@ export default function LoginPage() {
                 onPressEnter={() => void handleMfaVerify()}
                 autoFocus
                 autoComplete="one-time-code"
-                style={{ borderRadius: 10 }}
               />
               <Button
                 type="primary"
@@ -655,7 +666,6 @@ export default function LoginPage() {
                 loading={loading}
                 onClick={() => void handleMfaVerify()}
                 disabled={!mfaCode.trim()}
-                style={{ borderRadius: 10, height: 44, fontWeight: 500 }}
               >
                 {t("login.mfaVerify")}
               </Button>
@@ -667,10 +677,9 @@ export default function LoginPage() {
               type="primary"
               size="large"
               block
-              icon={<Fingerprint size={18} />}
+              icon={<Fingerprint size={16} />}
               loading={loading}
               onClick={() => void handleMfaPasskey()}
-              style={{ borderRadius: 10, height: 44, fontWeight: 500 }}
             >
               {t("login.mfaUsePasskey")}
             </Button>
@@ -681,7 +690,7 @@ export default function LoginPage() {
               width: "100%",
               display: "flex",
               flexDirection: "column",
-              gap: 8,
+              gap: 6,
             }}
           >
             {showTotp && mfaMode !== "totp" ? (
@@ -709,7 +718,7 @@ export default function LoginPage() {
                   margin: 0,
                   fontSize: 12,
                   lineHeight: 1.5,
-                  color: "var(--fn-text-tertiary)",
+                  color: "var(--muted-foreground)",
                   textAlign: "center",
                 }}
               >
@@ -726,37 +735,36 @@ export default function LoginPage() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: "100dvh",
-        boxSizing: "border-box",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding:
-          "max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))",
-        background: "var(--fn-bg-layout)",
-        transition: "background var(--fn-transition)",
-      }}
-    >
+    <div style={pageStyle}>
       <div style={cardStyle}>
-        {logo}
-
-        <h2
+        <div
           style={{
-            fontSize: 20,
-            fontWeight: 600,
-            color: "var(--fn-text-primary)",
-            margin: 0,
-            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 10,
+            marginBottom: 4,
           }}
         >
-          {t("login.title")}
-        </h2>
+          {logo}
+
+          <h2
+            style={{
+              fontSize: 20,
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "var(--foreground)",
+              margin: 0,
+              textAlign: "center",
+            }}
+          >
+            {t("login.title")}
+          </h2>
+        </div>
 
         <Input
           prefix={
-            <User size={16} style={{ color: "var(--fn-text-quaternary)" }} />
+            <User size={15} style={{ color: "var(--muted-foreground)" }} />
           }
           placeholder={t("login.username")}
           size="large"
@@ -765,12 +773,11 @@ export default function LoginPage() {
           autoComplete={passwordlessLogin ? "username webauthn" : "username"}
           name="username"
           autoFocus
-          style={{ borderRadius: 10 }}
         />
 
         <Input.Password
           prefix={
-            <Lock size={16} style={{ color: "var(--fn-text-quaternary)" }} />
+            <Lock size={15} style={{ color: "var(--muted-foreground)" }} />
           }
           placeholder={t("login.password")}
           size="large"
@@ -779,18 +786,17 @@ export default function LoginPage() {
           onPressEnter={handleLogin}
           autoComplete="current-password"
           name="password"
-          style={{ borderRadius: 10 }}
         />
 
         {ldap?.enabled && (
           <p
             style={{
               margin: 0,
-              marginTop: -8,
+              marginTop: -6,
               width: "100%",
               fontSize: 12,
               lineHeight: 1.5,
-              color: "var(--fn-text-tertiary)",
+              color: "var(--muted-foreground)",
               textAlign: "center",
             }}
           >
@@ -825,7 +831,7 @@ export default function LoginPage() {
             style={{
               margin: 0,
               fontSize: 13,
-              color: "var(--fn-text-tertiary)",
+              color: "var(--muted-foreground)",
             }}
           >
             {t("login.remember")}
@@ -842,7 +848,7 @@ export default function LoginPage() {
               cursor: "pointer",
               fontSize: 13,
               lineHeight: 1.5,
-              color: "var(--fn-text-tertiary)",
+              color: "var(--muted-foreground)",
               flexShrink: 0,
             }}
           >
@@ -861,7 +867,6 @@ export default function LoginPage() {
           loading={loading}
           onClick={handleLogin}
           disabled={!username || !password || !captchaReady}
-          style={{ borderRadius: 10, height: 44, fontWeight: 500 }}
         >
           {t("login.submit")}
         </Button>
@@ -875,7 +880,6 @@ export default function LoginPage() {
                 icon={<Fingerprint size={16} />}
                 loading={loading}
                 onClick={() => void handlePasskeyLogin()}
-                style={{ height: 36, fontWeight: 500 }}
               >
                 {t("login.passkeySignIn")}
               </Button>
@@ -883,10 +887,9 @@ export default function LoginPage() {
               <Button
                 size="large"
                 block
-                icon={<Fingerprint size={18} />}
+                icon={<Fingerprint size={16} />}
                 loading={loading}
                 onClick={() => void handlePasskeyLogin()}
-                style={{ borderRadius: 10, height: 44, fontWeight: 500 }}
               >
                 {t("login.passkeySignIn")}
               </Button>
@@ -895,11 +898,11 @@ export default function LoginPage() {
             <p
               style={{
                 margin: 0,
-                marginTop: -8,
+                marginTop: -6,
                 width: "100%",
                 fontSize: 12,
                 lineHeight: 1.5,
-                color: "var(--fn-text-tertiary)",
+                color: "var(--muted-foreground)",
                 textAlign: "center",
               }}
             >
@@ -917,15 +920,15 @@ export default function LoginPage() {
               display: "flex",
               alignItems: "center",
               gap: 12,
-              color: "var(--fn-text-tertiary)",
-              fontSize: 13,
+              color: "var(--muted-foreground)",
+              fontSize: 12,
             }}
           >
             <span
               style={{
                 flex: 1,
                 height: 1,
-                background: "var(--fn-border-primary)",
+                background: "var(--border)",
               }}
             />
             {t("login.or")}
@@ -933,7 +936,7 @@ export default function LoginPage() {
               style={{
                 flex: 1,
                 height: 1,
-                background: "var(--fn-border-primary)",
+                background: "var(--border)",
               }}
             />
           </div>
@@ -946,7 +949,6 @@ export default function LoginPage() {
             data-testid="login-create-local"
             loading={localLoading}
             onClick={() => void handleLocalAccount()}
-            style={{ borderRadius: 10, height: 44, fontWeight: 500 }}
           >
             {t(
               localAccountExists
@@ -966,7 +968,6 @@ export default function LoginPage() {
                 icon={providerIcon(provider)}
                 loading={ssoLoadingKind === provider.kind}
                 onClick={() => void onSso(provider.kind)}
-                style={{ borderRadius: 10, height: 44, fontWeight: 500 }}
               >
                 {t("login.oidcWith", { name: providerLabel(provider, t) })}
               </Button>

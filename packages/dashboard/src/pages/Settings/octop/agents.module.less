@@ -29,20 +29,17 @@
 }
 
 .agentCard {
-  background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-card-border-normal);
-  border-radius: var(--fn-radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  transition:
-    box-shadow 0.2s,
-    transform 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s ease;
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
   }
 }
 

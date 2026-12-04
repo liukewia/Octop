@@ -12,20 +12,21 @@
   justify-content: space-between;
   gap: 6px;
   width: 100%;
-  padding: 8px 10px;
+  margin-top: 4px;
+  padding: 6px 8px;
   border: none;
   background: transparent;
   cursor: pointer;
   text-align: left;
   user-select: none;
-  border-radius: var(--fn-radius-md);
+  border-radius: var(--fn-radius-sm);
   transition: background var(--fn-transition-fast);
 
   &:hover {
-    background: color-mix(in srgb, var(--fn-text-primary) 3%, transparent);
+    background: color-mix(in srgb, var(--foreground) 4%, transparent);
 
     .navGroupChevron {
-      opacity: 0.5;
+      opacity: 0.65;
     }
   }
 }
@@ -33,18 +34,18 @@
 .navGroupLabel {
   flex: 1;
   min-width: 0;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--fn-sidebar-group-text);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.2;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.3;
 }
 
 .navGroupChevron {
   flex-shrink: 0;
-  color: var(--fn-sidebar-group-text);
-  opacity: 0.28;
+  color: var(--muted-foreground);
+  opacity: 0.4;
   transition:
     transform 0.2s ease,
     opacity 0.15s ease;
@@ -63,7 +64,7 @@
   align-items: stretch;
   width: 100%;
   margin-bottom: 2px;
-  border-radius: var(--fn-radius-md);
+  border-radius: var(--fn-radius-sm);
   transition: background var(--fn-transition-fast);
 }
 
@@ -72,40 +73,46 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  margin: 6px 6px 6px 0;
+  width: 24px;
+  height: 24px;
+  margin: 4px 4px 4px 0;
   padding: 0;
   border: none;
-  border-radius: var(--fn-radius-md);
+  border-radius: var(--fn-radius-sm);
   appearance: none;
   background: none;
-  color: var(--fn-text-tertiary);
+  color: var(--muted-foreground);
   cursor: pointer;
   transition:
     background var(--fn-transition-fast),
     color var(--fn-transition-fast);
 
   &:hover {
-    color: var(--fn-text-primary);
-    background: color-mix(in srgb, var(--fn-text-primary) 8%, transparent);
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--foreground) 8%, transparent);
   }
 }
 
 .navItemMain {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex: 1;
   min-width: 0;
-  padding: 0 10px;
-  height: 36px;
+  padding: 0 8px;
+  height: 32px;
   border: none;
   border-radius: 6px;
   background: transparent;
   cursor: pointer;
   text-align: left;
   transition: color var(--fn-transition-fast);
+
+  @media (max-width: 767px) {
+    height: 38px;
+    padding: 0 10px;
+    gap: 10px;
+  }
 }
 
 .navUpdateBadge {
@@ -371,7 +378,7 @@
   gap: 6px;
   min-width: 0;
   flex-shrink: 0;
-  padding: 10px 4px 10px 14px;
+  padding: 12px 8px 10px 14px;
 }
 
 .brandRowCollapsed {

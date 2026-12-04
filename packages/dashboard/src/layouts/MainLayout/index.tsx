@@ -334,9 +334,7 @@ export default function MainLayout() {
               paddingRight: "env(safe-area-inset-right, 0px)",
               display: "flex",
               flexDirection: "column",
-              background: isChatRoute
-                ? "var(--fn-bg-elevated, #fff)"
-                : "var(--fn-bg-primary)",
+              background: "var(--background)",
               transition: "background var(--fn-transition)",
               overflow: "hidden",
               position: "relative",
@@ -463,9 +461,7 @@ export default function MainLayout() {
                 <Content
                   className="page-container"
                   style={{
-                    background: isChatRoute
-                      ? "var(--fn-bg-elevated, #fff)"
-                      : "var(--fn-bg-layout)",
+                    background: "var(--background)",
                     transition: "background var(--fn-transition)",
                     flex: 1,
                     overflow: "hidden",

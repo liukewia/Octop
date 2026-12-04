@@ -396,7 +396,7 @@
   min-height: 0;
 }
 
-.content :global(.octop-tabs-nav) {
+.content :global([data-slot="tabs-header"]) {
   margin-bottom: 0;
 }
 
@@ -408,7 +408,7 @@
   align-items: center;
 }
 
-.contentHead :global(.octop-tabs) {
+.contentHead :global([data-slot="tabs"]) {
   flex: 1;
   min-width: 0;
 }

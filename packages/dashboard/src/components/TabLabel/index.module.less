@@ -33,31 +33,19 @@
 .tabBarPlainAnt {
   margin-bottom: 0;
 
-  /* Ant Design Tabs defaults to 16px under the nav — that stacks with
-     tabbedBody padding and leaves card toolbars floating too far. Keep a
-     modest gap so form TabPanelHeader titles (Security / Advanced) do not
-     sit flush under the ink bar. */
-  :global(.octop-tabs-nav) {
-    margin-bottom: 8px !important;
-  }
-
-  :global(.octop-tabs-nav .octop-tabs-tab) {
-    padding-top: 6px;
+  :global([data-slot="tabs-header"]) {
+    margin-bottom: 8px;
   }
 }
 
 /**
- * Plain text tab bar — mirrors the antd Tabs styling used on the Experts page
- * (secondary text, rgba(0,0,0,0.9) selected, black ink bar via
- * --fn-text-primary which flips to white in dark mode).
+ * Plain text tab bar — secondary text, foreground selected, hairline border.
  */
 .tabBarPlain {
   display: flex;
   flex-shrink: 0;
   margin-bottom: 12px;
-  border-bottom: 1px solid var(--fn-border-secondary);
-  /* Do not clip on desktop: the active tab's 2px underline intentionally
-     overflows the container by 1px to sit over the separator line. */
+  border-bottom: 1px solid var(--border);
   overflow: visible;
 
   @media (max-width: 767px) {
@@ -72,8 +60,8 @@
 }
 
 .tabPlain {
-  padding: 12px 0;
-  margin-right: 32px;
+  padding: 10px 0;
+  margin-right: 28px;
   margin-bottom: -1px;
   border: none;
   border-bottom: 2px solid transparent;
@@ -81,23 +69,23 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 400;
-  color: var(--fn-tab-text);
+  color: var(--muted-foreground);
   white-space: nowrap;
-  transition: color 0.2s;
+  transition: color 0.15s ease;
 
   &:hover {
-    color: var(--fn-tab-text-active);
+    color: var(--foreground);
   }
 
   &.active {
-    color: var(--fn-tab-text-active);
-    border-bottom-color: var(--fn-tab-ink);
-    font-weight: 600;
+    color: var(--foreground);
+    border-bottom-color: var(--foreground);
+    font-weight: 500;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
-    outline-offset: -2px;
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 50%, transparent);
     border-radius: 4px;
   }
 }
@@ -109,27 +97,27 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 400;
-  color: var(--fn-tab-text);
+  color: var(--muted-foreground);
   border-bottom: 2px solid transparent;
-  transition: all var(--fn-transition-fast);
+  transition: color 0.15s ease, border-color 0.15s ease;
   margin-bottom: -1px;
   white-space: nowrap;
   display: flex;
   align-items: center;
 
   &:hover {
-    color: var(--fn-tab-text-active);
+    color: var(--foreground);
   }
 
   &.active {
-    color: var(--fn-tab-text-active);
-    border-bottom-color: var(--fn-color-brand);
-    font-weight: 600;
+    color: var(--foreground);
+    border-bottom-color: var(--primary);
+    font-weight: 500;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
-    outline-offset: -2px;
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 50%, transparent);
     border-radius: 4px;
   }
 

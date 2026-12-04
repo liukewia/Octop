@@ -41,22 +41,23 @@
 }
 
 .agentCard2 {
-  background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-card-border-subtle);
-  border-radius: var(--fn-radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   min-width: 320px;
   min-height: 196px;
-  transition: transform 0.2s;
+  transition: border-color 0.15s ease;
 
   @media (max-width: 767px) {
     min-width: 0;
   }
 
   &:hover {
-    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
   }
 }
 
@@ -421,13 +422,12 @@
 }
 
 .agentCard2Footer {
-  /* Figma 975:24992 — 48px bar, subtle footer strip, 20px inset. */
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
   height: 48px;
-  padding: 0 20px;
+  padding: 0 16px;
   margin-top: auto;
   min-width: 0;
   background: var(--fn-bg-secondary);
@@ -445,7 +445,7 @@
 .agentCard2Chips {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
   overflow: hidden;
 }
@@ -469,13 +469,13 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
-  border: 1px solid var(--fn-card-border-subtle);
-  border-radius: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
   background: transparent;
   cursor: pointer;
   font-size: 12px;
-  color: var(--fn-text-tertiary);
+  color: var(--muted-foreground);
   line-height: 20px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -819,21 +819,18 @@
 /* ── Agent Card (legacy kept for backward compat) ──────────────── */
 
 .agentCard {
-  background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-card-border-normal);
-  border-radius: var(--fn-radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-  transition:
-    box-shadow 0.2s,
-    transform 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s ease;
 
   &:hover {
-    box-shadow: var(--fn-shadow-md);
-    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
   }
 }
 
@@ -1162,8 +1159,10 @@
 .expertTemplateCard {
   /* Same chrome as .agentCard2 / OctopCard. */
   background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-card-border-subtle);
-  border-radius: var(--fn-radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1171,25 +1170,14 @@
   min-height: 196px;
   cursor: pointer;
   position: relative;
-  transition: transform 0.2s;
+  transition: border-color 0.15s ease;
 
   @media (max-width: 767px) {
     min-width: 0;
   }
 
   &:hover {
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: translateY(0);
-    transition-duration: 0.05s;
-  }
-
-  @media (max-width: 767px) {
-    &:hover {
-      transform: none;
-    }
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
   }
 }
 
@@ -2104,21 +2092,18 @@
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-card-border-subtle);
-  border-radius: var(--fn-radius-lg);
-  transition: transform 0.2s;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s ease;
 
   &:hover {
-    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
   }
 
   @media (max-width: 767px) {
     min-height: 0;
-
-    &:hover {
-      transform: none;
-    }
   }
 }
 

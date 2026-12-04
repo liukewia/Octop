@@ -513,22 +513,19 @@
 }
 
 .roleCard {
-  background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-card-border-subtle);
-  border-radius: var(--fn-radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   min-width: 320px;
   min-height: 196px;
-  transition: transform 0.2s;
+  transition: border-color 0.15s ease;
 
   &:hover {
-    transform: translateY(-1px);
-
-    @media (max-width: 767px) {
-      transform: none;
-    }
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
   }
 
   @media (max-width: 767px) {
@@ -774,22 +771,19 @@
 
 .userCard {
   position: relative;
-  background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-card-border-subtle);
-  border-radius: var(--fn-radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   min-width: 320px;
   min-height: 196px;
-  transition: transform 0.2s;
+  transition: border-color 0.15s ease;
 
   &:hover {
-    transform: translateY(-1px);
-
-    @media (max-width: 767px) {
-      transform: none;
-    }
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
   }
 
   @media (max-width: 767px) {

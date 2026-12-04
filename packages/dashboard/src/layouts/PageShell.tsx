@@ -118,8 +118,8 @@ function PageShell({
 }: PageShellProps) {
   const isMobile = useIsMobile();
   const { activeAgent } = useAgent();
-  const outerPad = isMobile ? 12 : 32;
-  const outerPadTop = isMobile ? 12 : 24;
+  const outerPad = isMobile ? 12 : 28;
+  const outerPadTop = isMobile ? 12 : 20;
   // Bottom is tighter than the sides. Desktop was 32 + 24; keep about half.
   const outerPadBottomPx = isMobile ? outerPad : 16;
   const contentPadBottomPx = 12;
@@ -165,11 +165,11 @@ function PageShell({
       <div
         style={{
           display: "flex",
-          alignItems: "flex-start",
+          alignItems: subtitle ? "flex-start" : "center",
           justifyContent: "space-between",
           gap: 12,
           flexShrink: 0,
-          marginBottom: agentScoped ? 12 : titleGap ?? 24,
+          marginBottom: agentScoped ? 12 : titleGap ?? 20,
           paddingRight: titleRowEndPadding(outerPad),
         }}
       >
@@ -181,6 +181,7 @@ function PageShell({
               lineHeight: "28px",
               fontSize: 20,
               fontWeight: 600,
+              letterSpacing: "-0.02em",
             }}
           >
             {title}
@@ -188,7 +189,16 @@ function PageShell({
           {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
         </div>
         {titleActions && (
-          <div style={{ flexShrink: 0, paddingTop: 2 }}>{titleActions}</div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              flexShrink: 0,
+            }}
+          >
+            {titleActions}
+          </div>
         )}
       </div>
 

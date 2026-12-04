@@ -65,7 +65,7 @@ export function Switch({
         "peer relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
         size === "small" ? "h-4 w-7" : "h-[1.15rem] w-8",
         hasLabels && "w-auto min-w-11 px-1",
-        value ? "bg-primary" : "bg-input dark:bg-input/80",
+        value ? "bg-primary" : "bg-foreground/15 dark:bg-input/80",
         className,
       )}
       style={style}
@@ -73,7 +73,7 @@ export function Switch({
     >
       <span
         className={cn(
-          "pointer-events-none flex items-center justify-center rounded-full ring-0 transition-transform",
+          "pointer-events-none flex items-center justify-center rounded-full shadow-xs ring-0 transition-transform",
           size === "small" ? "size-3" : "size-4",
           value
             ? "bg-background dark:bg-primary-foreground"
@@ -168,7 +168,7 @@ export function Checkbox({
         <input
           ref={ref}
           type="checkbox"
-          className="peer size-4 cursor-pointer appearance-none rounded-[4px] border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed dark:bg-input/30 dark:checked:bg-primary"
+          className="peer m-0 size-4 cursor-pointer appearance-none rounded-[4px] border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed dark:bg-input/30 dark:checked:bg-primary"
           checked={value}
           disabled={isDisabled}
           onChange={(event) => {
@@ -321,7 +321,7 @@ export function Radio({
         <input
           type="radio"
           name={ctx?.name}
-          className="peer size-4 cursor-pointer appearance-none rounded-full border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed dark:bg-input/30"
+          className="peer m-0 size-4 cursor-pointer appearance-none rounded-full border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed dark:bg-input/30"
           checked={value}
           disabled={isDisabled}
           onChange={(event) => {

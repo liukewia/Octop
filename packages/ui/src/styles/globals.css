@@ -126,6 +126,7 @@ html[data-theme="dark"] {
   }
 
   button {
+    margin: 0;
     padding: 0;
     border: 0;
     background-color: transparent;
@@ -141,8 +142,15 @@ html[data-theme="dark"] {
   input,
   select,
   textarea {
+    margin: 0;
     font: inherit;
     color: inherit;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    margin: 0;
+    padding: 0;
   }
 }
 

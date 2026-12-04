@@ -313,11 +313,11 @@ html[data-octop-desktop-chrome="mac"] .octop-drawer-header {
 html.octop-chat-open,
 html.octop-chat-open body,
 html.octop-chat-open #root {
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--background, #fff);
 }
 
 html.octop-chat-open .page-container {
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--background, #fff);
 }
 
 /* ---- Global touch & interaction fixes ---- */
@@ -344,7 +344,7 @@ a,
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: var(--fn-bg-layout);
+  background: var(--background);
   transition: background var(--fn-transition);
 }
 
@@ -378,48 +378,48 @@ a,
     text-size-adjust: 100%;
   }
 
-  /* Lucide icons: bump common inline sizes by one step (+2px) */
-  #root .lucide[width="12"] {
+  /* Lucide icons without explicit Tailwind size-/w- classes: bump common inline sizes by one step (+2px) */
+  #root .lucide[width="12"]:not([class*="size-"]):not([class*="w-"]) {
     width: 14px !important;
     height: 14px !important;
   }
 
-  #root .lucide[width="14"] {
+  #root .lucide[width="14"]:not([class*="size-"]):not([class*="w-"]) {
     width: 16px !important;
     height: 16px !important;
   }
 
-  #root .lucide[width="16"] {
+  #root .lucide[width="16"]:not([class*="size-"]):not([class*="w-"]) {
     width: 18px !important;
     height: 18px !important;
   }
 
-  #root .lucide[width="18"] {
+  #root .lucide[width="18"]:not([class*="size-"]):not([class*="w-"]) {
     width: 20px !important;
     height: 20px !important;
   }
 
-  #root .lucide[width="20"] {
+  #root .lucide[width="20"]:not([class*="size-"]):not([class*="w-"]) {
     width: 22px !important;
     height: 22px !important;
   }
 
-  #root .lucide[width="22"] {
+  #root .lucide[width="22"]:not([class*="size-"]):not([class*="w-"]) {
     width: 24px !important;
     height: 24px !important;
   }
 
-  #root .lucide[width="24"] {
+  #root .lucide[width="24"]:not([class*="size-"]):not([class*="w-"]) {
     width: 26px !important;
     height: 26px !important;
   }
 
-  #root .lucide[width="26"] {
+  #root .lucide[width="26"]:not([class*="size-"]):not([class*="w-"]) {
     width: 28px !important;
     height: 28px !important;
   }
 
-  #root .lucide[width="28"] {
+  #root .lucide[width="28"]:not([class*="size-"]):not([class*="w-"]) {
     width: 30px !important;
     height: 30px !important;
   }

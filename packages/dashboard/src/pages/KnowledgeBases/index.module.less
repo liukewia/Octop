@@ -367,18 +367,10 @@
   cursor: pointer;
   transition:
     border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.15s ease,
     background 0.15s ease;
 
   &:hover {
-    border-color: color-mix(
-      in srgb,
-      var(--fn-color-brand) 45%,
-      var(--fn-border-secondary)
-    ) !important;
-    box-shadow: var(--fn-shadow-sm);
-    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--foreground) 22%, var(--border)) !important;
   }
 }
 
@@ -1192,14 +1184,13 @@
 
 .pageTabs {
   @media (min-width: 768px) {
-    :global(.octop-tabs-content-holder) {
+    :global([data-slot="tabs-content"]) {
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    :global(.octop-tabs-content),
-    :global(.octop-tabs-tabpane-active) {
+    :global([data-slot="tabs-panel"][data-state="active"]) {
       display: flex;
       flex: 1 1 auto;
       flex-direction: column;
@@ -1220,9 +1211,8 @@
 }
 
 .pageTabs:has(.graphPane) {
-  :global(.octop-tabs-content-holder),
-  :global(.octop-tabs-content),
-  :global(.octop-tabs-tabpane-active) {
+  :global([data-slot="tabs-content"]),
+  :global([data-slot="tabs-panel"][data-state="active"]) {
     overflow: visible;
   }
 }

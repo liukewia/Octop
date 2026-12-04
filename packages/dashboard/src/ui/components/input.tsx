@@ -174,9 +174,10 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
           "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
         statusClass(status),
         disabled && "cursor-not-allowed opacity-50",
+        !addonBefore && !addonAfter && rootClassName,
         className,
       )}
-      style={style}
+      style={addonBefore || addonAfter ? undefined : style}
     >
       {prefix ? (
         <span className="flex shrink-0 items-center text-muted-foreground [&_svg]:size-4">
@@ -228,7 +229,10 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
 
   const withAddons =
     addonBefore || addonAfter ? (
-      <div className={cn("flex w-full items-stretch", rootClassName)}>
+      <div
+        className={cn("flex w-full items-stretch", rootClassName)}
+        style={style}
+      >
         {addonBefore ? (
           <span className="flex items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm text-muted-foreground">
             {addonBefore}
@@ -250,7 +254,7 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
         ) : null}
       </div>
     ) : (
-      <div className={rootClassName}>{control}</div>
+      control
     );
 
   return withAddons;

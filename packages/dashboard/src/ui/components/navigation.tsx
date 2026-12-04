@@ -59,6 +59,7 @@ export function Tabs({
   const [innerKey, setInnerKey] = useState(defaultActiveKey ?? items[0]?.key);
   const current = activeKey ?? innerKey;
   const destroy = destroyInactiveTabPane ?? destroyOnHidden ?? false;
+  const hasPanels = items.some((item) => item.children !== undefined);
   // Tabs and their panels must reference each other: a panel with no
   // accessible name is invisible to `getByRole("tabpanel", { name })`.
   const baseId = `octop-tabs-${useId()}`;
@@ -73,8 +74,14 @@ export function Tabs({
   };
 
   return (
-    <div className={cn("w-full", className)} style={style} {...rest}>
+    <div
+      data-slot="tabs"
+      className={cn("w-full", className)}
+      style={style}
+      {...rest}
+    >
       <div
+        data-slot="tabs-header"
         className={cn(
           "flex items-center gap-2",
           tabPosition === "bottom" && "order-2",
@@ -83,9 +90,10 @@ export function Tabs({
       >
         <div
           role="tablist"
+          data-slot="tabs-list"
           className={cn(
             // shadcn TabsList: a muted track holding a raised "active" pill.
-            "inline-flex h-9 min-w-0 items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground overflow-x-auto",
+            "inline-flex h-9 max-w-full min-w-0 items-center justify-start rounded-lg bg-muted p-[3px] text-muted-foreground overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
             centered && "mx-auto",
           )}
           style={tabBarStyle}
@@ -128,25 +136,35 @@ export function Tabs({
           </div>
         ) : null}
       </div>
-      <div className="pt-3">
-        {items.map((item) =>
-          item.key === current ? (
-            <div
-              key={item.key}
-              role="tabpanel"
-              id={panelId(item.key)}
-              aria-labelledby={tabId(item.key)}
-              tabIndex={0}
-            >
-              {item.children}
-            </div>
-          ) : destroy ? null : item.forceRender ? (
-            <div key={item.key} className="hidden" aria-hidden>
-              {item.children}
-            </div>
-          ) : null,
-        )}
-      </div>
+      {hasPanels ? (
+        <div data-slot="tabs-content" className="pt-3">
+          {items.map((item) =>
+            item.key === current ? (
+              <div
+                key={item.key}
+                role="tabpanel"
+                data-slot="tabs-panel"
+                data-state="active"
+                id={panelId(item.key)}
+                aria-labelledby={tabId(item.key)}
+                tabIndex={0}
+              >
+                {item.children}
+              </div>
+            ) : destroy ? null : item.forceRender ? (
+              <div
+                key={item.key}
+                data-slot="tabs-panel"
+                data-state="inactive"
+                className="hidden"
+                aria-hidden
+              >
+                {item.children}
+              </div>
+            ) : null,
+          )}
+        </div>
+      ) : null}
       {hideAdd || onEdit ? null : null}
     </div>
   );

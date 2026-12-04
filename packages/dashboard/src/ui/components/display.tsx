@@ -393,7 +393,15 @@ export function Space({
       {...rest}
     >
       {visible.map((child, index) => (
-        <span key={index} className="inline-flex min-w-0 items-center">
+        <span
+          key={index}
+          className={cn(
+            "min-w-0",
+            direction === "vertical" && !align && !split
+              ? "block w-full"
+              : "inline-flex items-center",
+          )}
+        >
           {child}
           {split && index < visible.length - 1 ? (
             <span className="mx-2 text-muted-foreground/60">{split}</span>
