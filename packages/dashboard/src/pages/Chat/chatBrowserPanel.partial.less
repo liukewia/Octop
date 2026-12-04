@@ -166,10 +166,10 @@
   align-items: center;
   gap: 2px;
   max-width: 180px;
-  height: 30px;
+  height: 28px;
   padding: 0 4px 0 8px;
   border-radius: 6px;
-  color: var(--fn-text-secondary);
+  color: var(--muted-foreground);
   flex-shrink: 0;
 
   :global(svg) {
@@ -180,9 +180,8 @@
 }
 
 .dockTabActive {
-  /* Same ink as chat title / dock toolbar title. */
-  color: var(--chat-title-color, var(--fn-text-primary));
-  background: var(--fn-bg-secondary, rgba(0, 0, 0, 0.04));
+  color: var(--foreground);
+  background: var(--muted);
 }
 
 .dockTabLabel {
@@ -195,8 +194,8 @@
   border: none;
   background: transparent;
   color: inherit;
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.3;
   cursor: pointer;
   padding: 0;
@@ -756,18 +755,15 @@
 }
 
 .editSaveBtn {
-  padding: 5px 14px;
+  padding: 6px 14px;
   border: none;
-  border-radius: 8px;
-  background: linear-gradient(
-    135deg,
-    var(--fn-color-brand),
-    var(--fn-color-brand-soft)
-  );
-  color: #fff;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-foreground);
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity 0.15s;
 
   &:hover {
     opacity: 0.9;
@@ -775,17 +771,18 @@
 }
 
 .editCancelBtn {
-  padding: 5px 14px;
-  border: 1px solid var(--fn-border-secondary);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--fn-text-secondary);
+  padding: 6px 14px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
   transition: background var(--fn-transition-fast);
 
   &:hover {
-    background: var(--fn-bg-hover);
+    background: var(--accent);
   }
 }
 

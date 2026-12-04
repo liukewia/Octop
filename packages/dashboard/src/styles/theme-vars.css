@@ -14,7 +14,7 @@ html[data-theme="light"] {
   --fn-bg-tertiary: #f5f5f5;
   --fn-bg-elevated: #ffffff;
   --fn-bg-modal: #ffffff;
-  --fn-bg-layout: #ffffff;
+  --fn-bg-layout: #fafafa;
   --fn-bg-container: #ffffff;
   --fn-bg-hover: #f5f5f5;
   --fn-bg-active: #ebebeb;
@@ -225,7 +225,7 @@ html[data-theme="dark"] {
   --fn-bg-tertiary: #262626;
   --fn-bg-elevated: #171717;
   --fn-bg-modal: #171717;
-  --fn-bg-layout: #0a0a0a;
+  --fn-bg-layout: #171717;
   --fn-bg-container: #0a0a0a;
   --fn-bg-hover: rgba(255, 255, 255, 0.06);
   --fn-bg-active: rgba(255, 255, 255, 0.1);

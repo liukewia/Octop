@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import { Plus } from "lucide-react";
+import { Button, Tabs, TabsList, TabsTrigger } from "@octop/ui";
 import { CHAT_NAV_SCOPES, type ChatNavScope } from "../utils/chatNavScope";
 import styles from "../index.module.less";
 
@@ -76,14 +76,16 @@ export function ChatNavCreateButton({
   const { t } = useTranslation();
   const action = NAV_CREATE_BUTTON[scope];
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
+      size="sm"
       className={styles.sessionScopeCreate}
       onClick={onCreate}
     >
       <Plus size={14} strokeWidth={2} aria-hidden />
       {t(action.key, action.fallback)}
-    </button>
+    </Button>
   );
 }
 
@@ -108,13 +110,15 @@ export function ChatNavScopeEmpty({
           ? t(meta.hintKey)
           : t(meta.hintKey, meta.hintFallback)}
       </p>
-      <button
+      <Button
         type="button"
+        variant="link"
+        size="sm"
         className={styles.sessionEmptyAgentsLink}
         onClick={onCreate}
       >
         {scope === "experts" ? t(action.key) : t(action.key, action.fallback)}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -129,26 +133,25 @@ export default function ChatNavScopeTabs({
 }) {
   const { t } = useTranslation();
   return (
-    <div className={styles.sessionScopeTabs} role="tablist">
-      {CHAT_NAV_SCOPES.map((scope) => {
-        const meta = NAV_SCOPE_LABELS[scope];
-        const selected = value === scope;
-        return (
-          <button
-            key={scope}
-            type="button"
-            role="tab"
-            aria-selected={selected}
-            className={cx(
-              styles.sessionScopeTab,
-              selected && styles.sessionScopeTabActive,
-            )}
-            onClick={() => onChange(scope)}
-          >
-            {t(meta.key, meta.fallback)}
-          </button>
-        );
-      })}
-    </div>
+    <Tabs
+      value={value}
+      onValueChange={(next) => onChange(next as ChatNavScope)}
+      className={styles.sessionScopeTabs}
+    >
+      <TabsList className="grid w-full grid-cols-3">
+        {CHAT_NAV_SCOPES.map((scope) => {
+          const meta = NAV_SCOPE_LABELS[scope];
+          return (
+            <TabsTrigger
+              key={scope}
+              value={scope}
+              className="text-xs"
+            >
+              {t(meta.key, meta.fallback)}
+            </TabsTrigger>
+          );
+        })}
+      </TabsList>
+    </Tabs>
   );
 }

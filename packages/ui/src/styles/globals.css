@@ -38,9 +38,12 @@ html[data-theme="light"] {
   --ring: #a1a1a1;
   --sidebar: #fafafa;
   --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
   --sidebar-accent: #f5f5f5;
   --sidebar-accent-foreground: #171717;
   --sidebar-border: #e5e5e5;
+  --sidebar-ring: #a1a1a1;
   --radius: 0.625rem;
 }
 
@@ -68,9 +71,12 @@ html[data-theme="dark"] {
   --ring: #737373;
   --sidebar: #171717;
   --sidebar-foreground: #fafafa;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #171717;
   --sidebar-accent: #262626;
   --sidebar-accent-foreground: #fafafa;
   --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #737373;
   --radius: 0.625rem;
 }
 
@@ -96,9 +102,12 @@ html[data-theme="dark"] {
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
   --color-success: var(--fn-color-success, #16a34a);
   --color-warning: var(--fn-color-warning, #d97706);
   --color-info: var(--fn-color-info, #2563eb);
@@ -165,12 +174,26 @@ html[data-theme="dark"] {
   }
 }
 
+@keyframes ai-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-ai-shimmer {
+  animation: ai-shimmer 2.2s linear infinite;
+}
+
 .animate-in {
   animation: octop-animate-in 120ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-in {
+  .animate-in,
+  .animate-ai-shimmer {
     animation: none;
   }
 }

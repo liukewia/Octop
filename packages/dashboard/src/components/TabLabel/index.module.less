@@ -15,10 +15,8 @@
   min-width: 0;
   display: flex;
   gap: 4px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   flex-shrink: 0;
-  /* Ant Design Tabs already draws `.ant-tabs-nav::before` — do not add a
-     second container border (that was the “extra line” on Connectors). */
   padding-bottom: 0;
   overflow-x: auto;
   scrollbar-width: none;
@@ -34,7 +32,7 @@
   margin-bottom: 0;
 
   :global([data-slot="tabs-header"]) {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
   }
 }
 
@@ -43,8 +41,9 @@
  */
 .tabBarPlain {
   display: flex;
+  gap: 20px;
   flex-shrink: 0;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   border-bottom: 1px solid var(--border);
   overflow: visible;
 
@@ -60,14 +59,14 @@
 }
 
 .tabPlain {
-  padding: 10px 0;
-  margin-right: 28px;
+  padding: 8px 2px;
+  margin-right: 0;
   margin-bottom: -1px;
   border: none;
   border-bottom: 2px solid transparent;
   background: transparent;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 400;
   color: var(--muted-foreground);
   white-space: nowrap;

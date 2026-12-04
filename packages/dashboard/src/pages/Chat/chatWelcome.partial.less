@@ -119,13 +119,14 @@
 .welcomeTitle {
   font-size: 24px;
   font-weight: 600;
+  letter-spacing: -0.025em;
   margin: 0;
-  color: var(--fn-text-primary);
-  line-height: 1.4;
+  color: var(--foreground);
+  line-height: 1.35;
   text-align: center;
 
   @media (max-width: 767px) {
-    font-size: 23px;
+    font-size: 22px;
   }
 
   @media (min-width: 1200px) {
@@ -141,7 +142,7 @@
   font-size: 13px;
   font-weight: 400;
   margin: 0;
-  color: var(--fn-text-secondary);
+  color: var(--muted-foreground);
   line-height: 1.55;
   text-align: center;
   max-width: 560px;
@@ -162,23 +163,26 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-right: 0.3em;
+  margin-right: 0.35em;
 }
 
 .welcomeAgentMention {
   display: inline-block;
   margin-right: 0;
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", ui-serif,
-    Georgia, serif;
-  font-size: 1.02em;
-  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
   font-style: normal;
-  color: var(--fn-color-brand);
-  letter-spacing: 0.01em;
+  color: var(--foreground);
+  letter-spacing: 0;
 }
 
 .welcomeSubtitleText {
-  color: var(--fn-text-secondary);
+  color: var(--muted-foreground);
   font-family: inherit;
 }
 
@@ -199,9 +203,9 @@
 .quickSectionTitle {
   font-size: 12px;
   font-weight: 500;
-  color: var(--fn-text-quaternary, #9ca3af);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--muted-foreground);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .quickCards {
@@ -224,39 +228,42 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   padding: 12px 14px;
-  background: var(--fn-bg-primary);
-  border: 1px solid var(--fn-border-primary);
-  border-radius: var(--fn-radius-lg, 12px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--fn-shadow-xs);
   cursor: pointer;
   text-align: left;
   transition:
     border-color 0.16s ease,
-    box-shadow 0.16s ease,
-    transform 0.16s ease;
+    background-color 0.16s ease;
   animation: promptCardIn 0.35s ease both;
 
   &:hover {
-    border-color: var(--fn-color-brand);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--accent) 55%, var(--card));
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
+    box-shadow: var(--fn-shadow-xs);
+    transform: none;
   }
 
   &:active {
-    transform: scale(0.97);
+    transform: scale(0.99);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 }
 
 .quickCardIcon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--muted);
   flex-shrink: 0;
   display: flex;
   align-items: center;

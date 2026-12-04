@@ -27,13 +27,13 @@ import { useTranslation } from "react-i18next";
 import {
   Badge,
   Button,
-  Input,
   Menu,
   MenuContent,
   MenuItem,
   MenuSeparator,
   MenuTrigger,
   Separator,
+  SidebarInput,
   cn,
 } from "@octop/ui";
 import AvatarDropdown from "../../components/AvatarDropdown";
@@ -138,7 +138,7 @@ export default function ProjectSidebar({
 
   if (collapsed) {
     return (
-      <aside className="flex h-full w-[60px] shrink-0 flex-col items-center border-r border-sidebar-border bg-sidebar py-3 select-none">
+      <aside className="flex h-full w-14 shrink-0 flex-col items-center border-r border-sidebar-border bg-sidebar py-3 select-none">
         <Button
           variant="ghost"
           size="icon"
@@ -228,9 +228,9 @@ export default function ProjectSidebar({
   }
 
   return (
-    <aside className="flex h-full w-[268px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground select-none">
+    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground select-none">
       {/* Brand + Preview Badge */}
-      <div className="flex h-[52px] shrink-0 items-center justify-between px-3.5">
+      <div className="flex h-12 shrink-0 items-center justify-between px-3">
         <div className="flex min-w-0 items-center gap-2">
           <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Layers className="size-3.5" />
@@ -269,14 +269,14 @@ export default function ProjectSidebar({
 
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
+          <SidebarInput
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t(
               "projectWorkspace.searchPlaceholder",
               "搜索项目或任务...",
             )}
-            className="h-8 rounded-lg bg-background pl-8 text-xs"
+            className="h-8 rounded-md bg-background pl-8 text-xs shadow-none"
           />
         </div>
       </div>
@@ -318,10 +318,10 @@ export default function ProjectSidebar({
                 <div key={project.id} className="flex flex-col">
                   <div
                     className={cn(
-                      "group flex items-center gap-1 rounded-lg px-1.5 py-1.5 text-xs transition-colors",
+                      "group flex h-8 items-center gap-1 rounded-md px-1.5 text-[13px] transition-colors",
                       isSelected
                         ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+                        : "text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground",
                     )}
                   >
                     <button
@@ -495,10 +495,10 @@ export default function ProjectSidebar({
               type="button"
               onClick={() => onNavigate(item.path)}
               className={cn(
-                "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer",
+                "flex h-8 items-center gap-2 rounded-md px-2.5 text-[13px] transition-colors cursor-pointer",
                 active
                   ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-                  : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+                  : "text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground",
               )}
             >
               <Icon className="size-3.5 shrink-0" />

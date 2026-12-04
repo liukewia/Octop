@@ -22,8 +22,7 @@ import { message } from "@/utils/message";
 
 import {
   LogOut,
-  ChevronDown,
-  ChevronUp,
+  ChevronsUpDown,
   Settings,
   Palette,
   CircleHelp,
@@ -437,31 +436,14 @@ export default function AvatarDropdown({
 
   const triggerButton =
     placement === "sidebar" && !compact ? (
-      <button
-        type="button"
-        className={styles.triggerExpanded}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.background = "var(--fn-sidebar-item-hover)";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.background = "transparent";
-        }}
-      >
+      <button type="button" className={styles.triggerExpanded}>
         {avatar}
         <span className={styles.triggerName}>{displayName}</span>
-        {menuOpen ? (
-          <ChevronUp
-            size={14}
-            strokeWidth={1.8}
-            className={styles.triggerChevron}
-          />
-        ) : (
-          <ChevronDown
-            size={14}
-            strokeWidth={1.8}
-            className={styles.triggerChevron}
-          />
-        )}
+        <ChevronsUpDown
+          size={14}
+          strokeWidth={1.75}
+          className={styles.triggerChevron}
+        />
       </button>
     ) : (
       <Tooltip

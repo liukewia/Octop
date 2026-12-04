@@ -11,8 +11,8 @@
 
   &:hover {
     .line {
-      background: var(--rail-edge-line-hover, var(--fn-color-brand));
-      opacity: var(--rail-edge-line-hover-opacity, 0.55);
+      background: var(--rail-edge-line-hover, var(--border));
+      opacity: var(--rail-edge-line-hover-opacity, 1);
     }
   }
 }
@@ -59,15 +59,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 44px;
+  width: 16px;
+  height: 36px;
   padding: 0;
-  border: 1px solid var(--fn-border-secondary);
-  border-radius: 8px;
-  background: var(--fn-bg-elevated, var(--fn-bg-secondary));
-  color: var(--fn-text-secondary);
-  box-shadow: 0 1px 4px
-    color-mix(in srgb, var(--fn-text-primary) 8%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--muted-foreground);
+  box-shadow: var(--fn-shadow-xs);
   cursor: pointer;
   transform: translate(-50%, -50%);
   opacity: 0;
@@ -80,15 +79,14 @@
     box-shadow 0.15s ease;
 
   &:hover {
-    border-color: var(--fn-border-primary);
-    background: var(--fn-bg-secondary);
-    color: var(--fn-text-primary);
-    box-shadow: 0 2px 8px
-      color-mix(in srgb, var(--fn-text-primary) 12%, transparent);
+    border-color: var(--border);
+    background: var(--accent);
+    color: var(--foreground);
+    box-shadow: var(--fn-shadow-sm);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
+    outline: 2px solid var(--ring);
     outline-offset: 1px;
   }
 }

@@ -25,7 +25,7 @@
   overflow: visible;
   /* Match .chatInput horizontal gutters so the card lines up with the composer. */
   padding: 0 var(--chat-column-pad-x, 24px) 8px;
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--background);
   box-sizing: border-box;
 
   @media (max-width: 767px) {
@@ -48,7 +48,7 @@
 .modelConfigDock {
   flex-shrink: 0;
   padding: 0 var(--chat-column-pad-x, 24px) 8px;
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--background);
   box-sizing: border-box;
 
   @media (max-width: 767px) {
@@ -58,8 +58,8 @@
 
 .chatInput {
   flex-shrink: 0;
-  padding: 16px var(--chat-column-pad-x, 32px) 20px;
-  background: var(--fn-bg-elevated, #fff);
+  padding: 12px var(--chat-column-pad-x, 32px) 16px;
+  background: var(--background);
 
   @media (max-width: 767px) {
     padding: 6px 12px 6px;
@@ -95,27 +95,30 @@
   position: relative;
   max-width: var(--chat-column-max, 1000px);
   min-width: 280px;
-  min-height: 140px;
+  min-height: 108px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  /* Elevated composer card: theme tokens so dark mode stays readable. */
-  background: var(--fn-bg-elevated);
-  border: 0.5px solid var(--fn-card-border-subtle);
-  border-radius: 16px;
-  padding: 16px 20px;
-  box-shadow: var(--fn-shadow-sm);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px 10px;
+  box-shadow: var(--fn-shadow-xs);
   transition:
     border-color var(--fn-transition-fast),
     box-shadow var(--fn-transition-fast);
 
-  &:hover,
+  &:hover {
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
+  }
+
   &:focus-within {
-    /* Keep the idle shadow — bumping to md reads as a thick black rim in dark mode. */
-    border-color: var(--fn-border-input);
-    border-radius: 16px;
-    background: var(--fn-bg-elevated);
-    box-shadow: var(--fn-shadow-sm);
+    border-color: var(--ring);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent),
+      var(--fn-shadow-xs);
   }
 
   @media (max-width: 767px) {
@@ -233,11 +236,11 @@
   border: none;
   outline: none;
   background: transparent;
-  color: var(--fn-text-primary);
+  color: var(--foreground);
   font-size: 14px;
   line-height: 1.6;
   resize: none;
-  min-height: 64px;
+  min-height: 52px;
   max-height: 160px;
   padding: 4px 0;
   font-family: inherit;
@@ -268,22 +271,19 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--fn-radius-full);
-  /* Figma: 1px #000 8% stroke, transparent fill. */
-  border: 1px solid color-mix(in srgb, var(--fn-text-primary) 8%, transparent);
+  border-radius: 7px;
+  border: 1px solid transparent;
   background: transparent;
-  /* Icon ink #000 90%. */
-  color: color-mix(in srgb, var(--fn-text-primary) 90%, transparent);
+  color: var(--muted-foreground);
   cursor: pointer;
   transition:
     color var(--fn-transition-fast),
     background var(--fn-transition-fast),
-    box-shadow var(--fn-transition-fast),
-    transform 0.15s ease;
+    box-shadow var(--fn-transition-fast);
 
   &:hover {
-    /* Figma: #F9F9F9 hover fill, icon colour unchanged. */
-    background: var(--fn-bg-hover);
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 
   &:disabled {
@@ -292,7 +292,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 }
@@ -401,24 +401,22 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--fn-radius-full);
-  /* Figma: 1px #000 8% stroke, transparent fill. */
-  border: 1px solid color-mix(in srgb, var(--fn-text-primary) 8%, transparent);
+  border-radius: 7px;
+  border: 1px solid transparent;
   background: transparent;
-  /* Icon ink #000 90%. */
-  color: color-mix(in srgb, var(--fn-text-primary) 90%, transparent);
+  color: var(--muted-foreground);
   cursor: pointer;
   transition:
     color var(--fn-transition-fast),
     background var(--fn-transition-fast);
 
   &:hover {
-    /* Figma: #F9F9F9 hover fill, icon colour unchanged. */
-    background: var(--fn-bg-hover);
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 }
@@ -431,15 +429,14 @@
   width: 28px;
   height: 28px;
   flex-shrink: 0;
-  /* Circular stroke matching the surrounding action icons. */
-  border: 1px solid color-mix(in srgb, var(--fn-text-primary) 8%, transparent);
-  border-radius: var(--fn-radius-full);
+  border: 1px solid transparent;
+  border-radius: 7px;
   background: transparent;
   cursor: pointer;
   padding: 0;
 
   &:hover {
-    background: var(--fn-bg-hover);
+    background: var(--accent);
   }
 }
 
@@ -598,35 +595,37 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--fn-radius-full);
-  /* Enabled (text entered): solid #000 circle, white icon. */
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   border: none;
-  background: #000;
-  color: #fff;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--fn-shadow-xs);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover:not(:disabled) {
-    transform: scale(1.05);
-    box-shadow: var(--fn-shadow-brand-lg);
+    opacity: 0.9;
+    transform: none;
+    box-shadow: var(--fn-shadow-xs);
   }
 
   &:active:not(:disabled) {
-    transform: scale(0.97);
+    opacity: 0.85;
   }
 
-  /* Empty input: muted #000 10% circle, white icon (no opacity fade). */
   &:disabled {
-    background: color-mix(in srgb, var(--fn-text-primary) 10%, transparent);
-    color: #fff;
-    opacity: 1;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    opacity: 0.6;
     cursor: not-allowed;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 }
@@ -639,13 +638,13 @@
   max-height: 120px;
   overflow-y: auto;
   flex-shrink: 0;
-  margin: -8px -10px 8px -16px;
-  border-bottom: 1px solid var(--fn-border-secondary);
-  background: var(--fn-bg-secondary, var(--fn-bg-layout));
-  border-radius: 19px 19px 0 0;
+  margin: -12px -14px 8px -14px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--muted) 50%, transparent);
+  border-radius: 13px 13px 0 0;
 
   @media (max-width: 767px) {
-    margin: -8px -8px 6px -14px;
+    margin: -10px -12px 6px -12px;
   }
 
   &::-webkit-scrollbar {

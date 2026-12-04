@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Image, Button } from "@/ui";
+import { Image } from "@/ui";
+import { Button, ToolInput, ToolOutput } from "@octop/ui";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -149,9 +150,10 @@ export function DefaultToolRenderer({
   );
 
   return (
-    <div className={styles.inlineToolBlock}>
+    <div data-slot="ai-tool" className={styles.inlineToolBlock}>
       <button
         type="button"
+        data-slot="ai-tool-header"
         className={cx(
           styles.inlineToolSummary,
           running && styles.inlineToolSummaryRunning,
@@ -224,28 +226,22 @@ export function DefaultToolRenderer({
       )}
 
       {expanded && (
-        <div className={styles.inlineToolDetails}>
+        <div data-slot="ai-tool-content" className={styles.inlineToolDetails}>
           {toolData.arguments !== undefined && (
-            <div className={styles.inlineToolSection}>
-              <div className={styles.inlineToolSectionLabel}>
-                {t("chatUsage.arguments", "Arguments")}
-              </div>
-              <pre className={styles.inlineToolCode}>{formattedArgs}</pre>
-            </div>
+            <ToolInput
+              input={formattedArgs}
+              label={t("chatUsage.arguments", "Arguments")}
+              className={styles.inlineToolSection}
+            />
           )}
           {(hasResult || (!isStreaming && hasMediaPreview)) && !mediaOnly && (
-            <div className={styles.inlineToolSection}>
-              <div className={styles.inlineToolSectionLabel}>
-                {t("chatUsage.result", "Result")}
-              </div>
-              {formattedOutput ? (
-                <pre className={styles.inlineToolCode}>{formattedOutput}</pre>
-              ) : (
-                <pre className={styles.inlineToolCode}>
-                  [{t("chatUsage.mediaOutput", "Media output")}]
-                </pre>
-              )}
-            </div>
+            <ToolOutput
+              output={
+                formattedOutput || `[${t("chatUsage.mediaOutput", "Media output")}]`
+              }
+              label={t("chatUsage.result", "Result")}
+              className={styles.inlineToolSection}
+            />
           )}
           {acpPermission && onAcpPermissionSelect && !isStreaming && (
             <div className={styles.inlineToolSection}>
@@ -257,8 +253,8 @@ export function DefaultToolRenderer({
                 {acpPermission.options.map((opt) => (
                   <Button
                     key={opt.id}
-                    size="small"
-                    type="default"
+                    size="sm"
+                    variant="outline"
                     onClick={() =>
                       onAcpPermissionSelect(
                         buildAcpPermissionRespondMessage(

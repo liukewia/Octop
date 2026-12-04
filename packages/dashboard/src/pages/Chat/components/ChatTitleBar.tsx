@@ -15,6 +15,7 @@ import {
   Link2,
   Share2,
 } from "lucide-react";
+import { Separator, SidebarTrigger, useSidebarOptional } from "@octop/ui";
 import { confirmDeleteConversation } from "../utils/deleteConversation";
 import type { Session } from "../hooks/useSessions";
 import SessionChannelIcon from "./SessionChannelIcon";
@@ -107,6 +108,7 @@ export default function ChatTitleBar({
 }: ChatTitleBarProps) {
   const { t } = useTranslation();
   const [collapseThinking, setCollapseThinking] = useCollapseThinking(isTeam);
+  const sidebarCtx = useSidebarOptional();
   const [isEditing, setIsEditing] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [editValue, setEditValue] = useState(title);
@@ -231,6 +233,12 @@ export default function ChatTitleBar({
   return (
     <div className={styles.chatTitleBar}>
       <div className={styles.chatTitleLeft}>
+        {sidebarCtx ? (
+          <>
+            <SidebarTrigger className="-ml-1 mr-0.5" />
+            <Separator orientation="vertical" className="mr-1 h-4" />
+          </>
+        ) : null}
         <SessionChannelIcon
           channelType={session.channelType}
           size={13}

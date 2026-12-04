@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Button, Loader, Shimmer } from "@octop/ui";
 import { useElapsedSince } from "../../../hooks/useElapsedSeconds";
 import styles from "../index.module.less";
 
@@ -16,29 +17,29 @@ export default function ThinkingBubble({
   const elapsed = useElapsedSince(startedAt);
 
   return (
-    <div className={styles.thinkingBubble}>
+    <div className={styles.thinkingBubble} data-slot="ai-message" data-from="assistant">
       <div className={styles.avatarCol}>
         <div className={styles.botAvatar}>
           <img src={typingSrc} alt="" aria-hidden draggable={false} />
         </div>
       </div>
       <div className={styles.thinkingContent}>
-        <span className={styles.thinkingDot} />
-        <span className={styles.thinkingDot} />
-        <span className={styles.thinkingDot} />
-        <span className={styles.thinkingText}>
+        <Loader size={14} />
+        <Shimmer className={styles.thinkingText}>
           {t("chat.thinking")}
           {` · ${elapsed}s`}
-        </span>
+        </Shimmer>
         {onCancel && (
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             className={styles.thinkingCancelBtn}
             onClick={onCancel}
             type="button"
             title={t("common.cancel")}
           >
             {t("common.cancel")}
-          </button>
+          </Button>
         )}
       </div>
     </div>

@@ -7,6 +7,8 @@
     ".": "./src/index.ts",
     "./lib/utils": "./src/lib/utils.ts",
     "./components/*": "./src/components/*.tsx",
+    "./ai-elements": "./src/ai-elements/index.ts",
+    "./ai-elements/*": "./src/ai-elements/*.tsx",
     "./styles.css": "./src/styles/globals.css"
   },
   "scripts": {

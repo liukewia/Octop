@@ -6,9 +6,26 @@ import {
   type ReactNode,
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { FolderOpen, MessageSquarePlus, Undo2 } from "lucide-react";
+import {
+  FolderOpen,
+  MessageSquarePlus,
+  PanelLeft,
+  Undo2,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, Tabs, TabsList, TabsTrigger } from "@octop/ui";
+import {
+  Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  Button,
+  Separator,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from "@octop/ui";
 import { useAgent, selectEnabledExperts } from "../../context/AgentContext";
 import { useTheme } from "../../context/ThemeContext";
 import { useLayoutMode } from "../../context/LayoutModeContext";
@@ -271,7 +288,7 @@ export default function ProjectWorkspaceLayout({
   return (
     <div
       data-ui-preview="project-workspace"
-      className="flex h-full w-full overflow-hidden bg-background text-foreground"
+      className="flex h-full w-full overflow-hidden bg-sidebar text-foreground"
     >
       <ProjectSidebar
         projects={projects}
@@ -298,23 +315,43 @@ export default function ProjectWorkspaceLayout({
         onExitPreview={() => setMinimalNewUiPreview(false)}
       />
 
-      {/* Right Main Column */}
+      {/* Right Main Column — flush sidebar-01 */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
         {/* Top Project Header Bar */}
-        <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-border bg-background px-5">
-          <div className="flex min-w-0 items-center gap-4">
-            <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-              <FolderOpen className="size-3.5 shrink-0" />
-              <span className="truncate font-medium text-foreground">
-                {activeProject?.name ??
-                  t("projectWorkspace.projectsSection", "项目空间")}
-              </span>
-              {!onChat ? (
-                <Badge variant="outline" className="text-[10px]">
-                  {currentPath}
-                </Badge>
-              ) : null}
-            </div>
+        <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-background px-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+              aria-label={t("layout.toggleNav", "切换导航栏")}
+              className="-ml-1 size-7 text-muted-foreground hover:text-foreground"
+            >
+              <PanelLeft className="size-4" />
+            </Button>
+            <Separator orientation="vertical" className="mr-1 h-4" />
+            <Breadcrumb className="min-w-0">
+              <BreadcrumbList className="flex-nowrap">
+                <BreadcrumbItem className="hidden md:inline-flex">
+                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                    <FolderOpen className="size-3.5 shrink-0" />
+                    {t("projectWorkspace.projectsSection", "项目空间")}
+                  </span>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="hidden md:inline-flex" />
+                <BreadcrumbItem className="min-w-0">
+                  <BreadcrumbPage className="truncate font-medium">
+                    {activeProject?.name ??
+                      t("projectWorkspace.projectsSection", "项目空间")}
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+            {!onChat ? (
+              <Badge variant="outline" className="hidden text-[10px] sm:inline-flex">
+                {currentPath}
+              </Badge>
+            ) : null}
 
             {onChat ? (
               <Tabs
@@ -322,7 +359,7 @@ export default function ProjectWorkspaceLayout({
                 onValueChange={(val) =>
                   setActiveTab(val as ProjectWorkspaceTab)
                 }
-                className="flex-row"
+                className="ml-2 flex-row"
               >
                 <TabsList>
                   <TabsTrigger value="overview">

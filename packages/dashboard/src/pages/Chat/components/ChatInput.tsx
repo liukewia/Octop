@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { App } from "@/ui";
+import { Badge } from "@octop/ui";
 import cx from "classnames";
 
 import { useIsMobile } from "../../../hooks/useIsMobile";
@@ -877,6 +878,7 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
         id="octop-chat-file-drop"
         data-file-drop-target=""
         data-octop-chat-drop="1"
+        data-slot="ai-prompt-input"
         className={cx(styles.chatInput, showDrop && styles.dropActive)}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
@@ -918,6 +920,7 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
           <div className={styles.inputRow} style={{ position: "relative" }}>
             <textarea
               ref={textareaRef}
+              data-slot="ai-prompt-input-textarea"
               className={styles.textarea}
               value={text}
               onChange={(e) => {
@@ -945,30 +948,13 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
             issuing a command, not a regular message.
           */}
             {isSlashCommandText(text) && (
-              <span
+              <Badge
+                variant="secondary"
                 data-testid="slash-badge"
-                style={{
-                  position: "absolute",
-                  top: 6,
-                  right: 8,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 4,
-                  padding: "2px 8px",
-                  background: "var(--fn-color-brand-bg)",
-                  color: "var(--fn-color-brand)",
-                  border: "1px solid var(--fn-color-brand)",
-                  borderRadius: 999,
-                  fontSize: 11,
-                  fontWeight: 600,
-                  lineHeight: "16px",
-                  pointerEvents: "none",
-                  userSelect: "none",
-                  letterSpacing: 0.2,
-                }}
+                className="pointer-events-none absolute top-1.5 right-2 select-none"
               >
-                /<span style={{ fontWeight: 500 }}>slash</span>
-              </span>
+                /<span className="font-medium">slash</span>
+              </Badge>
             )}
           </div>
 

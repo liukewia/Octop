@@ -1,4 +1,5 @@
 import { Layout } from "@/ui";
+import { SidebarInset, SidebarProvider } from "@octop/ui";
 import { lazy, Suspense, useEffect, useState, useCallback } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../Sidebar";
@@ -348,14 +349,11 @@ export default function MainLayout() {
               from the caption menu row, not from the page. */}
           {shellTopBand > 0 && <DesktopWindowDragBand position="absolute" />}
 
-          <div
-            style={{
-              flex: 1,
-              minHeight: 0,
-              display: "flex",
-              flexDirection: "row",
-              overflow: "hidden",
-            }}
+          <SidebarProvider
+            open={!collapsed}
+            onOpenChange={(nextOpen) => persistNavCollapsed(!nextOpen)}
+            isMobile={isMobile}
+            className="flex min-h-0 flex-1 flex-row overflow-hidden"
           >
             {/* Mobile overlay backdrop */}
             {isMobile && !collapsed && (
@@ -421,16 +419,10 @@ export default function MainLayout() {
             )}
 
             {/* Right column: mobile header (if any) + page content */}
-            <div
-              style={{
-                flex: 1,
-                minWidth: 0,
-                minHeight: 0,
-                display: "flex",
-                flexDirection: "column",
-                overflow: "hidden",
-                position: "relative",
-              }}
+            <SidebarInset
+              as="div"
+              className="relative flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden bg-background"
+              style={{ position: "relative" }}
             >
               {isMobile &&
                 !(
@@ -448,8 +440,8 @@ export default function MainLayout() {
                 )}
 
               <Layout
+                className="octop-inset-frame"
                 style={{
-                  background: "transparent",
                   flex: 1,
                   display: "flex",
                   flexDirection: "column",
@@ -473,8 +465,8 @@ export default function MainLayout() {
                   {stageBody}
                 </Content>
               </Layout>
-            </div>
-          </div>
+            </SidebarInset>
+          </SidebarProvider>
         </div>
       </BackupOperationProvider>
     </ServiceRestartProvider>

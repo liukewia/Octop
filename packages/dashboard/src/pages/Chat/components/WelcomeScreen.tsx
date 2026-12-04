@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Badge, ConversationEmptyState } from "@octop/ui";
 import { useWelcomeQuickCardsLayout } from "../hooks/useWelcomeQuickCardsLayout";
 import WelcomeQuickCards, { WelcomeQuickCardProbe } from "./WelcomeQuickCards";
 import styles from "../index.module.less";
@@ -68,7 +69,7 @@ export default function WelcomeScreen({
 
   return (
     <div className={styles.welcome} ref={welcomeRef}>
-      <div className={styles.welcomeInner}>
+      <ConversationEmptyState className={styles.welcomeInner}>
         <div className={styles.welcomeHeading} ref={headingRef}>
           {showMascot && (
             <img
@@ -104,9 +105,12 @@ export default function WelcomeScreen({
             ) : agentName ? (
               <>
                 <span className={styles.welcomeAgentLine}>
-                  <span className={styles.welcomeAgentMention}>
+                  <Badge
+                    variant="secondary"
+                    className={styles.welcomeAgentMention}
+                  >
                     @{agentName}
-                  </span>
+                  </Badge>
                 </span>
                 <span className={styles.welcomeSubtitleText}>
                   {welcomeSuffix ?? t("chatWelcome.descriptionWithAgentSuffix")}
@@ -128,7 +132,7 @@ export default function WelcomeScreen({
             sectionTitleRef={sectionTitleRef}
           />
         )}
-      </div>
+      </ConversationEmptyState>
 
       {quickCards.length > 0 && <WelcomeQuickCardProbe probeRef={probeRef} />}
     </div>

@@ -6,8 +6,8 @@ import { cn } from "../lib/utils";
 const tabsListVariants = cva("inline-flex items-center", {
   variants: {
     variant: {
-      plain: "gap-6 border-b border-border",
-      pill: "h-9 w-fit justify-center rounded-lg bg-muted p-[3px] text-muted-foreground",
+      plain: "gap-5 border-b border-border",
+      pill: "h-9 w-fit justify-center gap-0.5 rounded-lg bg-muted p-[3px] text-muted-foreground",
     },
   },
   defaultVariants: {
@@ -21,8 +21,8 @@ const tabsTriggerVariants = cva(
     variants: {
       variant: {
         plain:
-          "relative pb-2.5 pt-2 font-normal text-muted-foreground hover:text-foreground data-[active]:font-semibold data-[active]:text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-transparent data-[active]:after:bg-foreground",
-        pill: "h-[calc(100%-1px)] rounded-md border border-transparent px-2.5 py-1 text-muted-foreground hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm dark:data-[active]:border-input dark:data-[active]:bg-input/30",
+          "relative pb-2.5 pt-2 font-normal text-muted-foreground hover:text-foreground data-[active]:font-medium data-[active]:text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-transparent data-[active]:after:bg-foreground",
+        pill: "h-[calc(100%-1px)] rounded-md border border-transparent px-2.5 py-1 text-muted-foreground hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-xs dark:data-[active]:border-border dark:data-[active]:bg-card dark:data-[active]:text-foreground",
       },
     },
     defaultVariants: {

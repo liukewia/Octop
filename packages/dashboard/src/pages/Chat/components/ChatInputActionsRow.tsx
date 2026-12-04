@@ -31,6 +31,7 @@ import {
   Star,
 } from "lucide-react";
 import { Tooltip, Popover } from "@/ui";
+import { PromptInputSubmit } from "@octop/ui";
 import cx from "classnames";
 import { message } from "@/utils/message";
 import {
@@ -1633,15 +1634,15 @@ export default function ChatInputActionsRow({
           canSend ? (
             // Queue into the chip bar; ↵ Steer lives on the chip row.
             <Tooltip title={t("chat.queue.action")} mouseEnterDelay={0.4}>
-              <button
+              <PromptInputSubmit
+                status="ready"
                 className={styles.sendBtn}
                 onClick={onSubmit}
                 title={t("chat.queue.action")}
-                type="button"
                 aria-label={t("chat.queue.action")}
               >
                 <Send size={18} />
-              </button>
+              </PromptInputSubmit>
             </Tooltip>
           ) : (
             <Tooltip
@@ -1655,7 +1656,8 @@ export default function ChatInputActionsRow({
               }
               mouseEnterDelay={0.4}
             >
-              <button
+              <PromptInputSubmit
+                status="streaming"
                 className={styles.sendBtn}
                 onClick={onCancel}
                 title={
@@ -1666,23 +1668,23 @@ export default function ChatInputActionsRow({
                       })
                     : t("chat.stop", "Stop")
                 }
-                type="button"
                 aria-label={t("chat.stop", "Stop")}
               >
                 <Square size={18} />
-              </button>
+              </PromptInputSubmit>
             </Tooltip>
           )
         ) : (
-          <button
+          <PromptInputSubmit
+            status="ready"
             className={styles.sendBtn}
             onClick={onSubmit}
             disabled={!canSend}
             title={t("chat.send", "Send")}
-            type="button"
+            aria-label={t("chat.send", "Send")}
           >
             <Send size={18} />
-          </button>
+          </PromptInputSubmit>
         )}
       </div>
     </div>

@@ -24,8 +24,9 @@ export function Tabs({
   onChange,
   onTabClick,
   // Kept in the signature so existing call sites keep type-checking, but the
-  // default presentation is shadcn's pill track for every value.
+  // default presentation is shadcn's pill track; callers may opt into "line".
   type: _type = "line",
+  variant = "pill",
   size = "middle",
   tabBarExtraContent,
   tabBarStyle,
@@ -45,6 +46,7 @@ export function Tabs({
   onChange?: (activeKey: string) => void;
   onTabClick?: (key: string, event: React.MouseEvent) => void;
   type?: "line" | "card" | "editable-card";
+  variant?: "pill" | "line";
   size?: "small" | "middle" | "large";
   tabBarExtraContent?: ReactNode;
   tabBarStyle?: CSSProperties;
@@ -56,6 +58,7 @@ export function Tabs({
   style?: CSSProperties;
   [key: string]: any;
 }) {
+  const isLine = variant === "line";
   const [innerKey, setInnerKey] = useState(defaultActiveKey ?? items[0]?.key);
   const current = activeKey ?? innerKey;
   const destroy = destroyInactiveTabPane ?? destroyOnHidden ?? false;
@@ -92,8 +95,9 @@ export function Tabs({
           role="tablist"
           data-slot="tabs-list"
           className={cn(
-            // shadcn TabsList: a muted track holding a raised "active" pill.
-            "inline-flex h-9 max-w-full min-w-0 items-center justify-start rounded-lg bg-muted p-[3px] text-muted-foreground overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            isLine
+              ? "inline-flex w-full max-w-full min-w-0 items-center justify-start gap-5 border-b border-border text-muted-foreground overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              : "inline-flex h-9 max-w-full min-w-0 items-center justify-start gap-0.5 rounded-lg bg-muted p-[3px] text-muted-foreground overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
             centered && "mx-auto",
           )}
           style={tabBarStyle}
@@ -111,12 +115,22 @@ export function Tabs({
                 disabled={item.disabled}
                 onClick={(event) => activate(item.key, event)}
                 className={cn(
-                  "inline-flex h-[calc(100%-1px)] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent px-2.5 py-1 text-sm font-medium outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                  size === "small" && "px-2 text-xs",
-                  size === "large" && "px-4",
-                  active
-                    ? "bg-background text-foreground shadow-sm dark:border-input dark:bg-input/30"
-                    : "hover:text-foreground",
+                  isLine
+                    ? cn(
+                        "relative inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap px-0.5 pb-2.5 pt-1.5 text-sm font-medium outline-none transition-colors focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                        size === "small" && "h-8 text-xs",
+                        active
+                          ? "text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-foreground"
+                          : "text-muted-foreground hover:text-foreground",
+                      )
+                    : cn(
+                        "inline-flex h-[calc(100%-1px)] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent px-2.5 py-1 text-sm font-medium outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                        size === "small" && "px-2 text-xs",
+                        size === "large" && "px-4",
+                        active
+                          ? "border-border/50 bg-background text-foreground shadow-xs dark:border-border dark:bg-card dark:text-foreground"
+                          : "hover:text-foreground",
+                      ),
                   item.disabled && "pointer-events-none opacity-50",
                 )}
               >
@@ -222,7 +236,7 @@ export function Segmented<T extends string | number = string | number>({
       role="radiogroup"
       data-slot="segmented"
       className={cn(
-        "inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-[3px] text-muted-foreground",
+        "inline-flex h-9 items-center gap-0.5 rounded-lg bg-muted p-[3px] text-muted-foreground",
         block && "flex w-full",
         disabled && "pointer-events-none opacity-50",
         className,
@@ -251,7 +265,7 @@ export function Segmented<T extends string | number = string | number>({
               size === "large" && "px-4 py-1",
               size !== "small" && size !== "large" && "px-3 py-1",
               active
-                ? "bg-background text-foreground shadow-sm dark:border-input dark:bg-input/30"
+                ? "border-border/50 bg-background text-foreground shadow-xs dark:border-border dark:bg-card dark:text-foreground"
                 : "text-muted-foreground hover:text-foreground",
               option.disabled && "pointer-events-none opacity-50",
               option.className,

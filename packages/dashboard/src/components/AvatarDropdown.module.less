@@ -4,7 +4,8 @@
 
 .menu {
   width: 260px;
-  padding: 6px 0 4px;
+  padding: 4px;
+  border-radius: 8px;
   background: var(--popover);
   color: var(--popover-foreground);
 }
@@ -51,14 +52,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  width: calc(100% - 8px);
-  margin: 0 4px;
+  width: 100%;
+  margin: 0;
   padding: 6px 8px;
   border: none;
   border-radius: 6px;
   background: transparent;
   color: var(--foreground);
-  font-size: 14px;
+  font-size: 13px;
   text-align: left;
   cursor: pointer;
   text-decoration: none;
@@ -116,7 +117,7 @@
 .accountAvatar {
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
@@ -172,23 +173,30 @@
 .triggerExpanded {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   border: none;
   background: transparent;
-  padding: 8px 10px;
-  border-radius: var(--fn-radius-md);
+  padding: 6px 8px;
+  border-radius: 8px;
   cursor: pointer;
   text-align: left;
-  color: var(--fn-text-primary);
-  transition: background var(--fn-transition-fast);
+  color: var(--sidebar-foreground);
+  transition:
+    background var(--fn-transition-fast),
+    color var(--fn-transition-fast);
+
+  &:hover {
+    background: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+  }
 }
 
 .triggerName {
   flex: 1;
   min-width: 0;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -196,7 +204,7 @@
 
 .triggerChevron {
   flex-shrink: 0;
-  color: var(--fn-text-tertiary);
+  color: var(--muted-foreground);
 }
 
 .triggerCompact {

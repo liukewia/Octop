@@ -24,11 +24,11 @@ import {
 import type { OctopUser } from "../api/modules/auth";
 import { navAllowed, userCan } from "../utils/permissions";
 
-export const EXPANDED_WIDTH = 220;
+export const EXPANDED_WIDTH = 256;
 export const COLLAPSED_WIDTH = 56;
 
 const iconSize = 16;
-const iconStroke = 1.8;
+const iconStroke = 1.75;
 
 const PERSONALIZATION_NAV_TABS = [
   { key: "skills", path: "/personalization/skills" },
@@ -335,4 +335,13 @@ export function buildNavSections(
     sections.push({ id: "admin", groupKey: "nav.admin", items: adminItems });
   }
   return sections;
+}
+
+export function findNavSectionForKey(
+  sections: NavSection[],
+  selectedKey: string,
+): NavSection | undefined {
+  return sections.find((section) =>
+    section.items.some((item) => item.key === selectedKey),
+  );
 }

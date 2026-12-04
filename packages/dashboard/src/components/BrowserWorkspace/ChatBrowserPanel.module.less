@@ -4,15 +4,15 @@
   height: 100%;
   position: relative;
   /* Same surface as docked right/bottom (BrowserWorkspace / chat shell). */
-  background: var(--fn-bg-primary);
-  color: var(--fn-text-primary);
+  background: var(--background);
+  color: var(--foreground);
 
   &.bottom {
     width: 100%;
     min-height: 200px;
     flex-shrink: 0;
     border-left: none;
-    border-top: none;
+    border-top: 1px solid var(--border);
     overflow: hidden;
   }
 
@@ -22,7 +22,7 @@
     flex-shrink: 1;
     min-width: 0;
     max-width: max(0px, calc(100% - var(--chat-main-min, 320px) - 6px));
-    border-left: none;
+    border-left: 1px solid var(--border);
     overflow: hidden;
   }
 
@@ -102,7 +102,7 @@
 
   &:hover::after {
     opacity: 1;
-    border-color: #1890ff;
+    border-color: var(--foreground);
   }
 }
 
@@ -141,21 +141,20 @@
   max-height: var(--fn-chat-chrome-height, 57px);
   padding: 0 12px 0 16px;
   border-bottom: none;
-  background: var(--fn-bg-primary);
-  color: var(--chat-title-color, var(--fn-text-primary));
+  background: var(--background);
+  color: var(--foreground);
   overflow: hidden;
   z-index: 2;
   cursor: grab;
 
-  /* Match chat title inset on the right; keep left tighter next to the rail. */
   &::after {
     content: "";
     position: absolute;
-    left: var(--fn-chat-dock-divider-inset-left, 4px);
-    right: var(--fn-chat-chrome-divider-inset, 8px);
+    left: 0;
+    right: 0;
     bottom: 0;
     height: 1px;
-    background: var(--fn-chat-divider, var(--fn-border-primary));
+    background: var(--border);
     pointer-events: none;
   }
 

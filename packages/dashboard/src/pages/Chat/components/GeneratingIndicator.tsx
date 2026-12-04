@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Loader, Shimmer } from "@octop/ui";
 import { useElapsedSince } from "../../../hooks/useElapsedSeconds";
 import { useAgent } from "../../../context/AgentContext";
 import {
@@ -125,12 +126,8 @@ export default function GeneratingIndicator({
           role="status"
           aria-live="polite"
         >
-          <span className={styles.generatingText}>{label}</span>
-          <span className={styles.generatingDots} aria-hidden="true">
-            <span className={styles.thinkingDot} />
-            <span className={styles.thinkingDot} />
-            <span className={styles.thinkingDot} />
-          </span>
+          <Loader size={13} />
+          <Shimmer className={styles.generatingText}>{label}</Shimmer>
         </div>
       </div>
     </div>

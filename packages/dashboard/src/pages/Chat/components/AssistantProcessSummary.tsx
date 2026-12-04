@@ -3,6 +3,7 @@ import { ChevronRight, Scale } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
+import { Shimmer } from "@octop/ui";
 import Markdown from "../../../components/Markdown/LazyMarkdown";
 import type { DecisionNotice } from "../hooks/useChat";
 import type { AssistantTurnSplit } from "../utils/messageContent";
@@ -93,9 +94,10 @@ export function DecisionToolRow({ notice }: { notice: DecisionNotice }) {
   const title = decisionTitle(notice, t);
   const parts = notice.empty ? [] : notice.parts;
   return (
-    <div className={styles.inlineToolBlock}>
+    <div data-slot="ai-tool" className={styles.inlineToolBlock}>
       <button
         type="button"
+        data-slot="ai-tool-header"
         className={styles.inlineToolSummary}
         onClick={() => setExpanded((open) => !open)}
         aria-expanded={expanded}
@@ -290,9 +292,10 @@ function AssistantProcessSummary({
         });
 
   return (
-    <div className={styles.processSummary}>
+    <div data-slot="ai-reasoning" className={styles.processSummary}>
       <button
         type="button"
+        data-slot="ai-reasoning-trigger"
         className={cx(
           styles.processSummaryToggle,
           liveHint && styles.processSummaryToggleLive,
@@ -304,7 +307,9 @@ function AssistantProcessSummary({
         <span className={styles.processSummaryText}>
           {liveHint ? (
             <span className={styles.processLiveHint} aria-live="polite">
-              <span className={styles.processLiveLabel}>{liveHint}</span>
+              <Shimmer className={styles.processLiveLabel}>
+                {liveHint}
+              </Shimmer>
               <span className={styles.processLiveDots} aria-hidden="true">
                 <span className={styles.thinkingDot} />
                 <span className={styles.thinkingDot} />
@@ -324,7 +329,10 @@ function AssistantProcessSummary({
         />
       </button>
       {expanded && (
-        <div className={styles.processSummaryBody}>
+        <div
+          data-slot="ai-reasoning-content"
+          className={styles.processSummaryBody}
+        >
           {split.processSteps.map((step, idx) =>
             step.kind === "decision" ? (
               <DecisionToolRow key="decision" notice={step.notice} />

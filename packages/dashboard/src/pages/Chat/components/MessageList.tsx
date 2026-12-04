@@ -9,7 +9,8 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from "react";
-import { Spin, Button } from "@/ui";
+import { Button } from "@/ui";
+import { Loader } from "@octop/ui";
 import { Virtuoso, type Components, type VirtuosoHandle } from "react-virtuoso";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -614,7 +615,7 @@ export default function MessageList(props: MessageListProps) {
         <div className={styles.historyLoadMore}>
           {historyLoadingMore ? (
             <>
-              <Spin size="small" />
+              <Loader size={14} />
               <span>{t("chat.loadingEarlierMessages")}</span>
             </>
           ) : (
@@ -642,7 +643,7 @@ export default function MessageList(props: MessageListProps) {
     return (
       <div className={styles.turnInset}>
         <div className={styles.historyLoadMore}>
-          <Spin size="small" />
+          <Loader size={14} />
           <span>{t("chat.refreshingMessages")}</span>
         </div>
       </div>
@@ -890,13 +891,17 @@ export default function MessageList(props: MessageListProps) {
   if (loading && messages.length === 0) {
     return (
       <div className={styles.messageListLoading}>
-        <Spin />
+        <Loader size={22} />
       </div>
     );
   }
 
   return (
-    <div ref={wrapperRef} className={styles.messageListWrapper}>
+    <div
+      ref={wrapperRef}
+      data-slot="ai-conversation"
+      className={styles.messageListWrapper}
+    >
       <TurnTimelineRail
         messages={messages}
         messageGroups={messageGroups}

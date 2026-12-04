@@ -8,8 +8,9 @@ body {
   overflow: hidden;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter",
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Noto Sans SC", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -308,16 +309,24 @@ html[data-octop-desktop-chrome="mac"] .octop-drawer-header {
   height: 100%;
 }
 
-/* Chat paints to the screen edge; don't leak page-layout gray under the
-   composer or in the iOS home-indicator letterbox. */
+/* Chat and workspace panels render flush inside sidebar-01 SidebarInset. */
 html.octop-chat-open,
 html.octop-chat-open body,
 html.octop-chat-open #root {
-  background: var(--background, #fff);
+  background: var(--background, #ffffff);
 }
 
 html.octop-chat-open .page-container {
-  background: var(--background, #fff);
+  background: var(--background, #ffffff);
+}
+
+.octop-inset-frame {
+  width: auto;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background: var(--background);
 }
 
 /* ---- Global touch & interaction fixes ---- */

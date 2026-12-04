@@ -26,7 +26,54 @@ export {
   MenuItem,
   MenuSeparator,
 } from "./components/menu";
+export {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+} from "./components/breadcrumb";
+export {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from "./components/collapsible";
 export { Separator, type SeparatorProps } from "./components/separator";
+export {
+  SidebarProvider,
+  useSidebar,
+  useSidebarOptional,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupAction,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInput,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarRail,
+  SidebarSeparator,
+  SidebarTrigger,
+  sidebarMenuButtonVariants,
+  type SidebarState,
+  type SidebarContextValue,
+  type SidebarProviderProps,
+  type SidebarProps,
+  type SidebarInsetProps,
+  type SidebarMenuButtonProps,
+} from "./components/sidebar";
 export {
   Tabs,
   TabsList,
@@ -35,4 +82,12 @@ export {
   type TabsListProps,
   type TabsTriggerProps,
 } from "./components/tabs";
+export { Textarea } from "./components/textarea";
+export {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipProvider,
+} from "./components/tooltip";
+export * from "./ai-elements";
 export { cn } from "./lib/utils";

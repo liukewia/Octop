@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
+import { Suggestion, Suggestions } from "@octop/ui";
 import { ExpertIcon } from "../../Experts/components/iconForName";
 import { pastelIconBackground } from "../../../utils/pastelIconBackground";
 import { expertMentionToken, withExpertMention } from "../utils/expertMention";
@@ -32,16 +33,17 @@ export default function WelcomeQuickCards({
       <span className={styles.quickSectionTitle} ref={sectionTitleRef}>
         {t("chatWelcome.promptSectionTitle")}
       </span>
-      <div className={styles.quickCards}>
+      <Suggestions className={styles.quickCards}>
         {cards.map((card, i) => {
           const mention = card.expertName
             ? expertMentionToken(card.expertName)
             : "";
           return (
-            <button
+            <Suggestion
               key={`${card.expertName ?? ""}-${card.title}-${i}`}
               type="button"
-              className={styles.quickCard}
+              variant="outline"
+              className={cx(styles.quickCard, "h-auto justify-start whitespace-normal")}
               style={{ animationDelay: `${i * 40}ms` }}
               onClick={() =>
                 onPromptClick(
@@ -74,10 +76,10 @@ export default function WelcomeQuickCards({
                 </span>
                 <span className={styles.quickCardDesc}>{card.description}</span>
               </div>
-            </button>
+            </Suggestion>
           );
         })}
-      </div>
+      </Suggestions>
       {showToggle && (
         <button
           type="button"

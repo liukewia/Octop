@@ -1,5 +1,12 @@
 import { memo, useMemo, useState, useCallback, useRef, useEffect } from "react";
 import { Image, Tooltip } from "@/ui";
+import {
+  Button,
+  MessageAction,
+  MessageActions,
+  MessageResponse,
+  Textarea,
+} from "@octop/ui";
 import { message as antMessage } from "@/utils/message";
 
 import Markdown from "../../../components/Markdown/LazyMarkdown";
@@ -873,6 +880,8 @@ function MessageBubble({
 
   return (
     <div
+      data-slot="ai-message"
+      data-from={isUser ? "user" : "assistant"}
       className={cx(
         styles.messageBubble,
         isUser ? styles.userBubble : styles.assistantBubble,
@@ -890,13 +899,13 @@ function MessageBubble({
           lookups={composerLookups}
         />
       ) : null}
-      <div className={styles.bubbleContent}>
+      <div data-slot="ai-message-content" className={styles.bubbleContent}>
         {isUser ? (
           <div className={styles.userMsgRow}>
             <div className={styles.userMsgColumn}>
               {isEditing ? (
                 <div className={styles.editArea}>
-                  <textarea
+                  <Textarea
                     ref={editTextareaRef}
                     className={styles.editTextarea}
                     value={editText}
@@ -913,20 +922,24 @@ function MessageBubble({
                     }}
                   />
                   <div className={styles.editActions}>
-                    <button
+                    <Button
+                      size="sm"
+                      variant="default"
                       className={styles.editSaveBtn}
                       onClick={handleEditSubmit}
                       type="button"
                     >
                       {t("common.save", "保存并重新发送")}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
                       className={styles.editCancelBtn}
                       onClick={handleEditCancel}
                       type="button"
                     >
                       {t("common.cancel", "取消")}
-                    </button>
+                    </Button>
                   </div>
                 </div>
               ) : (
@@ -1088,13 +1101,15 @@ function MessageBubble({
                   />
                 )}
                 {textContent && (
-                  <Markdown
-                    content={textContent}
-                    isStreaming={isStreaming}
-                    onRunShellCommand={onRunShellCommand}
-                    shellCommandDisabled={shellCommandDisabled}
-                    shellCommandDisabledTitle={shellCommandDisabledTitle}
-                  />
+                  <MessageResponse>
+                    <Markdown
+                      content={textContent}
+                      isStreaming={isStreaming}
+                      onRunShellCommand={onRunShellCommand}
+                      shellCommandDisabled={shellCommandDisabled}
+                      shellCommandDisabledTitle={shellCommandDisabledTitle}
+                    />
+                  </MessageResponse>
                 )}
               </div>
             )}
@@ -1121,36 +1136,34 @@ function MessageBubble({
                 (message.content ||
                   onEditUserMessage ||
                   message.steerPending) && (
-                  <div className={styles.userMsgActions} role="group">
+                  <MessageActions className={styles.userMsgActions} role="group">
                     {message.content ? (
                       <CopyButton text={message.content} />
                     ) : null}
                     {onWithdrawSteer && message.steerPending ? (
-                      <button
+                      <MessageAction
                         className={styles.msgActionBtn}
                         onClick={() => onWithdrawSteer(message.id)}
-                        title={t("chat.steer.withdraw")}
-                        type="button"
-                        aria-label={t("chat.steer.withdraw")}
+                        tooltip={t("chat.steer.withdraw")}
+                        label={t("chat.steer.withdraw")}
                       >
                         <Undo2 size={14} />
-                      </button>
+                      </MessageAction>
                     ) : null}
                     {onEditUserMessage ? (
-                      <button
+                      <MessageAction
                         className={styles.msgActionBtn}
                         onClick={() => {
                           setEditText(message.content);
                           setIsEditing(true);
                         }}
-                        title={t("common.edit")}
-                        type="button"
-                        aria-label={t("common.edit")}
+                        tooltip={t("common.edit")}
+                        label={t("common.edit")}
                       >
                         <Pencil size={14} />
-                      </button>
+                      </MessageAction>
                     ) : null}
-                  </div>
+                  </MessageActions>
                 )}
               {message.timestamp > 0 && (
                 <div
@@ -1161,7 +1174,7 @@ function MessageBubble({
                     <CopyButton text={textContent} />
                   )}
                   {!isUser && !isStreaming && readAloud && speechText && (
-                    <button
+                    <MessageAction
                       className={cx(
                         styles.msgActionBtn,
                         speakingId === message.id && styles.msgActionBtnActive,
@@ -1170,37 +1183,34 @@ function MessageBubble({
                         e.stopPropagation();
                         speak(message.id, textContent);
                       }}
-                      title={t("voice.readAloud", "朗读")}
-                      type="button"
+                      tooltip={t("voice.readAloud", "朗读")}
                     >
                       <Volume2 size={13} />
-                    </button>
+                    </MessageAction>
                   )}
                   {!isUser && !isStreaming && onRegenerate && (
-                    <button
+                    <MessageAction
                       className={styles.msgActionBtn}
                       onClick={() => onRegenerate(message.id)}
-                      title={t("chat.regenerate", "重新生成")}
-                      type="button"
+                      tooltip={t("chat.regenerate", "重新生成")}
                     >
                       <RotateCcw size={13} />
-                    </button>
+                    </MessageAction>
                   )}
                   {!isUser && !isStreaming && onForkAssistantMessage && (
-                    <button
+                    <MessageAction
                       className={styles.msgActionBtn}
                       onClick={() => onForkAssistantMessage(message.id)}
                       disabled={forkDisabled}
-                      title={
+                      tooltip={
                         forkDisabled && forkDisabledHint
                           ? forkDisabledHint
                           : t("chat.forkFromHere")
                       }
-                      type="button"
-                      aria-label={t("chat.forkFromHere")}
+                      label={t("chat.forkFromHere")}
                     >
                       <GitFork size={13} />
-                    </button>
+                    </MessageAction>
                   )}
                 </div>
               )}

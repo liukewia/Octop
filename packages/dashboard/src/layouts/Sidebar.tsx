@@ -12,7 +12,20 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import AvatarDropdown from "../components/AvatarDropdown";
 import CurrentVersionBadge from "../components/CurrentVersionBadge";
-import { ArrowLeftRight, ChevronDown, PanelLeftClose, X } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, PanelLeftClose, Search, X } from "lucide-react";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInput,
+  SidebarMenu,
+  SidebarMenuItem,
+} from "@octop/ui";
 import cx from "classnames";
 import { useTheme } from "../context/ThemeContext";
 import { useLayoutMode } from "../context/LayoutModeContext";
@@ -184,48 +197,21 @@ function NavItemButton({
 
   return (
     <div
-      className={styles.navItemRow}
+      className={cx(styles.navItemRow, active && styles.navItemRowActive)}
       data-nav-key={item.key}
-      style={{
-        background: active ? "var(--sidebar-accent)" : "transparent",
-      }}
-      onMouseEnter={(e) => {
-        prefetchRoute(item.path);
-        if (!active) {
-          e.currentTarget.style.background = "var(--sidebar-accent)";
-        }
-      }}
-      onMouseLeave={(e) => {
-        if (!active) {
-          e.currentTarget.style.background = "transparent";
-        }
-      }}
+      data-active={active ? "true" : undefined}
+      onMouseEnter={() => prefetchRoute(item.path)}
     >
       <button
         type="button"
         className={styles.navItemMain}
         onClick={() => onNavigate(item.path)}
         style={{
-          color: active
-            ? "var(--sidebar-accent-foreground)"
-            : "var(--sidebar-foreground)",
           fontSize: typeSize(13.5, isMobile),
-          fontWeight: active ? 500 : 400,
           paddingRight: showToggle ? 4 : 8,
         }}
       >
-        <span
-          style={{
-            flexShrink: 0,
-            display: "flex",
-            alignItems: "center",
-            color: active
-              ? "var(--sidebar-accent-foreground)"
-              : "var(--muted-foreground)",
-          }}
-        >
-          {item.icon}
-        </span>
+        <span className={styles.navItemIcon}>{item.icon}</span>
         <span
           style={{
             overflow: "hidden",
@@ -322,14 +308,14 @@ function NavList({
   const MOBILE_HIDDEN_KEYS = new Set<string>();
 
   return (
-    <div
+    <SidebarGroup
       style={{
         padding:
           sectionFilter === "grouped"
-            ? "0 12px 8px"
+            ? "0 8px 6px"
             : sectionFilter === "primary"
-            ? "8px 12px 0"
-            : "8px 12px",
+            ? "6px 8px 0"
+            : "6px 8px",
       }}
     >
       {navSections.map((section, sectionIndex) => {
@@ -350,38 +336,43 @@ function NavList({
         if (isFlat) {
           return (
             <div key={sectionKey} className={styles.navGroup}>
-              <div className={styles.navGroupItems}>
+              <SidebarMenu className={styles.navGroupItems}>
                 {visibleItems.map((item) => (
-                  <NavItemButton
-                    key={item.key}
-                    item={item}
-                    active={selectedKey === item.key}
-                    isMobile={isMobile}
-                    onNavigate={onNavigate}
-                    onToggleChatRail={onToggleChatRail}
-                    showChatRailToggle={showChatRailToggle}
-                    chatRailOpen={chatRailOpen}
-                    role={role}
-                    hasUpdate={hasUpdate}
-                    t={t}
-                  />
+                  <SidebarMenuItem key={item.key}>
+                    <NavItemButton
+                      item={item}
+                      active={selectedKey === item.key}
+                      isMobile={isMobile}
+                      onNavigate={onNavigate}
+                      onToggleChatRail={onToggleChatRail}
+                      showChatRailToggle={showChatRailToggle}
+                      chatRailOpen={chatRailOpen}
+                      role={role}
+                      hasUpdate={hasUpdate}
+                      t={t}
+                    />
+                  </SidebarMenuItem>
                 ))}
-              </div>
+              </SidebarMenu>
             </div>
           );
         }
 
         return (
-          <div key={sectionKey} className={styles.navGroup}>
-            <button
+          <Collapsible
+            key={sectionKey}
+            open={!groupCollapsed}
+            onOpenChange={() => toggleGroup(section.id!)}
+            className={styles.navGroup}
+          >
+            <CollapsibleTrigger
               type="button"
               className={styles.navGroupHeader}
-              onClick={() => toggleGroup(section.id!)}
               aria-expanded={!groupCollapsed}
             >
-              <span className={styles.navGroupLabel}>
+              <SidebarGroupLabel className={cx(styles.navGroupLabel, "h-auto px-0")}>
                 {navSectionLabel(section, t)}
-              </span>
+              </SidebarGroupLabel>
               <ChevronDown
                 size={12}
                 strokeWidth={2}
@@ -391,31 +382,32 @@ function NavList({
                 )}
                 aria-hidden
               />
-            </button>
+            </CollapsibleTrigger>
 
-            {!groupCollapsed && (
-              <div className={styles.navGroupItems}>
+            <CollapsibleContent className={styles.navGroupItems}>
+              <SidebarMenu>
                 {visibleItems.map((item) => (
-                  <NavItemButton
-                    key={item.key}
-                    item={item}
-                    active={selectedKey === item.key}
-                    isMobile={isMobile}
-                    onNavigate={onNavigate}
-                    onToggleChatRail={onToggleChatRail}
-                    showChatRailToggle={showChatRailToggle}
-                    chatRailOpen={chatRailOpen}
-                    role={role}
-                    hasUpdate={hasUpdate}
-                    t={t}
-                  />
+                  <SidebarMenuItem key={item.key}>
+                    <NavItemButton
+                      item={item}
+                      active={selectedKey === item.key}
+                      isMobile={isMobile}
+                      onNavigate={onNavigate}
+                      onToggleChatRail={onToggleChatRail}
+                      showChatRailToggle={showChatRailToggle}
+                      chatRailOpen={chatRailOpen}
+                      role={role}
+                      hasUpdate={hasUpdate}
+                      t={t}
+                    />
+                  </SidebarMenuItem>
                 ))}
-              </div>
-            )}
-          </div>
+              </SidebarMenu>
+            </CollapsibleContent>
+          </Collapsible>
         );
       })}
-    </div>
+    </SidebarGroup>
   );
 }
 
@@ -449,12 +441,25 @@ export default function Sidebar({
   const [customizerOpen, setCustomizerOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const onboardingChecked = useRef(false);
-  const navSections = useMemo(
+  const [navQuery, setNavQuery] = useState("");
+  const baseSections = useMemo(
     () => sectionsFromLayout(catalog, savedLayout),
     [catalog, savedLayout],
   );
+  const navSections = useMemo(() => {
+    const q = navQuery.trim().toLowerCase();
+    if (!q) return baseSections;
+    return baseSections
+      .map((section) => ({
+        ...section,
+        items: section.items.filter((item) =>
+          t(item.labelKey).toLowerCase().includes(q),
+        ),
+      }))
+      .filter((section) => section.items.length > 0);
+  }, [baseSections, navQuery, t]);
   const { toggleGroup, isGroupCollapsed } = useNavGroupCollapse(
-    navSections,
+    baseSections,
     selectedKey,
   );
 
@@ -555,12 +560,13 @@ export default function Sidebar({
       className={styles.sidebarUser}
       style={{
         flexShrink: 0,
-        borderTop: "1px solid var(--sidebar-border)",
+        borderTop:
+          "1px solid color-mix(in srgb, var(--sidebar-border) 70%, transparent)",
         // Collapsed avatar is centered, so its left gap is half the leftover
         // rail width. The same gap sits under it. 32px is `.accountAvatar`.
         padding: isRailCollapsed
-          ? `10px 0 calc((max(${COLLAPSED_WIDTH}px, var(--window-controls-inset-start, 0px)) - 32px) / 2)`
-          : "10px 12px",
+          ? `8px 0 calc((max(${COLLAPSED_WIDTH}px, var(--window-controls-inset-start, 0px)) - 32px) / 2)`
+          : "8px",
         display: "flex",
         justifyContent: isRailCollapsed ? "center" : "stretch",
       }}
@@ -593,6 +599,24 @@ export default function Sidebar({
       onClose={() => setOnboardingOpen(false)}
     />
   );
+
+  const showSearchInput =
+    !isRailCollapsed && !(isMinimal && minimalPane === "records");
+
+  const sidebarSearchBox = showSearchInput ? (
+    <div className="px-2 pb-2">
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <SidebarInput
+          value={navQuery}
+          onChange={(e) => setNavQuery(e.target.value)}
+          placeholder={t("nav.searchPlaceholder", "搜索导航...")}
+          aria-label={t("nav.searchPlaceholder", "搜索导航...")}
+          className="h-8 pl-8 text-xs"
+        />
+      </div>
+    </div>
+  ) : null;
 
   const primaryItems = navSections.find((section) => !section.id)?.items ?? [];
   const namedSections = navSections.filter((section) => section.id);
@@ -850,7 +874,7 @@ export default function Sidebar({
     </button>
   ) : null;
 
-  // Desktop: custom sidebar with icon-only collapsed mode.
+  // Desktop: sidebar-01 collapsible rail with icon-only collapsed mode.
   // Expanded: fold control sits in the brand row, right of the version.
   // Collapsed: the seam's center chevron expands it, so the mark stays clear.
   return (
@@ -877,22 +901,28 @@ export default function Sidebar({
           minHeight: 0,
         }}
       >
-        {/* macOS only: room for the traffic lights. Windows caption is a
-            separate full-width row above the shell, so no blank here. */}
-        {reserveTrafficLightBand ? (
-          <div className={styles.navChrome} aria-hidden />
-        ) : null}
-        <div
+        <SidebarHeader className="gap-0 p-0">
+          {/* macOS only: room for the traffic lights. Windows caption is a
+              separate full-width row above the shell, so no blank here. */}
+          {reserveTrafficLightBand ? (
+            <div className={styles.navChrome} aria-hidden />
+          ) : null}
+          <div
+            className={cx(
+              styles.brandRow,
+              isRailCollapsed && styles.brandRowCollapsed,
+            )}
+          >
+            {brandInner}
+            {navFoldButton}
+          </div>
+          {sidebarSearchBox}
+        </SidebarHeader>
+        <SidebarContent
           className={cx(
-            styles.brandRow,
-            isRailCollapsed && styles.brandRowCollapsed,
+            "gap-0",
+            isRailCollapsed ? styles.navScrollCollapsed : undefined,
           )}
-        >
-          {brandInner}
-          {navFoldButton}
-        </div>
-        <div
-          className={isRailCollapsed ? styles.navScrollCollapsed : undefined}
           style={{
             flex: 1,
             minHeight: 0,
@@ -904,9 +934,9 @@ export default function Sidebar({
           }}
         >
           {navScrollBody}
-        </div>
+        </SidebarContent>
 
-        {userFooter}
+        <SidebarFooter className="gap-0 p-0">{userFooter}</SidebarFooter>
         {customizer}
         {onboarding}
       </div>

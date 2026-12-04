@@ -2,7 +2,7 @@
 /* ---------- Chat Refresh Overrides ---------- */
 .chatPage {
   position: relative;
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--background);
 }
 
 .sidebarWrapper.sidebarWrapperLayoutRail {
@@ -10,7 +10,7 @@
   height: 100%;
   align-self: stretch;
   position: relative;
-  background: var(--fn-bg-sidebar, var(--fn-bg-elevated, #fff));
+  background: var(--sidebar);
 
   &.sidebarWrapperCollapsed {
     /* No reserved strip — share the nav rail divider (avoids a double-line gap). */
@@ -22,27 +22,10 @@
 
   .sidebar {
     height: 100%;
-    /* Figma: 1px right stroke #000 8% (RailEdgeControl only draws on hover). */
-    border-right: 1px solid
-      color-mix(in srgb, var(--fn-text-primary) 8%, transparent);
-    transition: border-right-color 0.15s ease;
-
-    &:hover {
-      border-right-color: color-mix(
-        in srgb,
-        var(--fn-text-primary) 12%,
-        transparent
-      );
-    }
-  }
-
-  /* Edge control is a sibling of .sidebar — keep the stroke in sync on hover. */
-  &:has(.chatRailEdgeOpen:hover) .sidebar {
-    border-right-color: color-mix(
-      in srgb,
-      var(--fn-text-primary) 12%,
-      transparent
-    );
+    border-left: 1px solid var(--sidebar-border);
+    border-right: none;
+    background: var(--sidebar);
+    transition: border-color 0.15s ease;
   }
 }
 
@@ -67,7 +50,7 @@
   z-index: 2;
   padding: 0 16px;
   height: 100%;
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--sidebar);
 
   @media (max-width: 767px) {
     padding: 0;
@@ -87,29 +70,20 @@
   min-width: 248px;
   height: 100%;
   border-radius: 0;
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--sidebar);
   box-shadow: none;
   border: none;
-  border-right: 1px solid
-    color-mix(in srgb, var(--fn-text-primary) 8%, transparent);
-  transition: border-right-color 0.15s ease;
-
-  &:hover {
-    border-right-color: color-mix(
-      in srgb,
-      var(--fn-text-primary) 12%,
-      transparent
-    );
-  }
+  border-right: 1px solid var(--sidebar-border);
+  transition: border-color 0.15s ease;
 
   @media (max-width: 767px) {
     left: 16px;
     right: 20px;
     width: auto;
     min-width: unset;
-    border-radius: 28px;
-    border-right: none;
-    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.1);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--fn-shadow-lg);
   }
 }
 
@@ -387,26 +361,34 @@
 .sidebarNavEmbedded {
   .sessionRowCompact {
     padding-left: 8px;
-    color: var(--fn-text-secondary);
+    color: var(--muted-foreground);
   }
 
   .sessionRowTitle {
-    color: var(--fn-text-secondary);
+    color: inherit;
     font-weight: 400;
   }
 
   .sessionRowActive {
-    background: var(--fn-sidebar-item-active-bg);
-    color: var(--fn-sidebar-item-active-text);
+    background: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .sessionRowActive:hover {
+    background: var(--sidebar-accent);
+    box-shadow: none;
   }
 
   .sessionRowActive .sessionRowTitle {
-    color: var(--fn-sidebar-item-active-text);
+    color: var(--sidebar-accent-foreground);
     font-weight: 500;
   }
 
   .sessionRow:not(.sessionRowActive):hover {
-    background: var(--fn-sidebar-item-hover);
+    background: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
   }
 }
 
@@ -488,69 +470,38 @@
   justify-content: center;
   gap: 6px;
   flex-shrink: 0;
-  height: 30px;
+  height: 32px;
   margin: 0 12px 10px 0;
   padding: 0 10px;
-  border: 1px solid var(--fn-border-secondary, rgba(0, 0, 0, 0.08));
-  border-radius: 8px;
-  background: var(--fn-bg-secondary, rgba(0, 0, 0, 0.04));
-  color: var(--fn-text-secondary);
-  font-size: 12px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--fn-shadow-xs);
+  font-size: 12.5px;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
-    color: var(--fn-text-primary);
-    border-color: var(--fn-color-brand);
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--input);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
+    outline: 2px solid var(--ring);
     outline-offset: 1px;
   }
 }
 
 .sessionScopeTabs {
-  display: flex;
+  display: block;
   flex-shrink: 0;
-  gap: 8px;
   margin: 0 12px 10px 0;
-  padding: 2px;
-  border-radius: 10px;
-  background: var(--fn-bg-secondary, rgba(0, 0, 0, 0.04));
-}
-
-.sessionScopeTab {
-  flex: 1;
-  min-width: 0;
-  height: 28px;
-  padding: 0 6px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--fn-text-secondary);
-  font-size: 12px;
-  line-height: 28px;
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  &:hover {
-    color: var(--fn-text-primary);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
-    outline-offset: 1px;
-  }
-}
-
-.sessionScopeTabActive {
-  background: var(--fn-bg-elevated, #fff);
-  color: var(--fn-text-primary);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 .sessionSearchIcon {
@@ -558,19 +509,20 @@
   left: 10px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--fn-text-tertiary);
+  color: var(--muted-foreground);
   pointer-events: none;
 }
 
 .sessionSearchInput {
   width: 100%;
   box-sizing: border-box;
-  height: 36px;
-  padding: 0 12px 0 34px;
-  border: 1px solid var(--fn-border-secondary, rgba(0, 0, 0, 0.06));
-  border-radius: 10px;
-  background: var(--fn-bg-elevated, #fff);
-  color: var(--fn-text-primary);
+  height: 32px;
+  padding: 0 10px 0 32px;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--fn-shadow-xs);
   font-size: 13px;
   outline: none;
   transition:
@@ -578,17 +530,12 @@
     box-shadow 0.15s;
 
   &::placeholder {
-    color: var(--fn-text-tertiary);
+    color: var(--muted-foreground);
   }
 
   &:focus {
-    border-color: color-mix(
-      in srgb,
-      var(--fn-color-brand) 40%,
-      var(--fn-border-secondary)
-    );
-    box-shadow: 0 0 0 2px
-      color-mix(in srgb, var(--fn-color-brand) 12%, transparent);
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent);
   }
 }
 
@@ -606,19 +553,20 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 34px;
+  height: 32px;
   padding: 0 12px;
-  border: 1px solid color-mix(in srgb, var(--fn-color-brand) 12%, transparent);
-  border-radius: 12px;
-  background: var(--fn-bg-secondary);
-  color: var(--fn-text-brand);
-  font-size: 13px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--fn-shadow-xs);
+  font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   transition:
     background var(--fn-transition-fast),
-    box-shadow var(--fn-transition-fast);
+    border-color var(--fn-transition-fast);
 
   @media (max-width: 767px) {
     height: 40px;
@@ -627,12 +575,13 @@
 }
 
 .sessionCreateBtn:hover {
-  background: color-mix(in srgb, var(--fn-color-brand) 10%, transparent);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: var(--fn-shadow-xs);
 }
 
 .sessionCreateBtn:focus-visible {
-  outline: 2px solid var(--fn-color-brand);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
@@ -657,8 +606,8 @@
 
 .sessionItem {
   gap: 9px;
-  padding: 9px 10px;
-  border-radius: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   align-items: center;
@@ -677,21 +626,23 @@
 
   &:active {
     @media (max-width: 767px) {
-      background: color-mix(in srgb, var(--fn-color-brand) 8%, transparent);
+      background: var(--sidebar-accent);
       transition-duration: 0.05s;
     }
   }
 }
 
 .sessionItem:hover {
-  background: color-mix(in srgb, var(--fn-color-brand) 5%, transparent);
-  border-color: color-mix(in srgb, var(--fn-color-brand) 8%, transparent);
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+  border-color: transparent;
   box-shadow: none;
 }
 
 .sessionItemActive {
-  background: color-mix(in srgb, var(--fn-text-primary) 7%, transparent);
-  border-color: color-mix(in srgb, var(--fn-text-primary) 10%, transparent);
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+  border-color: transparent;
   box-shadow: none;
 }
 
@@ -791,7 +742,7 @@
   flex-direction: column;
   min-width: var(--chat-main-min, 320px);
   overflow: hidden;
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--background);
 
   @media (max-width: 767px) {
     padding: 0;
@@ -835,7 +786,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--background);
 }
 
 .messageList {
@@ -866,8 +817,8 @@
   z-index: 1;
   padding-top: 10px;
   padding-inline: var(--chat-column-pad-x, 32px);
-  padding-bottom: 18px;
-  background: var(--fn-bg-elevated, #fff);
+  padding-bottom: 16px;
+  background: var(--background);
 
   @media (max-width: 767px) {
     padding-top: 6px;
@@ -892,15 +843,15 @@
 .inputWrapper {
   max-width: 1000px;
   min-width: 280px;
-  min-height: 140px;
+  min-height: 108px;
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
-  border-radius: 16px;
-  padding: 16px 20px;
-  background: var(--fn-bg-elevated);
-  border: 0.5px solid var(--fn-card-border-subtle);
-  box-shadow: var(--fn-shadow-sm);
+  border-radius: 14px;
+  padding: 12px 14px 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--fn-shadow-xs);
 
   @media (max-width: 767px) {
     min-height: 0;
@@ -908,19 +859,24 @@
   }
 }
 
-.inputWrapper:hover,
+.inputWrapper:hover {
+  border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
+}
+
 .inputWrapper:focus-within {
-  /* Keep the idle shadow — bumping to md reads as a thick black rim in dark mode. */
-  border-color: var(--fn-border-input);
-  border-radius: 16px;
-  background: var(--fn-bg-elevated);
-  box-shadow: var(--fn-shadow-sm);
+  border-color: var(--ring);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent),
+    var(--fn-shadow-xs);
 }
 
 .textarea {
-  min-height: 64px;
+  min-height: 52px;
   font-size: 14px;
   line-height: 1.6;
+  color: var(--foreground);
 
   @media (max-width: 767px) {
     min-height: 40px;
@@ -930,7 +886,6 @@
 .actionsRow {
   margin-top: 8px;
   padding-top: 8px;
-  /* Figma: no divider line above the action bar. */
   border-top: none;
 
   @media (max-width: 767px) {
@@ -943,21 +898,23 @@
 .newChatBtn {
   width: 28px;
   height: 28px;
-  /* Figma: 1px #000 8% stroke, transparent fill. */
-  border: 1px solid color-mix(in srgb, var(--fn-text-primary) 8%, transparent);
+  border: 1px solid transparent;
+  border-radius: 7px;
   background: transparent;
+  color: var(--muted-foreground);
 }
 
 .secondaryBtn:hover,
 .newChatBtn:hover {
-  background: var(--fn-bg-hover);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .sendBtn {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--fn-radius-full);
-  box-shadow: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  box-shadow: var(--fn-shadow-xs);
 }
 
 .shortcutPopover {
@@ -1081,36 +1038,26 @@
   width: fit-content;
   min-height: 36px;
   padding: 3px 6px 3px 14px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--fn-color-brand) 22%, transparent);
-  background: color-mix(
-    in srgb,
-    var(--fn-color-brand) 5%,
-    var(--fn-bg-primary)
-  );
-  color: var(--fn-text-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--fn-shadow-xs);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
   transition:
     color 0.15s ease,
     background 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color 0.15s ease;
 
   &:hover {
-    color: var(--fn-color-brand);
-    background: color-mix(
-      in srgb,
-      var(--fn-color-brand) 9%,
-      var(--fn-bg-primary)
-    );
-    border-color: color-mix(in srgb, var(--fn-color-brand) 38%, transparent);
-    box-shadow: 0 2px 8px
-      color-mix(in srgb, var(--fn-color-brand) 12%, transparent);
+    color: var(--foreground);
+    background: var(--accent);
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
 
     .messageFileActionBtn {
-      color: var(--fn-color-brand);
+      color: var(--foreground);
     }
   }
 }
@@ -1180,12 +1127,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--fn-border-secondary);
-  border-radius: var(--fn-radius-sm);
-  background: var(--fn-bg-primary);
-  color: var(--fn-text-tertiary);
+  width: 26px;
+  height: 26px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
   cursor: pointer;
   opacity: 1;
   transition:
@@ -1194,10 +1141,10 @@
     background var(--fn-transition-fast);
   padding: 0;
   flex-shrink: 0;
-  margin-left: 4px;
+  margin-left: 2px;
 
   &:hover {
-    color: var(--fn-text-primary);
-    background: var(--fn-bg-hover);
+    color: var(--foreground);
+    background: var(--accent);
   }
 }

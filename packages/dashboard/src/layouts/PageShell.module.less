@@ -1,23 +1,36 @@
+.siteHeader {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
 .subtitle {
   display: block;
-  margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
+  margin: 1px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--muted-foreground);
 }
 
 .agentBar {
   flex-shrink: 0;
   min-width: 0;
-  margin-bottom: 12px;
-  padding: 8px 14px;
-  background: var(--card);
+  margin-bottom: 0;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--muted) 40%, transparent);
   border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 
   @media (max-width: 767px) {
-    padding: 8px 12px;
+    padding: 8px 10px;
   }
 }
 
@@ -68,7 +81,7 @@
     flex: 1;
     min-height: 0;
     overflow: auto;
-    padding-right: 12px;
+    padding-right: 6px;
   }
 
   @media (max-width: 767px) {
@@ -112,9 +125,9 @@
   overflow: auto;
   /* Keep card tops / hover translateY inside the scrollport (margin on
      the tab bar sits outside this box and cannot prevent clipping). */
-  padding-top: 8px;
+  padding-top: 6px;
   /* Keep rightmost cards clear of the vertical scrollbar. */
-  padding-right: 12px;
+  padding-right: 6px;
 
   @media (max-width: 767px) {
     flex: none;

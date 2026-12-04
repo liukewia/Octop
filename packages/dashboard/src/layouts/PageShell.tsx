@@ -1,16 +1,36 @@
-import type { ReactNode } from "react";
-import { Segmented, Typography } from "@/ui";
+import { type ReactNode } from "react";
+import { useInRouterContext, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  Separator,
+  SidebarTrigger,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  useSidebarOptional,
+} from "@octop/ui";
 import AgentSelector from "../components/AgentSelector";
 import RemoteDisconnectBanner from "../components/RemoteDisconnectBanner";
 import { useAgent } from "../context/AgentContext";
+import { useCurrentUser } from "../hooks/useCurrentUser";
 import { useIsMobile } from "../hooks/useIsMobile";
+import { useServerCapabilities } from "../hooks/useServerCapabilities";
+import { resolveSelectedKey } from "../routes";
+import {
+  buildNavSections,
+  findNavSectionForKey,
+  navSectionLabel,
+} from "./sidebarNav";
 import {
   titleRowEndPadding,
   DESKTOP_NO_DRAG_CLASS,
 } from "../utils/desktopChrome";
 import styles from "./PageShell.module.less";
-
-const { Title } = Typography;
 
 /** One option for URL-synced path tabs (Workbench / Personalization). */
 export interface PathTabOption {
@@ -66,25 +86,69 @@ function PathTabsSegmented({
   isMobile: boolean;
 }) {
   return (
-    <Segmented
-      size={isMobile ? "small" : "middle"}
+    <Tabs
       value={pathTabs.value}
-      block={isMobile}
+      onValueChange={(val) => pathTabs.onChange(val)}
       className={isMobile ? styles.pathTabsMobileSegmented : undefined}
-      onChange={pathTabs.onChange}
-      options={pathTabs.options.map((opt) => ({
-        value: opt.value,
-        label: isMobile ? (
-          opt.label
-        ) : (
-          <span className={styles.pathTabLabel}>
-            {opt.icon}
-            {opt.label}
-          </span>
-        ),
-      }))}
-    />
+    >
+      <TabsList className={isMobile ? "w-full" : undefined}>
+        {pathTabs.options.map((opt) => (
+          <TabsTrigger key={opt.value} value={opt.value}>
+            {isMobile ? (
+              opt.label
+            ) : (
+              <span className={styles.pathTabLabel}>
+                {opt.icon}
+                {opt.label}
+              </span>
+            )}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
+}
+
+function PageShellBreadcrumbInner({
+  title,
+  groupLabel,
+}: {
+  title: string;
+  groupLabel?: string;
+}) {
+  return (
+    <Breadcrumb className="min-w-0">
+      <BreadcrumbList className="flex-nowrap">
+        {groupLabel ? (
+          <>
+            <BreadcrumbItem className="hidden md:inline-flex">
+              <span className="text-muted-foreground">{groupLabel}</span>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator className="hidden md:inline-flex" />
+          </>
+        ) : null}
+        <BreadcrumbItem className="min-w-0">
+          <BreadcrumbPage className="truncate font-semibold tracking-tight text-foreground">
+            {title}
+          </BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+function PageShellRouterBreadcrumb({ title }: { title: string }) {
+  const location = useLocation();
+  const { t } = useTranslation();
+  const user = useCurrentUser();
+  const { mobileEnabled } = useServerCapabilities();
+  const selectedKey = resolveSelectedKey(location.pathname);
+  const section = findNavSectionForKey(
+    buildNavSections(user, { mobileEnabled }),
+    selectedKey,
+  );
+  const groupLabel = section?.id ? navSectionLabel(section, t) : undefined;
+  return <PageShellBreadcrumbInner title={title} groupLabel={groupLabel} />;
 }
 
 /**
@@ -117,12 +181,11 @@ function PageShell({
   children,
 }: PageShellProps) {
   const isMobile = useIsMobile();
+  const inRouter = useInRouterContext();
+  const sidebarCtx = useSidebarOptional();
   const { activeAgent } = useAgent();
-  const outerPad = isMobile ? 12 : 28;
-  const outerPadTop = isMobile ? 12 : 20;
-  // Bottom is tighter than the sides. Desktop was 32 + 24; keep about half.
-  const outerPadBottomPx = isMobile ? outerPad : 16;
-  const contentPadBottomPx = 12;
+  const outerPad = isMobile ? 14 : 24;
+  const contentPadBottomPx = isMobile ? 12 : 16;
   /** Fill layout, or mobile path-tabs that must stay pinned above the body. */
   const pinBody = Boolean(fill || (isMobile && pathTabs));
   const hasBottomGap = bottomGap !== undefined;
@@ -134,11 +197,12 @@ function PageShell({
    * outside the card.
    */
   const safeBottom = "env(safe-area-inset-bottom, 0px)";
-  const outerPadBottom = hasBottomGap
-    ? "0px"
-    : pinBody
-    ? `calc(${outerPadBottomPx}px + ${safeBottom})`
-    : `${outerPadBottomPx}px`;
+  const contentPadTop = agentScoped ? 12 : titleGap ?? (isMobile ? 12 : 16);
+  const contentPadBottom = hasBottomGap
+    ? pinBody
+      ? `${bottomGap}px`
+      : `calc(${bottomGap}px + ${safeBottom})`
+    : `calc(${contentPadBottomPx}px + ${safeBottom})`;
 
   const titleActions =
     !isMobile && pathTabs ? (
@@ -156,37 +220,34 @@ function PageShell({
         display: "flex",
         flexDirection: "column",
         height: "100%",
-        padding: `${outerPadTop}px ${outerPad}px ${outerPadBottom}`,
+        padding: 0,
         boxSizing: "border-box",
         overflow: "hidden",
       }}
     >
-      {/* Title row — fixed, never scrolls */}
-      <div
+      {/* sidebar-01 site header */}
+      <header
+        className={styles.siteHeader}
         style={{
-          display: "flex",
-          alignItems: subtitle ? "flex-start" : "center",
-          justifyContent: "space-between",
-          gap: 12,
-          flexShrink: 0,
-          marginBottom: agentScoped ? 12 : titleGap ?? 20,
-          paddingRight: titleRowEndPadding(outerPad),
+          paddingLeft: isMobile ? outerPad : 16,
+          paddingRight: titleRowEndPadding(isMobile ? outerPad : 16),
         }}
       >
-        <div>
-          <Title
-            level={4}
-            style={{
-              margin: 0,
-              lineHeight: "28px",
-              fontSize: 20,
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            {title}
-          </Title>
-          {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
+        <div className="flex min-w-0 items-center gap-2">
+          {sidebarCtx && !isMobile ? (
+            <>
+              <SidebarTrigger className="-ml-1" />
+              <Separator orientation="vertical" className="mr-1 h-4" />
+            </>
+          ) : null}
+          <div className="min-w-0">
+            {inRouter ? (
+              <PageShellRouterBreadcrumb title={title} />
+            ) : (
+              <PageShellBreadcrumbInner title={title} />
+            )}
+            {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
+          </div>
         </div>
         {titleActions && (
           <div
@@ -200,10 +261,15 @@ function PageShell({
             {titleActions}
           </div>
         )}
-      </div>
+      </header>
 
       {agentScoped && (
-        <div className={styles.agentBar}>
+        <div
+          className={styles.agentBar}
+          style={{
+            margin: isMobile ? "12px 14px 0" : "14px 24px 0",
+          }}
+        >
           <AgentSelector showTeams={showTeams} hideManaged={hideManaged} />
         </div>
       )}
@@ -216,15 +282,7 @@ function PageShell({
         style={{
           flex: 1,
           background: "transparent",
-          borderRadius: 8,
-          padding: 0,
-          paddingBottom: hasBottomGap
-            ? pinBody
-              ? `${bottomGap}px`
-              : `calc(${bottomGap}px + ${safeBottom})`
-            : pinBody
-            ? contentPadBottomPx
-            : `calc(${contentPadBottomPx}px + ${safeBottom})`,
+          padding: `${contentPadTop}px ${outerPad}px ${contentPadBottom}`,
           // Mobile: never create a page-level horizontal scrollbar; wide
           // tables scroll via antd scroll.x inside their own wrapper.
           overflowX: pinBody || isMobile ? "hidden" : "auto",
@@ -260,7 +318,7 @@ type TabbedShellProps = Omit<PageShellProps, "fill" | "children"> & {
 function PageShellFillTabs({ children, titleGap, ...shell }: TabbedShellProps) {
   const isMobile = useIsMobile();
   return (
-    <PageShell {...shell} titleGap={titleGap ?? 8} fill={!isMobile}>
+    <PageShell {...shell} titleGap={titleGap ?? 12} fill={!isMobile}>
       <div className={styles.fillTabs}>{children}</div>
     </PageShell>
   );
@@ -280,7 +338,7 @@ function PageShellTabbed({
 }: PageShellTabbedProps) {
   const isMobile = useIsMobile();
   return (
-    <PageShell {...shell} titleGap={titleGap ?? 8} fill={!isMobile}>
+    <PageShell {...shell} titleGap={titleGap ?? 12} fill={!isMobile}>
       <div className={styles.tabbed}>
         {tabBar}
         <div className={styles.tabbedBody}>{children}</div>

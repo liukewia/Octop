@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
+import { ConversationScrollButton } from "@octop/ui";
 import styles from "../index.module.less";
 
 interface ScrollToBottomButtonProps {
@@ -75,8 +76,9 @@ export default function ScrollToBottomButton({
 
   const actuallyVisible = visible && !overlapsTool;
   return (
-    <button
+    <ConversationScrollButton
       ref={buttonRef}
+      size="sm"
       className={cx(
         styles.scrollToBottomBtn,
         actuallyVisible
@@ -93,6 +95,6 @@ export default function ScrollToBottomButton({
     >
       <ChevronDown size={14} strokeWidth={2} aria-hidden />
       <span>{label}</span>
-    </button>
+    </ConversationScrollButton>
   );
 }
