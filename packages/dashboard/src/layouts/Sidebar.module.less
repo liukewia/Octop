@@ -98,10 +98,10 @@
   gap: 10px;
   flex: 1;
   min-width: 0;
-  padding: 0 12px;
-  height: 40px;
+  padding: 0 10px;
+  height: 36px;
   border: none;
-  border-radius: var(--fn-radius-md);
+  border-radius: 6px;
   background: transparent;
   cursor: pointer;
   text-align: left;
@@ -111,10 +111,10 @@
 .navUpdateBadge {
   font-size: 9px;
   font-weight: 600;
-  color: #fff;
-  background-color: #ff4d4f;
+  color: var(--destructive-foreground, #fafafa);
+  background-color: var(--destructive, #e7000b);
   padding: 1px 4px;
-  border-radius: 2px;
+  border-radius: 4px;
   white-space: nowrap;
   flex-shrink: 0;
   line-height: 1.2;
@@ -213,10 +213,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
   background: transparent;
   color: var(--fn-text-tertiary);
   cursor: pointer;
@@ -285,11 +285,11 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
   background: transparent;
   color: var(--fn-text-tertiary);
   cursor: pointer;
@@ -400,8 +400,8 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fn-color-brand);
-    outline-offset: 1px;
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
   }
 }
 

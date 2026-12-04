@@ -7,26 +7,26 @@ const tabsListVariants = cva("inline-flex items-center", {
   variants: {
     variant: {
       plain: "gap-6 border-b border-border",
-      pill: "gap-1 rounded-lg bg-muted p-1",
+      pill: "h-9 w-fit justify-center rounded-lg bg-muted p-[3px] text-muted-foreground",
     },
   },
   defaultVariants: {
-    variant: "plain",
+    variant: "pill",
   },
 });
 
 const tabsTriggerVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-sm transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap text-sm font-medium outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         plain:
           "relative pb-2.5 pt-2 font-normal text-muted-foreground hover:text-foreground data-[active]:font-semibold data-[active]:text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-transparent data-[active]:after:bg-foreground",
-        pill: "rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-xs",
+        pill: "h-[calc(100%-1px)] rounded-md border border-transparent px-2.5 py-1 text-muted-foreground hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm dark:data-[active]:border-input dark:data-[active]:bg-input/30",
       },
     },
     defaultVariants: {
-      variant: "plain",
+      variant: "pill",
     },
   },
 );

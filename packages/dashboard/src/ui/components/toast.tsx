@@ -147,7 +147,7 @@ export function Toaster() {
             onClick={entry.onClick}
             style={entry.style}
             className={cn(
-              "pointer-events-auto flex max-w-[min(560px,calc(100vw-32px))] items-center gap-3 rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg",
+              "pointer-events-auto flex max-w-[min(560px,calc(100vw-32px))] items-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground shadow-lg",
               "animate-in",
               entry.className,
             )}
@@ -258,7 +258,7 @@ export function NotificationHost() {
         {notices.map((entry) => (
           <div
             key={entry.id}
-            className="pointer-events-auto rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg animate-in"
+            className="pointer-events-auto rounded-lg border border-border bg-background p-4 text-foreground shadow-lg animate-in"
           >
             <div className="flex items-start gap-2">
               <span className="mt-0.5 shrink-0">

@@ -161,9 +161,12 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
   const control = (
     <div
       className={cn(
-        "group/input relative flex w-full items-center gap-2 rounded-md bg-transparent px-3 transition-[color,box-shadow,border-color]",
+        "group/input relative flex w-full items-center gap-2 rounded-md bg-transparent px-3 transition-[color,box-shadow]",
         sizeHeight[size] ?? sizeHeight.middle,
-        !borderless && !underlined && "border border-input shadow-xs",
+        !borderless &&
+          !underlined &&
+          !filled &&
+          "border border-input shadow-xs dark:bg-input/30",
         borderless && "border border-transparent bg-transparent px-1",
         filled && "border border-transparent bg-muted",
         underlined && "rounded-none border-0 border-b border-input px-0",
@@ -204,7 +207,7 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
               target: { value: "" },
             } as ChangeEvent<HTMLInputElement>);
           }}
-          className="flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground/70 transition-colors hover:bg-accent hover:text-foreground"
+          className="flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
           {clearIcon}
         </button>
@@ -215,7 +218,7 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
         </span>
       ) : null}
       {showCountEnabled && showCount !== false ? (
-        <span className="shrink-0 text-xs tabular-nums text-muted-foreground/80">
+        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
           {currentValue.length}
           {max ? ` / ${max}` : ""}
         </span>
@@ -324,7 +327,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
             rest.onKeyDown?.(event);
           }}
           className={cn(
-            "w-full min-h-16 resize-y rounded-md border border-input bg-transparent px-3 py-2 text-sm leading-5 text-foreground shadow-xs outline-none transition-[color,box-shadow,border-color] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+            "w-full min-h-16 resize-y rounded-md border border-input bg-transparent px-3 py-2 text-sm leading-5 text-foreground shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30",
             autoSize && "resize-none overflow-y-auto",
             size === "small" && "text-xs",
             statusClass(status),
@@ -334,7 +337,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
           {...rest}
         />
         {showCount ? (
-          <span className="pointer-events-none absolute bottom-1.5 right-2 text-xs tabular-nums text-muted-foreground/80">
+          <span className="pointer-events-none absolute bottom-1.5 right-2 text-xs tabular-nums text-muted-foreground">
             {currentValue.length}
             {maxLength ? ` / ${maxLength}` : ""}
           </span>
@@ -362,7 +365,7 @@ const Password = forwardRef<
             tabIndex={-1}
             aria-label={visible ? "hide password" : "show password"}
             onClick={() => setVisible((prev) => !prev)}
-            className="flex size-4 items-center justify-center text-muted-foreground/70 transition-colors hover:text-foreground"
+            className="flex size-4 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
             {visible ? (
               <EyeOffIcon className="size-4" />
@@ -427,7 +430,7 @@ const Search = forwardRef<InputRef, SearchProps>(function Search(
             type="button"
             aria-label="search"
             onClick={(event) => triggerSearch(event)}
-            className="flex size-4 items-center justify-center text-muted-foreground/70 transition-colors hover:text-foreground"
+            className="flex size-4 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
             {loading ? (
               <LoadingIcon className="size-3.5 animate-spin" />
@@ -577,7 +580,7 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
         ) : null}
         <div
           className={cn(
-            "flex w-full items-center gap-1 rounded-md border border-input bg-transparent px-3 shadow-xs transition-[color,box-shadow,border-color] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+            "flex w-full items-center gap-1 rounded-md border border-input bg-transparent px-3 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30",
             sizeHeight[size] ?? sizeHeight.middle,
             statusClass(status),
             disabled && "cursor-not-allowed opacity-50",

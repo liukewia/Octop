@@ -270,8 +270,8 @@ export function Tree({
               }
             }}
             className={cn(
-              "group flex items-center gap-1 rounded-md py-0.5 pr-2 transition-colors hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none",
-              isSelected && "bg-accent",
+              "group flex items-center gap-1 rounded-sm py-1 pr-2 transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+              isSelected && "bg-accent text-accent-foreground",
               blockNode && "w-full",
               node.disabled && "opacity-50",
             )}
@@ -585,7 +585,7 @@ export function TreeSelect({
           if (!open) inputRef.current?.focus();
         }}
         className={cn(
-          "flex h-9 w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs transition-[color,box-shadow,border-color]",
+          "flex h-9 w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs transition-[color,box-shadow] dark:bg-input/30 dark:hover:bg-input/50",
           open && "border-ring ring-[3px] ring-ring/50",
           disabled && "cursor-not-allowed opacity-50",
         )}
@@ -655,7 +655,7 @@ export function TreeSelect({
             id={listboxId}
             style={{ ...popupStyle, ...styles?.popup?.root }}
             className={cn(
-              "max-h-[280px] overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg animate-in",
+              "max-h-[280px] overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md animate-in",
               classNames?.popup?.root,
             )}
           >

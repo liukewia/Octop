@@ -106,22 +106,24 @@
   gap: 5px;
   padding: 3px 10px 3px 6px;
   border-radius: 999px;
-  border: 1px solid var(--fn-border-secondary);
-  background: var(--fn-bg-secondary);
-  color: var(--fn-text-primary);
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
   font-size: 12px;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
   transition:
     border-color 0.15s,
-    background 0.15s,
-    box-shadow 0.15s;
+    background-color 0.15s,
+    color 0.15s;
   max-width: 228px;
-  height: 26px;
+  height: 28px;
 
   &:hover {
-    border-color: var(--fn-border-primary);
-    background: var(--fn-bg-elevated);
+    border-color: color-mix(in srgb, var(--foreground) 20%, var(--border));
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 }
 
@@ -129,16 +131,15 @@
   composes: chip;
   border-color: color-mix(
     in srgb,
-    var(--chip-accent, #2563eb) 45%,
+    var(--chip-accent, var(--primary)) 45%,
     transparent
   );
   background: color-mix(
     in srgb,
-    var(--chip-accent, #2563eb) 10%,
-    var(--fn-bg-secondary)
+    var(--chip-accent, var(--primary)) 12%,
+    var(--background)
   );
-  box-shadow: 0 0 0 1px
-    color-mix(in srgb, var(--chip-accent, #2563eb) 18%, transparent);
+  color: var(--foreground);
 }
 
 .chipIcon {

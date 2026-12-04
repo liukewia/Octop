@@ -183,7 +183,7 @@ function ModalComponent({
               if (maskClosable) onCancel?.();
             }}
             className={cn(
-              "fixed inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity duration-150",
+              "fixed inset-0 bg-black/50 transition-opacity duration-150",
               entered ? "opacity-100" : "opacity-0",
               classNames?.mask,
             )}
@@ -207,7 +207,7 @@ function ModalComponent({
             aria-labelledby={titleId}
             tabIndex={-1}
             className={cn(
-              "relative flex w-full flex-col gap-4 rounded-lg border bg-background p-6 text-popover-foreground shadow-lg outline-none transition-all duration-150",
+              "relative flex w-full flex-col gap-4 rounded-lg border border-border bg-background p-6 text-foreground shadow-lg outline-none transition-all duration-150",
               entered
                 ? "translate-y-0 scale-100 opacity-100"
                 : "translate-y-2 scale-[0.98] opacity-0",
@@ -241,7 +241,7 @@ function ModalComponent({
                     type="button"
                     aria-label="Close"
                     onClick={() => onCancel?.()}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-xs text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     <XIcon className="size-4" />
                   </button>
@@ -250,7 +250,7 @@ function ModalComponent({
             ) : null}
             <div
               className={cn(
-                "min-h-0 flex-1 overflow-y-auto text-sm text-muted-foreground",
+                "min-h-0 flex-1 overflow-y-auto text-sm text-foreground",
                 classNames?.body,
               )}
               style={styles?.body}

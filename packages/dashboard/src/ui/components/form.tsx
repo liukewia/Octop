@@ -802,9 +802,9 @@ export function FormItem({
             <div
               data-slot="form-item-help"
               className={cn(
-                "text-sm leading-5",
+                "text-[0.8rem] leading-5",
                 validateStatus === "error"
-                  ? "text-destructive"
+                  ? "font-medium text-destructive"
                   : "text-muted-foreground",
               )}
             >
@@ -812,7 +812,7 @@ export function FormItem({
             </div>
           ) : null}
           {extra ? (
-            <div className="text-sm leading-5 text-muted-foreground">
+            <div className="text-[0.8rem] leading-5 text-muted-foreground">
               {extra}
             </div>
           ) : null}
@@ -949,7 +949,7 @@ export function FormItem({
               {showError ? (
                 <div
                   className={cn(
-                    "text-sm leading-5",
+                    "text-[0.8rem] font-medium leading-5",
                     validateStatus === "warning"
                       ? "text-warning"
                       : "text-destructive",
@@ -959,7 +959,7 @@ export function FormItem({
                 </div>
               ) : null}
               {extra ? (
-                <div className="text-sm leading-5 text-muted-foreground">
+                <div className="text-[0.8rem] leading-5 text-muted-foreground">
                   {extra}
                 </div>
               ) : null}

@@ -4,12 +4,13 @@
 
 .menu {
   width: 260px;
-  padding: 14px 0 8px;
-  background: var(--fn-bg-elevated, #fff);
+  padding: 6px 0 4px;
+  background: var(--popover);
+  color: var(--popover-foreground);
 }
 
 .menuHeader {
-  padding: 0 16px 10px;
+  padding: 6px 12px 8px;
 }
 
 .menuHeaderTop {
@@ -20,9 +21,9 @@
 }
 
 .menuDisplayName {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--fn-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -43,44 +44,48 @@
 }
 
 .menuDivider {
-  margin: 6px 0 !important;
+  margin: 4px 0 !important;
 }
 
 .menuItem {
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 16px;
+  gap: 8px;
+  width: calc(100% - 8px);
+  margin: 0 4px;
+  padding: 6px 8px;
   border: none;
+  border-radius: 6px;
   background: transparent;
-  color: var(--fn-text-primary);
+  color: var(--foreground);
   font-size: 14px;
   text-align: left;
   cursor: pointer;
   text-decoration: none;
-  transition: background var(--fn-transition-fast);
+  transition:
+    background-color var(--fn-transition-fast),
+    color var(--fn-transition-fast);
 
   &:hover {
-    background: var(--fn-bg-tertiary, rgba(0, 0, 0, 0.04));
-    color: var(--fn-text-primary);
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 
   svg {
     flex-shrink: 0;
-    color: var(--fn-text-secondary);
+    color: var(--muted-foreground);
   }
 }
 
 .menuItemDanger {
-  color: var(--fn-text-primary);
+  color: var(--foreground);
 
   &:hover {
-    color: #cf1322;
-    background: rgba(255, 77, 79, 0.06);
+    color: var(--destructive);
+    background: color-mix(in srgb, var(--destructive) 10%, transparent);
 
     svg {
-      color: #cf1322;
+      color: var(--destructive);
     }
   }
 }
@@ -90,21 +95,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 16px;
-  min-height: 40px;
+  padding: 6px 12px;
+  min-height: 36px;
 }
 
 .menuItemLabel {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-size: 14px;
-  color: var(--fn-text-primary);
+  color: var(--foreground);
   min-width: 0;
 
   svg {
     flex-shrink: 0;
-    color: var(--fn-text-secondary);
+    color: var(--muted-foreground);
   }
 }
 
@@ -270,10 +275,10 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--fn-border-subtle, rgba(0, 0, 0, 0.08));
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
-  background: var(--fn-bg-elevated, #fff);
+  background: var(--card);
 }
 
 .ssoRow {
@@ -281,7 +286,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-bottom: 1px solid var(--fn-border-subtle, rgba(0, 0, 0, 0.06));
+  border-bottom: 1px solid var(--border);
 
   &:last-child {
     border-bottom: none;

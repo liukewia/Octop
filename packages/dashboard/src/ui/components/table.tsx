@@ -15,7 +15,13 @@ import {
   getCoreRowModel,
   getSortedRowModel,
 } from "@tanstack/react-table/legacy";
-import { ArrowDown, ArrowUp, ChevronsUpDown, ChevronRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  ChevronsUpDown,
+  ChevronRight,
+} from "lucide-react";
 
 import { cn } from "../lib/utils";
 import { Pagination } from "./pagination";
@@ -387,9 +393,8 @@ export function Table<T extends object = any>({
 
   const loadingSpin =
     typeof loading === "object" ? loading.spinning !== false : loading;
-  // shadcn's default cell padding is `p-2` with `text-sm`; `size="small"`
-  // keeps antd's denser rows but at shadcn's type scale.
-  const cellPadding = size === "small" ? "px-2 py-1.5 text-xs" : "p-2 text-sm";
+  // shadcn's default cell padding is `p-3` / `px-3 py-2.5` with `text-sm`.
+  const cellPadding = size === "small" ? "px-2.5 py-2 text-xs" : "p-3 text-sm";
   const stickyHeader = Boolean(sticky) || Boolean(scroll?.y);
 
   const sorterOrderFor = (id: string): SortOrder => {
@@ -402,7 +407,7 @@ export function Table<T extends object = any>({
     <div className={cn("w-full", rootClassName)} style={style} {...rest}>
       <div
         className={cn(
-          "relative w-full overflow-hidden rounded-lg border border-border bg-card text-card-foreground",
+          "relative w-full overflow-hidden rounded-md border border-border bg-background text-foreground",
           bordered && "[&_td]:border-r [&_th]:border-r",
           className,
         )}
@@ -432,52 +437,63 @@ export function Table<T extends object = any>({
                 className={cn(
                   // shadcn's header is untinted; only a sticky header needs an
                   // opaque background so rows scrolling underneath stay hidden.
-                  stickyHeader && "sticky top-0 z-10 bg-card/95 backdrop-blur",
+                  stickyHeader &&
+                    "sticky top-0 z-10 bg-background/95 backdrop-blur",
                 )}
               >
                 <tr>
                   {rowSelection ? (
                     <th
                       className={cn(
-                        "w-9 border-b border-border font-medium",
+                        "w-10 border-b border-border font-medium",
                         cellPadding,
                       )}
                     >
                       {rowSelection.type !== "radio" &&
                       !rowSelection.hideSelectAll ? (
-                        <input
-                          ref={headerCheckboxRef}
-                          type="checkbox"
-                          aria-label="Select all"
-                          checked={allPageSelected}
-                          onChange={() => {
-                            if (allPageSelected) {
-                              const pageKeys = pageRows.map((row) =>
-                                getKey(row.original, row.index),
-                              );
-                              setSelected(
-                                selectedKeys.filter(
-                                  (key) => !pageKeys.includes(key),
-                                ),
-                                [],
-                              );
-                            } else {
-                              const keys = pageRows
-                                .filter((row) => isSelectable(row.original))
-                                .map((row) => getKey(row.original, row.index));
-                              const merged = Array.from(
-                                new Set([...selectedKeys, ...keys]),
-                              );
-                              setSelected(
-                                merged,
-                                data.filter((record, index) =>
-                                  merged.includes(getKey(record, index)),
-                                ),
-                              );
-                            }
-                          }}
-                          className="size-3.5 cursor-pointer accent-[var(--fn-color-brand)]"
-                        />
+                        <span className="relative inline-flex size-4 items-center justify-center align-middle">
+                          <input
+                            ref={headerCheckboxRef}
+                            type="checkbox"
+                            aria-label="Select all"
+                            checked={allPageSelected}
+                            onChange={() => {
+                              if (allPageSelected) {
+                                const pageKeys = pageRows.map((row) =>
+                                  getKey(row.original, row.index),
+                                );
+                                setSelected(
+                                  selectedKeys.filter(
+                                    (key) => !pageKeys.includes(key),
+                                  ),
+                                  [],
+                                );
+                              } else {
+                                const keys = pageRows
+                                  .filter((row) => isSelectable(row.original))
+                                  .map((row) => getKey(row.original, row.index));
+                                const merged = Array.from(
+                                  new Set([...selectedKeys, ...keys]),
+                                );
+                                setSelected(
+                                  merged,
+                                  data.filter((record, index) =>
+                                    merged.includes(getKey(record, index)),
+                                  ),
+                                );
+                              }
+                            }}
+                            className="peer size-4 cursor-pointer appearance-none rounded-[4px] border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30 dark:checked:bg-primary"
+                          />
+                          {allPageSelected ? (
+                            <Check
+                              className="pointer-events-none absolute size-3 text-primary-foreground"
+                              strokeWidth={3}
+                            />
+                          ) : somePageSelected ? (
+                            <span className="pointer-events-none absolute h-0.5 w-2 rounded bg-primary-foreground" />
+                          ) : null}
+                        </span>
                       ) : null}
                     </th>
                   ) : null}
@@ -610,6 +626,9 @@ export function Table<T extends object = any>({
                     <FragmentRow key={String(key)}>
                       <tr
                         {...rowProps}
+                        data-state={
+                          selectedKeys.includes(key) ? "selected" : undefined
+                        }
                         className={cn(
                           "group border-b transition-colors last:border-b-0 hover:bg-muted/50 data-[state=selected]:bg-muted",
                           typeof rowClassName === "function"
@@ -627,32 +646,49 @@ export function Table<T extends object = any>({
                       >
                         {rowSelection ? (
                           <td className={cn("align-middle", cellPadding)}>
-                            <input
-                              type={
-                                rowSelection.type === "radio"
-                                  ? "radio"
-                                  : "checkbox"
-                              }
-                              aria-label="Select row"
-                              checked={selectedKeys.includes(key)}
-                              disabled={!isSelectable(record)}
-                              onChange={() => {
-                                if (rowSelection.type === "radio") {
-                                  setSelected([key], [record]);
-                                  return;
+                            <span className="relative inline-flex size-4 items-center justify-center align-middle">
+                              <input
+                                type={
+                                  rowSelection.type === "radio"
+                                    ? "radio"
+                                    : "checkbox"
                                 }
-                                const next = selectedKeys.includes(key)
-                                  ? selectedKeys.filter((item) => item !== key)
-                                  : [...selectedKeys, key];
-                                setSelected(
-                                  next,
-                                  data.filter((item, i) =>
-                                    next.includes(getKey(item, i)),
-                                  ),
-                                );
-                              }}
-                              className="size-3.5 cursor-pointer accent-[var(--fn-color-brand)]"
-                            />
+                                aria-label="Select row"
+                                checked={selectedKeys.includes(key)}
+                                disabled={!isSelectable(record)}
+                                onChange={() => {
+                                  if (rowSelection.type === "radio") {
+                                    setSelected([key], [record]);
+                                    return;
+                                  }
+                                  const next = selectedKeys.includes(key)
+                                    ? selectedKeys.filter((item) => item !== key)
+                                    : [...selectedKeys, key];
+                                  setSelected(
+                                    next,
+                                    data.filter((item, i) =>
+                                      next.includes(getKey(item, i)),
+                                    ),
+                                  );
+                                }}
+                                className={cn(
+                                  "peer size-4 cursor-pointer appearance-none border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30",
+                                  rowSelection.type === "radio"
+                                    ? "rounded-full"
+                                    : "rounded-[4px] checked:border-primary checked:bg-primary dark:checked:bg-primary",
+                                )}
+                              />
+                              {selectedKeys.includes(key) ? (
+                                rowSelection.type === "radio" ? (
+                                  <span className="pointer-events-none absolute size-2 rounded-full bg-primary" />
+                                ) : (
+                                  <Check
+                                    className="pointer-events-none absolute size-3 text-primary-foreground"
+                                    strokeWidth={3}
+                                  />
+                                )
+                              ) : null}
+                            </span>
                           </td>
                         ) : null}
                         {expandable ? (

@@ -245,7 +245,7 @@ export function Tooltip({
   overlayStyle,
   overlayInnerStyle,
   color,
-  arrow = true,
+  arrow = false,
   trigger = "hover",
   open: controlledOpen,
   defaultOpen,
@@ -310,7 +310,7 @@ export function Tooltip({
               ...overlayStyle,
             }}
             className={cn(
-              "pointer-events-none max-w-[320px] rounded-md bg-foreground px-3 py-1.5 text-xs text-background shadow-md animate-in",
+              "pointer-events-none max-w-[320px] rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground shadow-xs animate-in",
               overlayClassName,
             )}
           >
@@ -318,7 +318,7 @@ export function Tooltip({
             {arrow ? (
               <span
                 className={cn(
-                  "absolute size-2 rotate-45 bg-foreground",
+                  "absolute size-2 rotate-45 bg-primary",
                   side === "top" && "-bottom-1 left-1/2 -translate-x-1/2",
                   side === "bottom" && "-top-1 left-1/2 -translate-x-1/2",
                   side === "left" && "-right-1 top-1/2 -translate-y-1/2",
@@ -363,7 +363,7 @@ export function Popover({
   overlayStyle,
   overlayInnerStyle,
   trigger = "hover",
-  arrow = true,
+  arrow = false,
   open: controlledOpen,
   defaultOpen,
   onOpenChange,
@@ -408,7 +408,7 @@ export function Popover({
             data-slot="popover"
             style={{ ...style, ...overlayStyle }}
             className={cn(
-              "rounded-md border bg-popover p-4 text-sm text-popover-foreground shadow-md animate-in",
+              "rounded-md border border-border bg-popover p-4 text-sm text-popover-foreground shadow-md outline-none animate-in",
               overlayClassName,
             )}
           >
@@ -535,7 +535,7 @@ export function Popconfirm({
             ref={surfaceRef}
             style={{ ...style, ...overlayStyle }}
             className={cn(
-              "w-[min(300px,calc(100vw-24px))] rounded-md border bg-popover p-4 text-popover-foreground shadow-md animate-in",
+              "w-[min(300px,calc(100vw-24px))] rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-md outline-none animate-in",
               overlayClassName,
             )}
           >
@@ -752,7 +752,7 @@ export function Dropdown({
     });
 
   const menuNode = overlay ?? (
-    <div className="p-1" role="menu">
+    <div role="menu">
       {menu?.items ? renderItems(menu.items) : null}
     </div>
   );
@@ -778,7 +778,7 @@ export function Dropdown({
             ref={surfaceRef}
             style={{ ...style, ...overlayStyle }}
             className={cn(
-              "rounded-md border bg-popover p-1 text-popover-foreground shadow-md animate-in",
+              "rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md outline-none animate-in",
               menu?.className,
               overlayClassName,
             )}

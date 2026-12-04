@@ -324,14 +324,14 @@ export default function ProjectWorkspaceLayout({
                 }
                 className="flex-row"
               >
-                <TabsList variant="plain" className="border-b-0">
-                  <TabsTrigger variant="plain" value="overview">
+                <TabsList>
+                  <TabsTrigger value="overview">
                     {t("projectWorkspace.tabOverview", "项目概览")}
                   </TabsTrigger>
-                  <TabsTrigger variant="plain" value="chat">
+                  <TabsTrigger value="chat">
                     {t("projectWorkspace.tabChat", "对话任务")}
                   </TabsTrigger>
-                  <TabsTrigger variant="plain" value="board">
+                  <TabsTrigger value="board">
                     {t("projectWorkspace.tabBoard", "任务看板")}
                   </TabsTrigger>
                 </TabsList>

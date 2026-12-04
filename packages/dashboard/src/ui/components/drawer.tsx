@@ -145,7 +145,7 @@ export function Drawer({
   const panelClass = cn(
     "octop-drawer",
     `octop-drawer-${placement}`,
-    "absolute flex flex-col bg-background text-popover-foreground shadow-lg outline-none transition-transform duration-200 ease-out",
+    "absolute flex flex-col bg-background text-foreground shadow-lg outline-none transition-transform duration-200 ease-out",
     placement === "right" && "inset-y-0 right-0 border-l border-border",
     placement === "left" && "inset-y-0 left-0 border-r border-border",
     placement === "top" && "inset-x-0 top-0 border-b border-border",
@@ -183,7 +183,7 @@ export function Drawer({
               if (maskClosable) onClose?.();
             }}
             className={cn(
-              "absolute inset-0 bg-black/45 backdrop-blur-[1px] transition-opacity duration-200",
+              "absolute inset-0 bg-black/50 transition-opacity duration-200",
               entered ? "opacity-100" : "pointer-events-none opacity-0",
               classNames?.mask,
             )}
@@ -235,7 +235,7 @@ export function Drawer({
                   type="button"
                   aria-label="Close"
                   onClick={() => onClose?.()}
-                  className="octop-drawer-close flex size-7 items-center justify-center rounded-sm text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="octop-drawer-close flex size-7 items-center justify-center rounded-xs text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   <XIcon className="size-4" />
                 </button>

@@ -85,7 +85,7 @@ export function Tabs({
           role="tablist"
           className={cn(
             // shadcn TabsList: a muted track holding a raised "active" pill.
-            "inline-flex h-9 min-w-0 items-center justify-center gap-1 overflow-x-auto rounded-lg bg-muted p-1 text-muted-foreground",
+            "inline-flex h-9 min-w-0 items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground overflow-x-auto",
             centered && "mx-auto",
           )}
           style={tabBarStyle}
@@ -103,11 +103,11 @@ export function Tabs({
                 disabled={item.disabled}
                 onClick={(event) => activate(item.key, event)}
                 className={cn(
-                  "inline-flex h-full shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium outline-none transition-all focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                  "inline-flex h-[calc(100%-1px)] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent px-2.5 py-1 text-sm font-medium outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
                   size === "small" && "px-2 text-xs",
                   size === "large" && "px-4",
                   active
-                    ? "bg-background text-foreground shadow-sm"
+                    ? "bg-background text-foreground shadow-sm dark:border-input dark:bg-input/30"
                     : "hover:text-foreground",
                   item.disabled && "pointer-events-none opacity-50",
                 )}
@@ -204,7 +204,7 @@ export function Segmented<T extends string | number = string | number>({
       role="radiogroup"
       data-slot="segmented"
       className={cn(
-        "inline-flex items-center gap-1 rounded-lg bg-muted p-1",
+        "inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-[3px] text-muted-foreground",
         block && "flex w-full",
         disabled && "pointer-events-none opacity-50",
         className,
@@ -228,13 +228,12 @@ export function Segmented<T extends string | number = string | number>({
               onChange?.(option.value as T);
             }}
             className={cn(
-              "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors",
-              "text-sm",
+              "inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent text-sm font-medium transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
               size === "small" && "px-2 py-1 text-xs",
-              size === "large" && "px-4 py-1.5",
+              size === "large" && "px-4 py-1",
               size !== "small" && size !== "large" && "px-3 py-1",
               active
-                ? "bg-background text-foreground shadow-sm"
+                ? "bg-background text-foreground shadow-sm dark:border-input dark:bg-input/30"
                 : "text-muted-foreground hover:text-foreground",
               option.disabled && "pointer-events-none opacity-50",
               option.className,
@@ -341,10 +340,10 @@ export function Collapse({
               disabled={item.disabled}
               onClick={() => toggle(item.key)}
               className={cn(
-                "flex w-full items-center gap-2 bg-transparent text-left transition-colors hover:bg-accent/40",
+                "flex w-full items-center gap-2 bg-transparent text-left outline-none transition-all hover:underline focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
                 size === "small"
-                  ? "px-2.5 py-1.5 text-xs"
-                  : "px-3 py-2 text-sm",
+                  ? "px-3 py-2 text-xs"
+                  : "px-4 py-3 text-sm",
                 item.disabled && "pointer-events-none opacity-50",
               )}
             >
@@ -355,7 +354,7 @@ export function Collapse({
                   ) : (
                     <ChevronDown
                       className={cn(
-                        "size-3.5 transition-transform",
+                        "size-4 transition-transform duration-200",
                         active && "rotate-180",
                       )}
                     />
@@ -375,7 +374,7 @@ export function Collapse({
                   ) : (
                     <ChevronDown
                       className={cn(
-                        "size-3.5 transition-transform",
+                        "size-4 transition-transform duration-200",
                         active && "rotate-180",
                       )}
                     />
@@ -384,7 +383,7 @@ export function Collapse({
               ) : null}
             </button>
             {active ? (
-              <div className="px-3 pb-3 text-sm text-muted-foreground">
+              <div className="px-4 pb-4 pt-0 text-sm text-muted-foreground">
                 {item.children}
               </div>
             ) : null}

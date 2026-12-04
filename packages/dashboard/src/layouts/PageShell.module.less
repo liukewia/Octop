@@ -11,9 +11,9 @@
   min-width: 0;
   margin-bottom: 12px;
   padding: 10px 16px;
-  background: var(--fn-bg-container, var(--fn-bg-elevated));
-  border: 1px solid var(--fn-border-secondary);
-  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 
   @media (max-width: 767px) {
@@ -39,15 +39,10 @@
 
 .pathTabsMobileSegmented {
   width: 100%;
-
-  :global(.octop-segmented-item-label) {
-    font-size: 13px;
-    white-space: nowrap;
-  }
 }
 
 /**
- * Pin Ant Design Tabs nav; only the active pane scrolls.
+ * Pin tabs container; only the active pane scrolls.
  * Use inside PageShell with `fill` (desktop).
  */
 .fillTabs {
@@ -57,53 +52,10 @@
   flex-direction: column;
   overflow: hidden;
 
-  /* App uses ConfigProvider prefixCls="octop"; keep ant-* as fallback. */
-  :global(.octop-tabs) {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  :global(.octop-tabs-nav) {
-    margin-bottom: 12px;
-    flex-shrink: 0;
-  }
-
-  :global(.octop-tabs-nav .octop-tabs-tab) {
-    padding-top: 6px;
-  }
-
-  :global(.octop-tabs-content-holder) {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    /* Keep rightmost cards clear of the vertical scrollbar. */
-    padding-right: 12px;
-  }
-
-  :global(.octop-tabs-content) {
-    height: 100% !important;
-  }
-
-  :global(.octop-tabs-tabpane) {
-    height: 100% !important;
-  }
-
   @media (max-width: 767px) {
     flex: none;
     overflow-x: hidden;
     overflow-y: visible;
-
-    :global(.octop-tabs-content-holder),
-    :global(.octop-tabs-content),
-    :global(.octop-tabs-tabpane) {
-      height: auto !important;
-      max-width: 100%;
-      overflow-x: hidden;
-      overflow-y: visible;
-      padding-right: 0;
-    }
   }
 }
 

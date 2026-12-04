@@ -134,7 +134,7 @@ export function Tour({
       >
         {mask ? (
           <div
-            className="absolute inset-0 bg-black/45"
+            className="absolute inset-0 bg-black/50"
             style={{
               background: maskColor,
               ...(typeof mask === "object" ? mask.style : undefined),
@@ -144,7 +144,7 @@ export function Tour({
         ) : null}
         {rect ? (
           <div
-            className="pointer-events-none absolute rounded-lg ring-2 ring-primary/70 transition-all duration-200"
+            className="pointer-events-none absolute rounded-lg ring-2 ring-ring transition-all duration-200"
             style={{
               top: rect.top - 4,
               left: rect.left - 4,
@@ -155,7 +155,7 @@ export function Tour({
         ) : null}
         <div
           className={cn(
-            "w-[320px] rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-2xl animate-in",
+            "w-[320px] rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-md animate-in",
             className,
           )}
           style={{ ...panelStyle, ...style }}

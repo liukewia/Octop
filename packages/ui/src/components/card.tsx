@@ -7,7 +7,7 @@ function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
     <div
       data-slot="card"
       className={cn(
-        "rounded-xl border border-border bg-card text-card-foreground transition-colors",
+        "flex flex-col gap-4 rounded-xl border border-border bg-card py-5 text-card-foreground shadow-xs",
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ function CardHeader({
   return (
     <div
       data-slot="card-header"
-      className={cn("flex flex-col gap-1.5 p-4", className)}
+      className={cn("flex flex-col gap-1.5 px-5", className)}
       {...props}
     />
   );
@@ -36,7 +36,7 @@ function CardTitle({
     <h3
       data-slot="card-title"
       className={cn(
-        "text-sm font-semibold leading-snug tracking-tight",
+        "leading-none font-semibold tracking-tight",
         className,
       )}
       {...props}
@@ -51,7 +51,7 @@ function CardDescription({
   return (
     <p
       data-slot="card-description"
-      className={cn("text-xs text-muted-foreground leading-relaxed", className)}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   );
@@ -64,7 +64,7 @@ function CardContent({
   return (
     <div
       data-slot="card-content"
-      className={cn("px-4 pb-4", className)}
+      className={cn("px-5", className)}
       {...props}
     />
   );
@@ -78,7 +78,7 @@ function CardFooter({
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center justify-between gap-2 border-t border-border px-4 py-2.5",
+        "flex items-center justify-between gap-2 border-t border-border px-5 pt-4",
         className,
       )}
       {...props}

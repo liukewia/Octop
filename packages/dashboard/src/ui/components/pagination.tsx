@@ -97,7 +97,7 @@ export function Pagination({
   };
 
   const buttonClass = cn(
-    "inline-flex items-center justify-center rounded-md border border-transparent text-sm font-medium tabular-nums transition-colors",
+    "inline-flex cursor-pointer items-center justify-center rounded-md border border-transparent text-sm font-medium tabular-nums transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
     "hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50",
     size === "small" ? "size-8" : "size-9",
   );
@@ -111,7 +111,7 @@ export function Pagination({
           disabled={current <= 1}
           onClick={() => goto(current - 1)}
         >
-          <ChevronLeftIcon className="size-3.5" />
+          <ChevronLeftIcon className="size-4" />
         </button>
         <span className="px-1 text-sm tabular-nums text-muted-foreground">
           {current} / {totalPages}
@@ -122,7 +122,7 @@ export function Pagination({
           disabled={current >= totalPages}
           onClick={() => goto(current + 1)}
         >
-          <ChevronRightIcon className="size-3.5" />
+          <ChevronRightIcon className="size-4" />
         </button>
       </div>
     );
@@ -132,7 +132,7 @@ export function Pagination({
     <div
       data-slot="pagination"
       className={cn(
-        "flex flex-wrap items-center gap-2",
+        "flex flex-wrap items-center gap-1",
         align === "center" && "justify-center",
         align === "right" && "justify-end",
         align === "left" && "justify-start",
@@ -141,7 +141,7 @@ export function Pagination({
       style={style}
     >
       {showTotal ? (
-        <span className="mr-1 text-sm text-muted-foreground">
+        <span className="mr-2 text-sm text-muted-foreground">
           {showTotal(total, [
             Math.min((current - 1) * pageSize + 1, total),
             Math.min(current * pageSize, total),
@@ -155,7 +155,7 @@ export function Pagination({
         onClick={() => goto(current - 1)}
         aria-label="Previous page"
       >
-        <ChevronLeftIcon className="size-3.5" />
+        <ChevronLeftIcon className="size-4" />
       </button>
       {pages.map((page, index) =>
         typeof page === "number" ? (
@@ -168,7 +168,7 @@ export function Pagination({
               buttonClass,
               "border",
               page === current
-                ? "border-input bg-background text-foreground shadow-xs hover:bg-accent hover:text-accent-foreground"
+                ? "border-input bg-background text-foreground shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30"
                 : "border-transparent",
             )}
           >
@@ -190,7 +190,7 @@ export function Pagination({
         onClick={() => goto(current + 1)}
         aria-label="Next page"
       >
-        <ChevronRightIcon className="size-3.5" />
+        <ChevronRightIcon className="size-4" />
       </button>
       {showSizeChanger ? (
         <div className="w-[92px]">

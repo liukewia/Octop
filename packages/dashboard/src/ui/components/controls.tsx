@@ -48,9 +48,7 @@ export function Switch({
 }) {
   const [inner, setInner] = useState(Boolean(defaultChecked));
   const value = checked ?? inner;
-  const height = size === "small" ? 16 : 20;
-  const width = size === "small" ? 28 : 36;
-  const knob = height - 4;
+  const hasLabels = Boolean(checkedChildren || unCheckedChildren);
 
   return (
     <button
@@ -64,31 +62,38 @@ export function Switch({
         onClick?.(!value, event);
       }}
       className={cn(
-        "relative inline-flex shrink-0 cursor-pointer items-center rounded-full transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50",
-        value ? "bg-primary" : "bg-muted-foreground/30",
+        "peer relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+        size === "small" ? "h-4 w-7" : "h-[1.15rem] w-8",
+        hasLabels && "w-auto min-w-11 px-1",
+        value ? "bg-primary" : "bg-input dark:bg-input/80",
         className,
       )}
-      style={{ width, height, ...style }}
+      style={style}
       {...rest}
     >
       <span
         className={cn(
-          "absolute left-0.5 flex items-center justify-center rounded-full bg-white shadow-sm transition-transform",
-          value && "translate-x-[calc(100%-2px)]",
+          "pointer-events-none flex items-center justify-center rounded-full ring-0 transition-transform",
+          size === "small" ? "size-3" : "size-4",
+          value
+            ? "bg-background dark:bg-primary-foreground"
+            : "bg-background dark:bg-foreground",
+          !hasLabels &&
+            (value ? "translate-x-[calc(100%-2px)]" : "translate-x-0"),
+          hasLabels && (value ? "order-2 ml-1" : "order-1 mr-1"),
         )}
-        style={{ width: knob, height: knob }}
       >
         {loading ? (
           <span className="size-2 animate-spin rounded-full border border-current border-t-transparent" />
         ) : null}
       </span>
-      {checkedChildren || unCheckedChildren ? (
+      {hasLabels ? (
         <span
           className={cn(
-            "pointer-events-none absolute inset-0 flex items-center px-1 text-[10px] font-medium leading-none",
+            "text-[10px] font-medium leading-none select-none",
             value
-              ? "justify-start pl-1.5 text-primary-foreground"
-              : "justify-end pr-1.5 text-foreground/60",
+              ? "order-1 pl-0.5 text-primary-foreground"
+              : "order-2 pr-0.5 text-muted-foreground",
           )}
         >
           {value ? checkedChildren : unCheckedChildren}
@@ -163,7 +168,7 @@ export function Checkbox({
         <input
           ref={ref}
           type="checkbox"
-          className="peer size-4 cursor-pointer appearance-none rounded-[4px] border border-input bg-background transition-colors checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary disabled:cursor-not-allowed"
+          className="peer size-4 cursor-pointer appearance-none rounded-[4px] border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed dark:bg-input/30 dark:checked:bg-primary"
           checked={value}
           disabled={isDisabled}
           onChange={(event) => {
@@ -312,19 +317,24 @@ export function Radio({
       )}
       style={style}
     >
-      <input
-        type="radio"
-        name={ctx?.name}
-        className="peer size-4 cursor-pointer appearance-none rounded-full border border-input bg-background transition-colors checked:border-[5px] checked:border-primary disabled:cursor-not-allowed"
-        checked={value}
-        disabled={isDisabled}
-        onChange={(event) => {
-          if (ctx && ownValue !== undefined) ctx.select(ownValue);
-          else if (checked === undefined) setInner(event.target.checked);
-          onChange?.(event);
-        }}
-        {...rest}
-      />
+      <span className="relative flex size-4 shrink-0 items-center justify-center">
+        <input
+          type="radio"
+          name={ctx?.name}
+          className="peer size-4 cursor-pointer appearance-none rounded-full border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed dark:bg-input/30"
+          checked={value}
+          disabled={isDisabled}
+          onChange={(event) => {
+            if (ctx && ownValue !== undefined) ctx.select(ownValue);
+            else if (checked === undefined) setInner(event.target.checked);
+            onChange?.(event);
+          }}
+          {...rest}
+        />
+        {value ? (
+          <span className="pointer-events-none absolute size-2 rounded-full bg-primary" />
+        ) : null}
+      </span>
       {children ? <span className="min-w-0 text-left">{children}</span> : null}
     </label>
   );
@@ -382,7 +392,7 @@ Radio.Group = function RadioGroup({
       <div
         className={cn(
           optionType === "button"
-            ? "inline-flex overflow-hidden rounded-md border border-input p-0.5"
+            ? "inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-[3px] text-muted-foreground"
             : "flex flex-wrap items-center gap-x-4 gap-y-2",
           className,
         )}
@@ -446,11 +456,11 @@ Radio.Button = function RadioButton({
         if (ownValue !== undefined) ctx?.select(ownValue);
       }}
       className={cn(
-        "rounded-sm px-2.5 py-1 text-xs font-medium transition-colors",
+        "inline-flex h-[calc(100%-1px)] cursor-pointer items-center justify-center rounded-md border border-transparent px-2.5 py-1 text-sm font-medium transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
         active
           ? solid
-            ? "bg-primary text-primary-foreground"
-            : "bg-accent text-foreground"
+            ? "bg-primary text-primary-foreground shadow-xs"
+            : "bg-background text-foreground shadow-sm dark:border-input dark:bg-input/30"
           : "text-muted-foreground hover:text-foreground",
         isDisabled && "pointer-events-none opacity-50",
         className,
@@ -547,10 +557,10 @@ export function Slider({
       style={style}
       {...rest}
     >
-      <div ref={railRef} className="relative mx-1.5 h-1 rounded-full bg-border">
+      <div ref={railRef} className="relative mx-1.5 h-1.5 rounded-full bg-muted">
         {range ? (
           <span
-            className="absolute h-1 rounded-full bg-primary"
+            className="absolute h-full rounded-full bg-primary"
             style={{
               left: `${percent(values[0])}%`,
               right: `${100 - percent(values[1])}%`,
@@ -558,7 +568,7 @@ export function Slider({
           />
         ) : (
           <span
-            className="absolute left-0 h-1 rounded-full bg-primary"
+            className="absolute left-0 h-full rounded-full bg-primary"
             style={{ width: `${percent(values[0])}%` }}
           />
         )}
@@ -572,7 +582,7 @@ export function Slider({
             aria-valuemax={max}
             disabled={disabled}
             onPointerDown={startDrag(index)}
-            className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full border-2 border-primary bg-background shadow-sm transition-transform hover:scale-110 active:cursor-grabbing"
+            className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full border border-primary bg-background shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-none active:cursor-grabbing"
             style={{ left: `${percent(v)}%` }}
           />
         ))}
@@ -704,7 +714,7 @@ export function ColorPicker({
           <div
             ref={surfaceRef}
             style={popupStyle}
-            className="rounded-lg border border-border bg-popover p-2.5 shadow-lg animate-in"
+            className="rounded-md border border-border bg-popover p-3 text-popover-foreground shadow-md animate-in"
           >
             <div className="flex items-center gap-2">
               <input
@@ -716,7 +726,7 @@ export function ColorPicker({
               <input
                 value={current}
                 onChange={(event) => update(event.target.value)}
-                className="h-7 min-w-0 flex-1 rounded-md border border-input bg-background px-2 font-mono text-xs outline-none focus-visible:border-ring"
+                className="h-8 min-w-0 flex-1 rounded-md border border-input bg-transparent px-2 font-mono text-xs shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
               />
             </div>
             {swatches.length > 0 ? (
@@ -806,33 +816,33 @@ function CalendarPanel({
   while (cells.length % 7 !== 0) cells.push(null);
 
   return (
-    <div className="w-[248px] p-2">
-      <div className="mb-1 flex items-center justify-between">
+    <div className="w-[252px] p-3">
+      <div className="mb-2 flex items-center justify-between">
         <button
           type="button"
           aria-label="Previous month"
           onClick={() => setView(view.subtract(1, "month"))}
-          className="flex size-6 items-center justify-center rounded hover:bg-accent"
+          className="flex size-7 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
         >
-          <ChevronLeft className="size-3.5" />
+          <ChevronLeft className="size-4" />
         </button>
-        <div className="text-xs font-medium text-foreground">
+        <div className="text-sm font-medium text-foreground">
           {view.format("YYYY MMM")}
         </div>
         <button
           type="button"
           aria-label="Next month"
           onClick={() => setView(view.add(1, "month"))}
-          className="flex size-6 items-center justify-center rounded hover:bg-accent"
+          className="flex size-7 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
         >
-          <ChevronRight className="size-3.5" />
+          <ChevronRight className="size-4" />
         </button>
       </div>
-      <div className="grid grid-cols-7">
+      <div className="grid grid-cols-7 gap-y-1">
         {WEEKDAYS.map((day) => (
           <div
             key={day}
-            className="py-1 text-center text-[10px] text-muted-foreground"
+            className="py-1 text-center text-[0.8rem] font-normal text-muted-foreground"
           >
             {day}
           </div>
@@ -848,10 +858,10 @@ function CalendarPanel({
               type="button"
               onClick={() => onSelect(date)}
               className={cn(
-                "mx-auto flex size-7 items-center justify-center rounded-sm text-xs transition-colors hover:bg-accent",
+                "mx-auto flex size-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground",
+                !selected && today && "bg-accent font-medium text-accent-foreground",
                 selected &&
-                  "bg-primary text-primary-foreground hover:bg-primary/90",
-                !selected && today && "text-primary font-semibold",
+                  "bg-primary font-medium text-primary-foreground hover:bg-primary hover:text-primary-foreground",
               )}
             >
               {day}
@@ -860,7 +870,7 @@ function CalendarPanel({
         })}
       </div>
       {allowClear ? (
-        <div className="mt-1 flex justify-end border-t border-border pt-1">
+        <div className="mt-2 flex justify-end border-t border-border pt-2">
           <button
             type="button"
             onClick={onClear}
@@ -932,8 +942,8 @@ export function DatePicker({
         ref={anchorRef}
         onClick={() => !disabled && setOpen(!open)}
         className={cn(
-          "flex w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-background px-2.5 shadow-xs transition-colors",
-          size === "small" ? "h-7" : size === "large" ? "h-10" : "h-8",
+          "flex w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-transparent px-3 shadow-xs transition-[color,box-shadow] dark:bg-input/30 dark:hover:bg-input/50",
+          size === "small" ? "h-8 text-xs" : size === "large" ? "h-10" : "h-9",
           open && "border-ring ring-[3px] ring-ring/50",
           status === "error" && "border-destructive",
           disabled && "cursor-not-allowed opacity-50",
@@ -967,7 +977,7 @@ export function DatePicker({
           <div
             ref={surfaceRef}
             style={popupStyle}
-            className="rounded-lg border border-border bg-popover shadow-lg animate-in"
+            className="rounded-md border border-border bg-popover text-popover-foreground shadow-md animate-in"
           >
             <CalendarPanel
               value={current}
@@ -1046,15 +1056,15 @@ function RangePicker({
     emit(next);
   };
 
-  const height = size === "small" ? "h-7" : size === "large" ? "h-9" : "h-8";
+  const height = size === "small" ? "h-8" : size === "large" ? "h-10" : "h-9";
 
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-1.5 rounded-md border bg-background px-2 transition-colors",
+        "flex w-full items-center gap-1.5 rounded-md border bg-transparent px-3 shadow-xs transition-[color,box-shadow] dark:bg-input/30",
         height,
         status === "error" && "border-destructive",
-        status === "warning" && "border-[var(--fn-color-warning)]",
+        status === "warning" && "border-warning",
         !status &&
           "border-input focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
         disabled && "cursor-not-allowed opacity-50",
@@ -1155,7 +1165,7 @@ export function TimePicker({
         onChange?.(next, next ? next.format(format) : "");
       }}
       className={cn(
-        "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50",
+        "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm text-foreground shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 dark:bg-input/30",
         className,
       )}
       style={style}
@@ -1365,7 +1375,7 @@ export function AutoComplete({
             update(event.target.value);
             setOpen(true);
           }}
-          className="h-9 w-full rounded-md border border-input bg-transparent px-3 pr-8 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+          className="h-9 w-full rounded-md border border-input bg-transparent px-3 pr-8 text-sm text-foreground shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 dark:bg-input/30"
           {...rest}
         />
         {allowClear && current ? (
@@ -1383,7 +1393,7 @@ export function AutoComplete({
         <div
           ref={surfaceRef}
           style={popupStyle}
-          className="max-h-[240px] overflow-y-auto rounded-lg border border-border bg-popover p-1 shadow-lg animate-in"
+          className="max-h-[240px] overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md animate-in"
         >
           {filtered.map((option, index) => (
             <button

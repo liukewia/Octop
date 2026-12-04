@@ -14,17 +14,21 @@ import {
 /* ---------------------------------- Alert ---------------------------------- */
 
 const alertStyles: Record<string, string> = {
-  success: "border-success/25 bg-success/8 text-success",
-  info: "border-info/25 bg-info/8 text-info",
-  warning: "border-warning/25 bg-warning/8 text-warning",
-  error: "border-destructive/25 bg-destructive/8 text-destructive",
+  success: "border-border bg-card text-card-foreground",
+  info: "border-border bg-card text-card-foreground",
+  warning: "border-border bg-card text-card-foreground",
+  error: "border-destructive/50 bg-card text-destructive",
 };
 
 const alertIcons: Record<string, ReactNode> = {
-  success: <CircleCheckIcon className="size-4" />,
-  info: <InfoIcon className="size-4" />,
-  warning: <TriangleAlertIcon className="size-4" />,
-  error: <CircleAlertIcon className="size-4" />,
+  success: (
+    <CircleCheckIcon className="size-4 text-emerald-600 dark:text-emerald-400" />
+  ),
+  info: <InfoIcon className="size-4 text-sky-600 dark:text-sky-400" />,
+  warning: (
+    <TriangleAlertIcon className="size-4 text-amber-600 dark:text-amber-400" />
+  ),
+  error: <CircleAlertIcon className="size-4 text-destructive" />,
 };
 
 export function Alert({
@@ -73,10 +77,19 @@ export function Alert({
       ) : null}
       <div className="min-w-0 flex-1">
         {message ? (
-          <div className="font-medium leading-5">{message}</div>
+          <div className="font-medium leading-tight tracking-tight">
+            {message}
+          </div>
         ) : null}
         {description ? (
-          <div className="mt-0.5 text-xs leading-4.5 opacity-90">
+          <div
+            className={cn(
+              "mt-1 text-sm leading-relaxed",
+              type === "error"
+                ? "text-destructive/90"
+                : "text-muted-foreground",
+            )}
+          >
             {description}
           </div>
         ) : null}
@@ -210,7 +223,7 @@ export function Spin({
 
 /* --------------------------------- Skeleton -------------------------------- */
 
-const shimmer = "animate-pulse rounded-md bg-muted";
+const shimmer = "animate-pulse rounded-md bg-accent";
 
 export function Skeleton({
   active,
@@ -320,7 +333,7 @@ Skeleton.Button = function SkeletonButton({
         className,
       )}
       style={{
-        height: size === "small" ? 24 : size === "large" ? 38 : 30,
+        height: size === "small" ? 32 : size === "large" ? 40 : 36,
         width: block ? undefined : 88,
         ...style,
       }}
@@ -352,7 +365,7 @@ Skeleton.Input = function SkeletonInput({
   [key: string]: any;
 }) {
   void active;
-  const height = size === "small" ? 24 : size === "large" ? 40 : 32;
+  const height = size === "small" ? 32 : size === "large" ? 40 : 36;
   return (
     <span
       className={cn(
@@ -423,13 +436,19 @@ export function Progress({
   [key: string]: any;
 }) {
   const value = Math.min(100, Math.max(0, percent));
-  const color =
+  const fillClass =
+    status === "exception"
+      ? "bg-destructive"
+      : status === "success" || value >= 100
+      ? "bg-emerald-500"
+      : "bg-primary";
+  const strokeToken =
     strokeColor ??
     (status === "exception"
-      ? "var(--fn-color-danger)"
+      ? "var(--destructive)"
       : status === "success" || value >= 100
-      ? "var(--fn-color-success)"
-      : "var(--fn-color-brand)");
+      ? "var(--color-success)"
+      : "var(--primary)");
   const label = format ? format(percent) : `${Math.floor(value)}%`;
 
   if (type === "circle" || type === "dashboard") {
@@ -449,7 +468,7 @@ export function Progress({
             cy={dim / 2}
             r={radius}
             fill="none"
-            stroke={trailColor ?? "var(--fn-bg-tertiary)"}
+            stroke={trailColor ?? "var(--muted)"}
             strokeWidth={stroke}
           />
           <circle
@@ -457,7 +476,7 @@ export function Progress({
             cy={dim / 2}
             r={radius}
             fill="none"
-            stroke={color}
+            stroke={strokeToken}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -485,11 +504,21 @@ export function Progress({
         {Array.from({ length: steps }).map((_, index) => (
           <span
             key={index}
-            className="h-1.5 flex-1 rounded-full"
-            style={{
-              background:
-                index < filled ? color : trailColor ?? "var(--fn-bg-tertiary)",
-            }}
+            className={cn(
+              "h-1.5 flex-1 rounded-full",
+              index < filled
+                ? !strokeColor && fillClass
+                : !trailColor && "bg-primary/20",
+            )}
+            style={
+              index < filled
+                ? strokeColor
+                  ? { background: strokeColor }
+                  : undefined
+                : trailColor
+                ? { background: trailColor }
+                : undefined
+            }
           />
         ))}
         {showInfo ? (
@@ -509,12 +538,24 @@ export function Progress({
       {...rest}
     >
       <div
-        className="relative w-full overflow-hidden rounded-full"
-        style={{ height, background: trailColor ?? "var(--fn-bg-tertiary)" }}
+        className={cn(
+          "relative w-full overflow-hidden rounded-full",
+          !trailColor && "bg-primary/20",
+        )}
+        style={{
+          height,
+          ...(trailColor ? { background: trailColor } : undefined),
+        }}
       >
         <div
-          className="h-full rounded-full transition-[width] duration-300"
-          style={{ width: `${value}%`, background: color }}
+          className={cn(
+            "h-full rounded-full transition-[width] duration-300",
+            !strokeColor && fillClass,
+          )}
+          style={{
+            width: `${value}%`,
+            ...(strokeColor ? { background: strokeColor } : undefined),
+          }}
         />
       </div>
       {showInfo ? (
@@ -584,7 +625,9 @@ export function Result({
         {icon ?? resultIcons[status]}
       </div>
       {title ? (
-        <div className="text-[16px] font-semibold text-foreground">{title}</div>
+        <div className="text-lg font-semibold tracking-tight text-foreground">
+          {title}
+        </div>
       ) : null}
       {subTitle ? (
         <div className="mt-1 max-w-[520px] text-sm leading-5 text-muted-foreground">

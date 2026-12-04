@@ -65,15 +65,13 @@
 
 /* Sidebar entry under the tour spotlight. */
 :global([data-onboarding-active]) {
-  border-radius: 10px;
+  border-radius: 8px;
   animation: navPulse 1.6s ease-out infinite;
 }
 
 .modal {
-  :global(.octop-modal-content) {
-    padding: 32px 28px 24px;
-    overflow: hidden;
-  }
+  padding: 28px 24px 24px;
+  overflow: hidden;
 }
 
 /* ---------- intro / done cards ---------- */
@@ -133,25 +131,25 @@
   justify-content: center;
   gap: 6px;
   padding: 10px 8px;
-  border: 1px solid var(--fn-border-secondary);
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   font-size: 13px;
-  color: var(--fn-text-primary);
-  background: var(--fn-bg-secondary);
+  color: var(--foreground);
+  background: var(--muted);
   animation: fadeUp 0.4s @ease-out both;
   animation-delay: calc(0.2s + var(--i) * 0.06s);
   transition:
-    transform var(--fn-transition-fast, 0.15s),
+    background-color var(--fn-transition-fast, 0.15s),
     border-color var(--fn-transition-fast, 0.15s);
 
   svg {
     flex-shrink: 0;
-    color: var(--fn-color-brand);
+    color: var(--primary);
   }
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: var(--fn-color-brand);
+    border-color: color-mix(in srgb, var(--foreground) 25%, var(--border));
+    background: var(--accent);
   }
 }
 
@@ -162,10 +160,6 @@
   gap: 4px;
   margin-top: 24px;
   animation: fadeUp 0.45s @ease-out 0.5s both;
-
-  :global(.octop-btn-lg) {
-    min-width: 200px;
-  }
 }
 
 .doneActions {
@@ -173,16 +167,12 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-
-  :global(.octop-btn-lg) {
-    min-width: 0;
-  }
 }
 
 .duration {
   margin-top: 8px;
   font-size: 12px;
-  color: var(--fn-text-tertiary);
+  color: var(--muted-foreground);
   animation: fadeUp 0.45s @ease-out 0.6s both;
 }
 
@@ -203,15 +193,15 @@
   height: 6px;
   margin: -3px 0 0 -3px;
   border-radius: 50%;
-  background: var(--fn-color-brand);
+  background: var(--primary);
   animation: spark 0.9s @ease-out 0.15s both;
 
   &:nth-child(3n + 2) {
-    background: var(--fn-color-success, #52c41a);
+    background: var(--color-success, #16a34a);
   }
 
   &:nth-child(3n) {
-    background: var(--fn-color-warning, #faad14);
+    background: var(--color-warning, #d97706);
   }
 }
 
@@ -222,38 +212,15 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  color: #fff;
-  background: var(--fn-color-brand);
+  color: var(--primary-foreground);
+  background: var(--primary);
   animation: pop 0.5s @ease-pop both;
 }
 
 /* ---------- tour card ---------- */
 
-/* rootClassName also lands on the mask, so size only the card. */
-.tour:global(.octop-tour) {
-  width: min(360px, calc(100vw - 32px));
-}
-
 .tour {
-  :global(.octop-tour-content) {
-    width: 100%;
-  }
-
-  :global(.octop-tour-inner) {
-    padding: 4px;
-  }
-
-  :global(.octop-tour-footer) {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  :global(.octop-tour-indicators),
-  :global(.octop-tour-buttons) {
-    width: 100%;
-    margin-inline-start: 0;
-  }
+  width: min(360px, calc(100vw - 32px));
 }
 
 .stepHead {
@@ -305,7 +272,7 @@
   svg {
     flex-shrink: 0;
     margin-top: 2px;
-    color: var(--fn-color-warning, #faad14);
+    color: var(--color-warning, #d97706);
   }
 }
 

@@ -7,7 +7,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Inbox } from "lucide-react";
 
 import { cn } from "../lib/utils";
 import { Modal } from "./modal";
@@ -18,13 +18,13 @@ import { XIcon } from "./icons";
 function titleClass(level: number) {
   switch (level) {
     case 1:
-      return "text-[28px] font-semibold leading-9";
+      return "text-3xl font-semibold tracking-tight leading-9";
     case 2:
-      return "text-[22px] font-semibold leading-8";
+      return "text-2xl font-semibold tracking-tight leading-8";
     case 3:
-      return "text-[18px] font-semibold leading-7";
+      return "text-xl font-semibold tracking-tight leading-7";
     case 4:
-      return "text-base font-semibold leading-6";
+      return "text-base font-semibold tracking-tight leading-6";
     default:
       return "text-sm font-semibold leading-5";
   }
@@ -224,22 +224,32 @@ export const Typography = {
 /* ----------------------------------- Tag ----------------------------------- */
 
 const tagPresets: Record<string, string> = {
-  default: "border-border bg-muted text-muted-foreground",
-  success: "border-success/25 bg-success/10 text-success",
-  processing: "border-info/25 bg-info/10 text-info",
-  error: "border-destructive/25 bg-destructive/10 text-destructive",
-  warning: "border-warning/25 bg-warning/10 text-warning",
-  magenta: "border-pink-500/25 bg-pink-500/10 text-pink-600",
-  red: "border-destructive/25 bg-destructive/10 text-destructive",
-  volcano: "border-orange-500/25 bg-orange-500/10 text-orange-600",
-  orange: "border-orange-500/25 bg-orange-500/10 text-orange-600",
-  gold: "border-amber-500/25 bg-amber-500/10 text-amber-600",
-  lime: "border-lime-500/25 bg-lime-500/10 text-lime-600",
-  green: "border-emerald-500/25 bg-emerald-500/10 text-emerald-600",
-  cyan: "border-cyan-500/25 bg-cyan-500/10 text-cyan-600",
-  blue: "border-blue-500/25 bg-blue-500/10 text-blue-600",
-  geekblue: "border-indigo-500/25 bg-indigo-500/10 text-indigo-600",
-  purple: "border-purple-500/25 bg-purple-500/10 text-purple-600",
+  default: "border-transparent bg-secondary text-secondary-foreground",
+  success:
+    "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
+  processing:
+    "border-sky-500/20 bg-sky-500/10 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300",
+  error:
+    "border-destructive/20 bg-destructive/10 text-destructive dark:border-destructive/30 dark:bg-destructive/15",
+  warning:
+    "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300",
+  magenta:
+    "border-pink-500/20 bg-pink-500/10 text-pink-700 dark:border-pink-500/30 dark:bg-pink-500/15 dark:text-pink-300",
+  red: "border-destructive/20 bg-destructive/10 text-destructive dark:border-destructive/30 dark:bg-destructive/15",
+  volcano:
+    "border-orange-500/20 bg-orange-500/10 text-orange-700 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300",
+  orange:
+    "border-orange-500/20 bg-orange-500/10 text-orange-700 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300",
+  gold: "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300",
+  lime: "border-lime-500/20 bg-lime-500/10 text-lime-700 dark:border-lime-500/30 dark:bg-lime-500/15 dark:text-lime-300",
+  green:
+    "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
+  cyan: "border-cyan-500/20 bg-cyan-500/10 text-cyan-700 dark:border-cyan-500/30 dark:bg-cyan-500/15 dark:text-cyan-300",
+  blue: "border-blue-500/20 bg-blue-500/10 text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300",
+  geekblue:
+    "border-indigo-500/20 bg-indigo-500/10 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300",
+  purple:
+    "border-purple-500/20 bg-purple-500/10 text-purple-700 dark:border-purple-500/30 dark:bg-purple-500/15 dark:text-purple-300",
 };
 
 export interface TagProps {
@@ -288,8 +298,8 @@ export function Tag({
         ...style,
       }}
       className={cn(
-        "inline-flex max-w-full items-center gap-1 rounded-sm border px-1.5 py-0.5 text-xs leading-4",
-        preset ?? "border-border bg-muted text-muted-foreground",
+        "inline-flex max-w-full items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium leading-4 transition-colors",
+        preset ?? "border-transparent bg-secondary text-secondary-foreground",
         !bordered && "border-transparent",
         className,
       )}
@@ -548,10 +558,10 @@ export function Card({
     <div
       onClick={onClick}
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground",
+        "flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-xs",
         bordered ? "border border-border" : "border border-transparent",
         hoverable &&
-          "cursor-pointer transition-colors hover:border-ring/40 hover:bg-card/70",
+          "cursor-pointer transition-colors hover:border-foreground/20",
         className,
       )}
       style={style}
@@ -561,12 +571,12 @@ export function Card({
         <div
           className={cn(
             "flex items-center justify-between gap-3 border-b border-border",
-            size === "small" ? "px-3 py-2" : "px-4 py-3",
+            size === "small" ? "px-4 py-3" : "px-6 py-4",
             classNames?.header,
           )}
           style={{ ...headStyle, ...styles?.header }}
         >
-          <div className="min-w-0 truncate text-sm font-semibold text-foreground">
+          <div className="min-w-0 truncate text-sm font-semibold leading-none tracking-tight text-foreground">
             {title}
           </div>
           {extra ? (
@@ -578,7 +588,7 @@ export function Card({
       <div
         className={cn(
           "min-w-0 flex-1",
-          size === "small" ? "p-3" : "p-4",
+          size === "small" ? "p-4" : "p-6",
           classNames?.body,
         )}
         style={{ ...bodyStyle, ...styles?.body }}
@@ -636,63 +646,13 @@ export function Empty({
       style={style}
       {...rest}
     >
-      <div data-slot="empty-image" className="text-muted-foreground/60">
-        {image ?? (
-          <svg
-            width="64"
-            height="46"
-            viewBox="0 0 64 46"
-            fill="none"
-            aria-hidden
-          >
-            <rect
-              x="6.5"
-              y="9.5"
-              width="51"
-              height="30"
-              rx="6"
-              fill="currentColor"
-              fillOpacity="0.05"
-              stroke="currentColor"
-              strokeOpacity="0.4"
-            />
-            <path
-              d="M6.5 19.5h51"
-              stroke="currentColor"
-              strokeOpacity="0.35"
-              strokeDasharray="4 4"
-            />
-            <circle
-              cx="13"
-              cy="14.5"
-              r="1.6"
-              fill="currentColor"
-              fillOpacity="0.45"
-            />
-            <circle
-              cx="19"
-              cy="14.5"
-              r="1.6"
-              fill="currentColor"
-              fillOpacity="0.3"
-            />
-            <circle
-              cx="25"
-              cy="14.5"
-              r="1.6"
-              fill="currentColor"
-              fillOpacity="0.2"
-            />
-            <path
-              d="M14 27h20M14 32.5h13"
-              stroke="currentColor"
-              strokeOpacity="0.28"
-              strokeLinecap="round"
-            />
-          </svg>
-        )}
+      <div
+        data-slot="empty-image"
+        className="flex size-10 items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground"
+      >
+        {image ?? <Inbox className="size-5 stroke-[1.5]" aria-hidden />}
       </div>
-      <div className="text-xs text-muted-foreground">
+      <div className="text-sm text-muted-foreground">
         {description ?? "No data"}
       </div>
       {children}
@@ -701,32 +661,7 @@ export function Empty({
 }
 
 Empty.PRESENTED_IMAGE_SIMPLE = (
-  <svg width="48" height="34" viewBox="0 0 48 34" fill="none" aria-hidden>
-    <rect
-      x="5.5"
-      y="7.5"
-      width="37"
-      height="22"
-      rx="5"
-      fill="currentColor"
-      fillOpacity="0.05"
-      stroke="currentColor"
-      strokeOpacity="0.4"
-    />
-    <path
-      d="M5.5 15h37"
-      stroke="currentColor"
-      strokeOpacity="0.3"
-      strokeDasharray="4 4"
-    />
-    <circle cx="11" cy="11.5" r="1.4" fill="currentColor" fillOpacity="0.4" />
-    <path
-      d="M11 21.5h13M11 25h8"
-      stroke="currentColor"
-      strokeOpacity="0.25"
-      strokeLinecap="round"
-    />
-  </svg>
+  <Inbox className="size-5 stroke-[1.5] text-muted-foreground" aria-hidden />
 );
 Empty.PRESENTED_IMAGE_DEFAULT = null;
 
@@ -865,12 +800,12 @@ export function Badge({
   styles?: { indicator?: CSSProperties };
   [key: string]: any;
 }) {
-  const statusColor: Record<string, string> = {
-    success: "var(--fn-color-success)",
-    processing: "var(--fn-color-info)",
-    error: "var(--fn-color-danger)",
-    warning: "var(--fn-color-warning)",
-    default: "var(--fn-text-tertiary)",
+  const statusDotClass: Record<string, string> = {
+    success: "bg-emerald-500",
+    processing: "bg-sky-500",
+    error: "bg-destructive",
+    warning: "bg-amber-500",
+    default: "bg-muted-foreground",
   };
 
   if (status) {
@@ -884,8 +819,11 @@ export function Badge({
         {...rest}
       >
         <span
-          className="inline-block size-1.5 rounded-full"
-          style={{ background: color ?? statusColor[status] }}
+          className={cn(
+            "inline-block size-1.5 rounded-full",
+            !color && statusDotClass[status],
+          )}
+          style={color ? { background: color } : undefined}
         />
         {text}
         {children}

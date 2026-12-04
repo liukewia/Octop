@@ -388,7 +388,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
     return (
       <span
         key={String(val)}
-        className="inline-flex max-w-full items-center gap-1 rounded-sm border border-border bg-secondary/80 py-0.5 pl-1.5 pr-0.5 text-xs text-foreground"
+        className="inline-flex max-w-full items-center gap-1 rounded-md border border-transparent bg-secondary py-0.5 pl-1.5 pr-1 text-xs font-medium text-secondary-foreground"
       >
         <span className="truncate">{label}</span>
         <button
@@ -399,7 +399,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
             event.stopPropagation();
             onClose();
           }}
-          className="flex size-3.5 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="flex size-3.5 items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground"
         >
           <XIcon className="size-2.5" />
         </button>
@@ -430,7 +430,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
           {option.label ?? option.value}
         </span>
         {isSelected ? (
-          <CheckIcon className="size-3.5 shrink-0 text-primary" />
+          <CheckIcon className="size-4 shrink-0 text-foreground" />
         ) : null}
       </>
     );
@@ -454,8 +454,8 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
         onClick={() => commit(option)}
         className={cn(
           "flex w-full cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-foreground transition-colors",
-          "data-[active=true]:bg-accent data-[active=true]:text-foreground",
-          option.disabled && "pointer-events-none opacity-45",
+          "data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+          option.disabled && "pointer-events-none opacity-50",
           isSelected && "font-medium text-foreground",
         )}
       >
@@ -547,9 +547,11 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
           }
         }}
         className={cn(
-          "relative flex w-full cursor-pointer flex-wrap items-center gap-1 rounded-md px-3 py-1 pr-9 transition-[color,box-shadow,border-color]",
+          "relative flex w-full cursor-pointer flex-wrap items-center gap-1 rounded-md px-3 py-1 pr-9 transition-[color,box-shadow]",
           sizeClass[size] ?? sizeClass.middle,
-          !borderless && "border border-input bg-transparent shadow-xs",
+          !borderless &&
+            variant !== "filled" &&
+            "border border-input bg-transparent shadow-xs dark:bg-input/30 dark:hover:bg-input/50",
           borderless && "border border-transparent bg-transparent",
           variant === "filled" && "border border-transparent bg-muted",
           open && !borderless && "border-ring ring-[3px] ring-ring/50",
@@ -654,7 +656,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
           <div
             ref={surfaceRef}
             style={{ ...popupStyle, ...dropdownStyle }}
-            className="rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none animate-in"
+            className="rounded-md border border-border bg-popover text-popover-foreground shadow-md outline-none animate-in"
           >
             {dropdownRender ? dropdownRender(menu) : menu}
           </div>
