@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button, Form, Radio, Select, Tag } from "@/ui";
+import { cn } from "@octop/ui";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import cx from "classnames";
 import {
   userGroupsApi,
   type ResourceVisibilityMode,
@@ -18,7 +18,6 @@ import {
   showGroupVisibilityOption,
   type AudienceSnapshot,
 } from "./visibilityChrome";
-import styles from "./ResourceVisibilityFields.module.less";
 
 export type { ResourceVisibilityMode };
 
@@ -135,21 +134,27 @@ export function useResourceVisibilityAvailable(opts: {
 function GroupLabel({
   group,
   disabledLabel,
+  compact = false,
 }: {
   group: UserGroup;
   disabledLabel: string;
+  compact?: boolean;
 }) {
   const name =
     group.enabled === false ? `${group.name} (${disabledLabel})` : group.name;
   return (
-    <span className={styles.groupOption}>
+    <span className="inline-flex max-w-full min-w-0 items-center gap-2">
       <ResourceAvatar
         url={group.avatar_url}
         icon={group.avatar_icon}
         presets={ROLE_AVATAR_PRESETS}
-        className={styles.groupAvatar}
+        className={
+          compact
+            ? "size-4 shrink-0 [&_img]:size-4 [&_svg]:size-4"
+            : "size-5 shrink-0 [&_img]:size-5 [&_svg]:size-5"
+        }
       />
-      <span className={styles.groupName}>{name}</span>
+      <span className="truncate">{name}</span>
     </span>
   );
 }
@@ -195,9 +200,14 @@ export function ResourceVisibilityFields({
   }));
 
   return (
-    <div className={cx(styles.fields, className)}>
+    <div
+      className={cn(
+        "flex w-full min-w-0 flex-col items-stretch gap-2 self-start [overflow-anchor:none]",
+        className,
+      )}
+    >
       <Radio.Group
-        className={styles.radio}
+        className="flex w-full flex-wrap gap-x-4 gap-y-1"
         disabled={disabled}
         value={visibility}
         options={radioOptions}
@@ -210,7 +220,7 @@ export function ResourceVisibilityFields({
       />
       {visibility === "groups" ? (
         <Select
-          className={styles.groups}
+          className="w-full max-w-full"
           mode="multiple"
           disabled={disabled}
           value={groupIds}
@@ -231,7 +241,7 @@ export function ResourceVisibilityFields({
             const group = byId.get(String(props.value));
             return (
               <Tag
-                className={styles.groupTag}
+                className="me-1 inline-flex items-center rounded-md border-border/60 bg-muted ps-1 pe-1.5 leading-[22px]"
                 closable={props.closable}
                 onClose={props.onClose}
                 onMouseDown={(event) => {
@@ -240,7 +250,11 @@ export function ResourceVisibilityFields({
                 }}
               >
                 {group ? (
-                  <GroupLabel group={group} disabledLabel={disabledLabel} />
+                  <GroupLabel
+                    group={group}
+                    disabledLabel={disabledLabel}
+                    compact
+                  />
                 ) : (
                   props.label
                 )}
@@ -251,7 +265,10 @@ export function ResourceVisibilityFields({
         />
       ) : null}
       {visibility === "groups" && canManageGroups ? (
-        <Link className={styles.manageGroups} to="/admin/users?tab=groups">
+        <Link
+          className="self-start text-xs leading-normal text-primary"
+          to="/admin/users?tab=groups"
+        >
           {t("resourceVisibility.manageGroups")}
         </Link>
       ) : null}
@@ -296,7 +313,10 @@ export function ResourceVisibilityFormItem({
       label={label ?? t("resourceVisibility.label")}
       extra={extra}
       tooltip={tooltip}
-      className={cx(styles.formItem, className)}
+      className={cn(
+        "[&_.octop-form-item-control-input]:items-start [&_.octop-form-item-control-input-content]:w-full",
+        className,
+      )}
       required={false}
     >
       <ResourceVisibilityFields
@@ -350,8 +370,8 @@ export function ResourceVisibilityCollapse({
     return null;
   }
   return (
-    <div className={cx(styles.collapse, className)}>
-      <div className={styles.collapseToggle}>
+    <div className={cn("mt-1", className)}>
+      <div className="mb-2 flex items-center gap-1.5">
         <Button
           type="link"
           size="small"
@@ -366,8 +386,12 @@ export function ResourceVisibilityCollapse({
         </Button>
       </div>
       {open ? (
-        <div className={styles.collapseBody}>
-          {hint ? <p className={styles.collapseHint}>{hint}</p> : null}
+        <div className="rounded-lg border border-border/60 bg-muted px-3 py-2.5">
+          {hint ? (
+            <p className="mt-0 mb-2 text-xs leading-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : null}
           <ResourceVisibilityFields
             allowOwner={allowOwner}
             visibility={visibility}

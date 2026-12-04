@@ -12,7 +12,6 @@ vi.hoisted(() => {
 import { LayoutModeProvider } from "../context/LayoutModeContext";
 import { LAYOUT_MODE_KEY } from "./layoutModeStorage";
 import Sidebar from "./Sidebar";
-import styles from "./Sidebar.module.less";
 
 vi.mock("../components/AvatarDropdown", () => ({
   default: () => null,
@@ -74,7 +73,7 @@ describe("nav rail fold control", () => {
       </LayoutModeProvider>,
     );
     const button = screen.getByRole("button", { name: "收起导航栏" });
-    const row = container.querySelector(`.${styles.brandRow}`);
+    const row = container.querySelector('[data-slot="sidebar-brand-row"]');
     expect(row?.lastElementChild).toBe(button);
     expect(button).toHaveAttribute("aria-expanded", "true");
     expect(button.querySelector("svg")?.getAttribute("class")).toContain(
@@ -94,13 +93,15 @@ describe("nav rail fold control", () => {
 
   it("leaves room for the traffic lights", () => {
     const { container } = renderSidebar({ collapsed: true });
-    const rail = container.querySelector<HTMLElement>(`.${styles.navRail}`)!;
+    const rail = container.querySelector<HTMLElement>(
+      '[data-slot="sidebar-nav-rail"]',
+    )!;
     expect(rail.style.minWidth).toContain(
       "var(--window-controls-inset-start, 0px)",
     );
     expect(rail.style.paddingLeft).toBe("");
     expect(
-      container.querySelector(`.${styles.brandMarkCollapsed}`),
+      container.querySelector('[data-slot="sidebar-brand-mark-collapsed"]'),
     ).toBeTruthy();
   });
 

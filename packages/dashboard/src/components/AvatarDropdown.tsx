@@ -34,10 +34,9 @@ import {
   Compass,
   Sparkles,
 } from "lucide-react";
-import { Badge as UiBadge, Button as UiButton } from "@octop/ui";
+import { Badge as UiBadge, Button as UiButton, cn } from "@octop/ui";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import { authApi } from "../api/modules/auth";
 import { preferencesApi } from "../api/modules/preferences";
 import { holdDesktopLocalAutoLogin } from "../api/desktopSession";
@@ -62,7 +61,15 @@ import {
   ProfileAvatar,
   ProfileAvatarPicker,
 } from "../pages/Admin/Users/ProfileAvatar";
-import styles from "./AvatarDropdown.module.less";
+
+const MENU_ITEM_CLASS =
+  "flex w-full cursor-pointer items-center gap-2 rounded-md border-0 bg-transparent px-2 py-1.5 text-left text-[13px] text-foreground no-underline transition-colors duration-150 hover:bg-accent hover:text-accent-foreground [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
+
+const SECTION_TITLE_CLASS =
+  "m-0 text-sm leading-[1.3] font-semibold text-foreground";
+
+const SECTION_DESC_CLASS =
+  "mt-1 mb-0 text-xs leading-[1.45] text-muted-foreground";
 
 const AccountSecurityDrawer = lazy(() => import("./AccountSecurityDrawer"));
 
@@ -322,31 +329,33 @@ export default function AvatarDropdown({
       url={user?.avatar_url}
       icon={user?.avatar_icon}
       kind="user"
-      className={styles.accountAvatar}
+      className="inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg [&_img]:block [&_img]:size-full [&_img]:object-contain [&_svg]:block [&_svg]:size-[18px]"
     />
   );
 
   const menuContent = (
-    <div className={styles.menu}>
-      <div className={styles.menuHeader}>
-        <div className={styles.menuHeaderTop}>
-          <span className={styles.menuDisplayName}>{displayName}</span>
+    <div className="w-[260px] rounded-lg bg-popover p-1 text-popover-foreground">
+      <div className="px-3 pt-1.5 pb-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="truncate text-sm font-semibold text-foreground">
+            {displayName}
+          </span>
           <Tag
             color={role === "admin" ? "blue" : "default"}
-            className={styles.roleTag}
+            className="m-0 shrink-0 rounded-md text-xs leading-[1.4]"
           >
             {roleLabel}
           </Tag>
         </div>
         {user?.username && (
-          <span className={styles.menuHandle}>@{user.username}</span>
+          <span className="mt-0.5 block text-xs">@{user.username}</span>
         )}
       </div>
 
-      <Divider className={styles.menuDivider} />
+      <Divider className="!my-1" />
 
-      <div className={styles.menuItemRow}>
-        <div className={styles.menuItemLabel}>
+      <div className="flex min-h-9 items-center justify-between gap-2 px-3 py-1.5">
+        <div className="flex min-w-0 items-center gap-2 text-sm text-foreground [&_svg]:shrink-0 [&_svg]:text-muted-foreground">
           <Palette size={16} strokeWidth={1.8} />
           <span>{t("account.appearance")}</span>
         </div>
@@ -354,7 +363,7 @@ export default function AvatarDropdown({
       </div>
 
       <a
-        className={styles.menuItem}
+        className={MENU_ITEM_CLASS}
         href={HELP_FEEDBACK_URL}
         target="_blank"
         rel="noopener noreferrer"
@@ -367,7 +376,7 @@ export default function AvatarDropdown({
       {onOpenOnboarding ? (
         <button
           type="button"
-          className={styles.menuItem}
+          className={MENU_ITEM_CLASS}
           onClick={openOnboarding}
         >
           <Compass size={16} strokeWidth={1.8} />
@@ -376,7 +385,7 @@ export default function AvatarDropdown({
       ) : null}
 
       <a
-        className={styles.menuItem}
+        className={MENU_ITEM_CLASS}
         href={GITHUB_URL}
         target="_blank"
         rel="noopener noreferrer"
@@ -389,7 +398,7 @@ export default function AvatarDropdown({
       {onCustomizeNav ? (
         <button
           type="button"
-          className={styles.menuItem}
+          className={MENU_ITEM_CLASS}
           onClick={openCustomizeNav}
         >
           <SlidersHorizontal size={16} strokeWidth={1.8} />
@@ -397,12 +406,12 @@ export default function AvatarDropdown({
         </button>
       ) : null}
 
-      <button type="button" className={styles.menuItem} onClick={openSettings}>
+      <button type="button" className={MENU_ITEM_CLASS} onClick={openSettings}>
         <Settings size={16} strokeWidth={1.8} />
         <span>{t("account.settings")}</span>
       </button>
 
-      <button type="button" className={styles.menuItem} onClick={openSecurity}>
+      <button type="button" className={MENU_ITEM_CLASS} onClick={openSecurity}>
         <ShieldCheck size={16} strokeWidth={1.8} />
         <span>{t("account.security")}</span>
       </button>
@@ -410,7 +419,7 @@ export default function AvatarDropdown({
       {userCan(user, "update") && (
         <button
           type="button"
-          className={styles.menuItem}
+          className={MENU_ITEM_CLASS}
           onClick={() => {
             setMenuOpen(false);
             navigate("/admin/advanced?tab=updates");
@@ -421,11 +430,14 @@ export default function AvatarDropdown({
         </button>
       )}
 
-      <Divider className={styles.menuDivider} />
+      <Divider className="!my-1" />
 
       <button
         type="button"
-        className={cx(styles.menuItem, styles.menuItemDanger)}
+        className={cn(
+          MENU_ITEM_CLASS,
+          "hover:bg-destructive/10 hover:text-destructive [&_svg]:hover:text-destructive",
+        )}
         onClick={() => void handleLogout()}
       >
         <LogOut size={16} strokeWidth={1.8} />
@@ -436,13 +448,18 @@ export default function AvatarDropdown({
 
   const triggerButton =
     placement === "sidebar" && !compact ? (
-      <button type="button" className={styles.triggerExpanded}>
+      <button
+        type="button"
+        className="flex w-full cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-2 py-1.5 text-left text-sidebar-foreground transition-colors duration-150 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+      >
         {avatar}
-        <span className={styles.triggerName}>{displayName}</span>
+        <span className="min-w-0 flex-1 truncate text-[13px] font-medium group-has-[[data-update-badge]]/account:pr-3.5">
+          {displayName}
+        </span>
         <ChevronsUpDown
           size={14}
           strokeWidth={1.75}
-          className={styles.triggerChevron}
+          className="shrink-0 text-muted-foreground"
         />
       </button>
     ) : (
@@ -451,38 +468,38 @@ export default function AvatarDropdown({
         placement="right"
         mouseEnterDelay={0.3}
       >
-        <span role="button" tabIndex={0} className={styles.triggerCompact}>
+        <span role="button" tabIndex={0} className="inline-flex cursor-pointer">
           {avatar}
         </span>
       </Tooltip>
     );
 
   const settingsBody = (
-    <div className={styles.settingsBody}>
-      <div className={styles.settingsIdentity}>
-        <span className={styles.settingsIdentityName}>{displayName}</span>
+    <div className="flex flex-col gap-0">
+      <div className="flex min-w-0 items-center gap-2 pb-2">
+        <span className="min-w-0 truncate text-[15px] leading-[1.3] font-semibold text-foreground">
+          {displayName}
+        </span>
         {user?.username ? (
-          <span className={styles.settingsIdentityHandle}>
+          <span className="shrink-0 text-[13px] text-muted-foreground">
             @{user.username}
           </span>
         ) : null}
         <Tag
           color={role === "admin" ? "blue" : "default"}
-          className={styles.roleTag}
+          className="m-0 shrink-0 rounded-md text-xs leading-[1.4]"
         >
           {roleLabel}
         </Tag>
       </div>
 
-      <section className={styles.settingsSection}>
-        <div className={styles.settingsSectionHead}>
-          <h3 className={styles.settingsSectionTitle}>{t("account.avatar")}</h3>
-          <p className={styles.settingsSectionDesc}>
-            {t("account.avatarHint")}
-          </p>
+      <section className="py-1">
+        <div className="mb-3">
+          <h3 className={SECTION_TITLE_CLASS}>{t("account.avatar")}</h3>
+          <p className={SECTION_DESC_CLASS}>{t("account.avatarHint")}</p>
         </div>
         {user ? (
-          <div className={styles.settingsAvatarPicker}>
+          <div className="[&>*]:!mb-0">
             <ProfileAvatarPicker
               kind="user"
               avatarUrl={user.avatar_url}
@@ -531,16 +548,12 @@ export default function AvatarDropdown({
         ) : null}
       </section>
 
-      <Divider className={styles.settingsDivider} />
+      <Divider className="!my-4" />
 
-      <section className={styles.settingsSection}>
-        <div className={styles.settingsSectionHead}>
-          <h3 className={styles.settingsSectionTitle}>
-            {t("account.displayName")}
-          </h3>
-          <p className={styles.settingsSectionDesc}>
-            {t("account.displayNameHint")}
-          </p>
+      <section className="py-1">
+        <div className="mb-3">
+          <h3 className={SECTION_TITLE_CLASS}>{t("account.displayName")}</h3>
+          <p className={SECTION_DESC_CLASS}>{t("account.displayNameHint")}</p>
         </div>
         <Form
           form={profileForm}
@@ -548,7 +561,6 @@ export default function AvatarDropdown({
           layout="vertical"
           requiredMark={false}
           initialValues={{ display_name: user?.display_name || "" }}
-          className={styles.settingsForm}
         >
           <Form.Item
             name="display_name"
@@ -568,16 +580,12 @@ export default function AvatarDropdown({
         </Form>
       </section>
 
-      <Divider className={styles.settingsDivider} />
+      <Divider className="!my-4" />
 
-      <section className={styles.settingsSection}>
-        <div className={styles.settingsSectionHead}>
-          <h3 className={styles.settingsSectionTitle}>
-            {t("account.layoutMode")}
-          </h3>
-          <p className={styles.settingsSectionDesc}>
-            {t("account.layoutModeHint")}
-          </p>
+      <section className="py-1">
+        <div className="mb-3">
+          <h3 className={SECTION_TITLE_CLASS}>{t("account.layoutMode")}</h3>
+          <p className={SECTION_DESC_CLASS}>{t("account.layoutModeHint")}</p>
         </div>
         <Segmented
           block
@@ -620,16 +628,12 @@ export default function AvatarDropdown({
         ) : null}
       </section>
 
-      <Divider className={styles.settingsDivider} />
+      <Divider className="!my-4" />
 
-      <section className={styles.settingsSection}>
-        <div className={styles.settingsSectionHead}>
-          <h3 className={styles.settingsSectionTitle}>
-            {t("account.language")}
-          </h3>
-          <p className={styles.settingsSectionDesc}>
-            {t("account.languageHint")}
-          </p>
+      <section className="py-1">
+        <div className="mb-3">
+          <h3 className={SECTION_TITLE_CLASS}>{t("account.language")}</h3>
+          <p className={SECTION_DESC_CLASS}>{t("account.languageHint")}</p>
         </div>
         <Segmented
           block
@@ -642,33 +646,25 @@ export default function AvatarDropdown({
         />
       </section>
 
-      <Divider className={styles.settingsDivider} />
+      <Divider className="!my-4" />
 
-      <section className={styles.settingsSection}>
-        <div className={styles.settingsSectionHead}>
-          <h3 className={styles.settingsSectionTitle}>
-            {t("account.palette")}
-          </h3>
-          <p className={styles.settingsSectionDesc}>
-            {t("account.paletteHint")}
-          </p>
+      <section className="py-1">
+        <div className="mb-3">
+          <h3 className={SECTION_TITLE_CLASS}>{t("account.palette")}</h3>
+          <p className={SECTION_DESC_CLASS}>{t("account.paletteHint")}</p>
         </div>
         <PaletteSwitcher />
       </section>
 
       {ssoRows.length > 0 && (
         <>
-          <Divider className={styles.settingsDivider} />
-          <section className={styles.settingsSection}>
-            <div className={styles.settingsSectionHead}>
-              <h3 className={styles.settingsSectionTitle}>
-                {t("account.ssoTitle")}
-              </h3>
-              <p className={styles.settingsSectionDesc}>
-                {t("account.ssoHint")}
-              </p>
+          <Divider className="!my-4" />
+          <section className="py-1">
+            <div className="mb-3">
+              <h3 className={SECTION_TITLE_CLASS}>{t("account.ssoTitle")}</h3>
+              <p className={SECTION_DESC_CLASS}>{t("account.ssoHint")}</p>
             </div>
-            <ul className={styles.ssoList}>
+            <ul className="m-0 list-none overflow-hidden rounded-[10px] border border-border bg-card p-0">
               {ssoRows.map((provider) => {
                 const name = providerDisplayName(
                   provider.kind,
@@ -677,13 +673,21 @@ export default function AvatarDropdown({
                 const linked = linkedKinds.has(provider.kind);
                 const busy = ssoBindingKind === provider.kind;
                 return (
-                  <li key={provider.kind} className={styles.ssoRow}>
-                    <span className={styles.ssoIcon} aria-hidden>
+                  <li
+                    key={provider.kind}
+                    className="flex items-center gap-3 border-b border-border px-3.5 py-3 last:border-b-0"
+                  >
+                    <span
+                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted [&_img]:block"
+                      aria-hidden
+                    >
                       {oauthProviderIcon(provider.kind)}
                     </span>
-                    <div className={styles.ssoMeta}>
-                      <span className={styles.ssoName}>{name}</span>
-                      <span className={styles.ssoStatus}>
+                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="text-[13px] leading-[1.3] font-semibold text-foreground">
+                        {name}
+                      </span>
+                      <span className="text-xs leading-[1.35] text-muted-foreground">
                         {linked
                           ? t("account.ssoStatusLinked")
                           : t("account.ssoStatusUnlinked")}
@@ -729,9 +733,9 @@ export default function AvatarDropdown({
   return (
     <>
       <div
-        className={cx(
-          placement === "sidebar" && styles.accountRow,
-          placement === "sidebar" && compact && styles.accountRowCompact,
+        className={cn(
+          placement === "sidebar" && "group/account relative w-full min-w-0",
+          placement === "sidebar" && compact && "inline-flex w-auto",
         )}
       >
         <Popover
@@ -741,7 +745,7 @@ export default function AvatarDropdown({
           onOpenChange={setMenuOpen}
           placement="topLeft"
           arrow={false}
-          overlayClassName={styles.menuPopover}
+          overlayClassName="!z-[1100]"
           destroyOnHidden
           getPopupContainer={() => document.body}
         >
@@ -749,9 +753,9 @@ export default function AvatarDropdown({
         </Popover>
         {placement === "sidebar" ? (
           <div
-            className={cx(
-              styles.accountUpgrade,
-              compact && styles.accountUpgradeCompact,
+            className={cn(
+              "absolute top-1/2 right-7 z-[1] flex -translate-y-1/2",
+              compact && "top-auto -right-0.5 -bottom-0.5 translate-y-0",
             )}
             onClick={stopUpgradeEvent}
             onMouseDown={stopUpgradeEvent}
@@ -769,9 +773,8 @@ export default function AvatarDropdown({
         placement="right"
         width={isMobile ? "100%" : 520}
         destroyOnHidden
-        className={styles.settingsDrawer}
         footer={
-          <div className={styles.settingsDrawerFooter}>
+          <div className="flex items-center justify-end gap-2">
             <Button onClick={closeSettings}>{t("common.cancel")}</Button>
             <Button
               type="primary"

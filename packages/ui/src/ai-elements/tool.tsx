@@ -207,7 +207,7 @@ function ToolOutput({
           className={cn(
             "max-h-72 overflow-auto rounded-md border p-2.5 font-mono text-[11px] leading-relaxed",
             errorText
-              ? "border-destructive/30 bg-destructive/10 text-destructive"
+              ? "border-destructive/30 bg-destructive/8 text-destructive-foreground"
               : "border-border/70 bg-muted/50 text-foreground",
           )}
         >

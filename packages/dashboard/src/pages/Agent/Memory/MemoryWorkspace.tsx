@@ -1,9 +1,8 @@
 import ui from "./LibraryPage.module.less";
 import { useEffect, useId, useRef, useState } from "react";
 import { Empty, Segmented } from "@/ui";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
-import tabStyles from "../../../components/TabLabel/index.module.less";
 import memoryDashboardApi from "../../../api/modules/memoryDashboard";
 import GlobalMemorySettings from "../../Admin/Memory";
 import AtomsList from "./AtomsList";
@@ -251,7 +250,10 @@ export default function MemoryPanel({
       style={fill ? undefined : { height: "auto" }}
     >
       <nav
-        className={cx(tabStyles.tabBarPlain, styles.memoryNav)}
+        className={cn(
+          "octop-no-scrollbar mb-3.5 flex shrink-0 gap-5 overflow-visible border-b border-border max-md:overflow-x-auto",
+          styles.memoryNav,
+        )}
         aria-label={t("personalization.tabs.memory")}
       >
         {links
@@ -260,9 +262,10 @@ export default function MemoryPanel({
             <Link
               key={to}
               to={{ pathname: memoryPaths[to], search, hash: navHash }}
-              className={cx(
-                tabStyles.tabPlain,
-                to === activeTab && tabStyles.active,
+              className={cn(
+                "mr-0 -mb-px cursor-pointer border-0 border-b-2 border-transparent bg-transparent px-0.5 py-2 text-[13.5px] font-normal whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                to === activeTab &&
+                  "border-b-foreground font-medium text-foreground",
               )}
               aria-current={to === activeTab ? "page" : undefined}
             >

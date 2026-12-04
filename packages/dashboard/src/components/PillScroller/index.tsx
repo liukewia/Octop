@@ -1,8 +1,7 @@
+import { cn } from "@octop/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import cx from "classnames";
-import styles from "./index.module.less";
 
 export interface PillOption {
   value: string;
@@ -26,9 +25,11 @@ function ScrollArrow({
         <motion.button
           key={side}
           type="button"
-          className={cx(
-            styles.arrow,
-            side === "prev" ? styles.arrowPrev : styles.arrowNext,
+          className={cn(
+            "group absolute inset-y-0 z-[1] m-0 flex w-12 cursor-pointer items-center border-0 p-0 text-foreground/80 hover:text-foreground",
+            side === "prev"
+              ? "left-0 justify-start bg-[linear-gradient(to_right,var(--background)_36%,transparent)]"
+              : "right-0 justify-end bg-[linear-gradient(to_left,var(--background)_36%,transparent)]",
           )}
           aria-label={label}
           initial={false}
@@ -38,7 +39,7 @@ function ScrollArrow({
           onPointerDown={(event) => event.stopPropagation()}
           onClick={onClick}
         >
-          <span className={styles.arrowIcon}>
+          <span className="relative z-[1] inline-flex size-[22px] items-center justify-center rounded-full border border-border bg-background transition-[background-color,border-color] duration-150 group-hover:border-muted-foreground group-hover:bg-accent">
             {side === "prev" ? (
               <ChevronLeft size={14} />
             ) : (
@@ -110,7 +111,7 @@ export default function PillScroller({
   };
 
   return (
-    <div className={cx(styles.scroller, className)}>
+    <div className={cn("relative mt-3 mb-4 min-w-0", className)}>
       <ScrollArrow
         show={edges.left}
         side="prev"
@@ -119,7 +120,7 @@ export default function PillScroller({
       />
       <div
         ref={scrollerRef}
-        className={styles.track}
+        className="octop-no-scrollbar flex min-w-0 cursor-grab flex-nowrap items-center gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain select-none [-webkit-overflow-scrolling:touch] active:cursor-grabbing"
         onPointerDown={(event) => {
           if (event.button !== 0) return;
           const el = scrollerRef.current;
@@ -164,13 +165,18 @@ export default function PillScroller({
         {options.map((opt) => {
           const selected = active === opt.value;
           return (
-            <button
-              key={opt.value || "__all"}
-              type="button"
-              aria-pressed={selected}
-              className={cx(styles.pill, selected && styles.pillActive)}
-              onClick={() => onSelect(opt.value)}
-            >
+              <button
+                key={opt.value || "__all"}
+                type="button"
+                aria-pressed={selected}
+                className={cn(
+                  "m-0 shrink-0 cursor-pointer appearance-none rounded-full border border-transparent px-3 py-[5px] text-[13px] leading-5 font-medium whitespace-nowrap transition-[background-color,color,border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  selected
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "bg-muted text-foreground/80 hover:bg-accent hover:text-foreground",
+                )}
+                onClick={() => onSelect(opt.value)}
+              >
               {opt.label}
             </button>
           );

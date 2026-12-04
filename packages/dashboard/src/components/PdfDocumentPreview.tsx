@@ -33,12 +33,17 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 
 import { useIsMobile } from "../hooks/useIsMobile";
-import styles from "./PdfDocumentPreview.module.less";
 import DocumentPreviewLoading from "./DocumentPreviewLoading";
-import { PdfLoadingBar, PdfViewerSkeleton } from "./PdfViewerSkeleton";
+import {
+  PDF_PREVIEW_CLASS,
+  PDF_SCROLL_CLASS,
+  PDF_TOOLBAR_CLASS,
+  PdfLoadingBar,
+  PdfViewerSkeleton,
+} from "./PdfViewerSkeleton";
 
 export { PdfViewerSkeleton };
 
@@ -162,7 +167,7 @@ const supportsIntersectionObserver =
 
 /** In-slot page placeholder for unmounted pages and Page loading. */
 function PdfPageSkeletonBlock() {
-  return <div className={styles.pdfPageSkeleton} aria-hidden />;
+  return <div className="octop-pdf-skel-paper size-full rounded" aria-hidden />;
 }
 
 /** Merge intersecting slots with pages kept near the reading position. */
@@ -638,9 +643,10 @@ export default function PdfDocumentPreview({
     (items: PdfOutlineItem[], depth: number): ReactNode =>
       items.map((item, index) => {
         const isActive = item === activeOutline;
-        const className = isActive
-          ? `${styles.pdfOutlineItem} ${styles.pdfOutlineItemActive}`
-          : styles.pdfOutlineItem;
+        const className = cn(
+          "block w-full py-1 pl-2.5 pr-1.5 border-0 rounded bg-transparent text-muted-foreground text-xs leading-normal text-left no-underline cursor-pointer truncate hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2",
+          isActive && "bg-muted text-primary font-medium hover:text-primary",
+        );
         return (
           <div key={`${depth}-${index}`}>
             {item.url ? (
@@ -714,7 +720,7 @@ export default function PdfDocumentPreview({
   return (
     <div
       ref={rootRef}
-      className={styles.pdfPreview}
+      className={PDF_PREVIEW_CLASS}
       tabIndex={0}
       onMouseEnter={() => {
         hoveredRef.current = true;
@@ -723,8 +729,8 @@ export default function PdfDocumentPreview({
         hoveredRef.current = false;
       }}
     >
-      <div className={styles.pdfToolbar}>
-        <div className={styles.pdfToolbarGroup}>
+      <div className={PDF_TOOLBAR_CLASS}>
+        <div className="inline-flex flex-wrap items-center gap-0.5 min-w-0">
           <Tooltip
             title={
               outline !== null && outline.length === 0
@@ -732,7 +738,7 @@ export default function PdfDocumentPreview({
                 : t("workspace.pdfOutline", "Outline")
             }
           >
-            <span className={styles.pdfOutlineToggleHost}>
+            <span className="inline-flex">
               <Button
                 type="text"
                 size="small"
@@ -744,9 +750,9 @@ export default function PdfDocumentPreview({
             </span>
           </Tooltip>
           {numPages > 0 ? (
-            <span className={styles.pdfPageIndicator}>
+            <span className="inline-flex items-center gap-1 mx-1 text-xs text-muted-foreground tabular-nums">
               <input
-                className={styles.pdfPageInput}
+                className="w-[2.4em] py-px px-1 border border-border rounded bg-card text-foreground text-xs leading-[1.4] text-center tabular-nums focus:outline-none focus:border-primary disabled:opacity-50"
                 type="text"
                 inputMode="numeric"
                 aria-label={t("workspace.pdfGoToPage", "Go to page")}
@@ -771,10 +777,10 @@ export default function PdfDocumentPreview({
                   }
                 }}
               />
-              <span className={styles.pdfPageSep} aria-hidden>
+              <span className="text-muted-foreground" aria-hidden>
                 /
               </span>
-              <span className={styles.pdfPageTotal}>{numPages}</span>
+              <span className="min-w-[1.2em]">{numPages}</span>
             </span>
           ) : null}
           <Button
@@ -785,7 +791,9 @@ export default function PdfDocumentPreview({
             disabled={zoom <= MIN_ZOOM || bootLoading}
             onClick={() => bumpZoom(zoom - ZOOM_STEP)}
           />
-          <span className={styles.pdfZoomLabel}>{Math.round(zoom * 100)}%</span>
+          <span className="min-w-[44px] text-center text-xs text-muted-foreground tabular-nums">
+            {Math.round(zoom * 100)}%
+          </span>
           <Button
             type="text"
             size="small"
@@ -805,14 +813,15 @@ export default function PdfDocumentPreview({
               setZoom(1);
             }}
           />
-          <span className={styles.pdfFitSeg} role="group">
+          <span
+            className="inline-flex items-center ml-1 pl-1 border-l border-border"
+            role="group"
+          >
             <Tooltip title={t("workspace.pdfFitWidth", "Fit width")}>
               <Button
                 type="text"
                 size="small"
-                className={
-                  fitMode === "width" ? styles.pdfFitActive : undefined
-                }
+                className={fitMode === "width" ? "!text-primary" : undefined}
                 icon={<Scan size={14} />}
                 aria-label={t("workspace.pdfFitWidth", "Fit width")}
                 aria-pressed={fitMode === "width"}
@@ -827,7 +836,7 @@ export default function PdfDocumentPreview({
               <Button
                 type="text"
                 size="small"
-                className={fitMode === "page" ? styles.pdfFitActive : undefined}
+                className={fitMode === "page" ? "!text-primary" : undefined}
                 icon={<Maximize2 size={14} />}
                 aria-label={t("workspace.pdfFitPage", "Fit page")}
                 aria-pressed={fitMode === "page"}
@@ -841,7 +850,7 @@ export default function PdfDocumentPreview({
           </span>
         </div>
         {numPages > 0 ? (
-          <span className={styles.pdfMeta}>
+          <span className="text-xs text-muted-foreground tabular-nums">
             {t("workspace.pdfPageCount", "{{count}} pages", {
               count: numPages,
             })}
@@ -851,12 +860,12 @@ export default function PdfDocumentPreview({
           <PdfLoadingBar />
         )}
       </div>
-      <div className={styles.pdfBody}>
+      <div className="relative flex flex-1 flex-row min-h-0">
         {bootOverlayMounted ? (
           <div
-            className={cx(
-              styles.pdfBootOverlay,
-              bootOverlayFading && styles.pdfBootOverlayFading,
+            className={cn(
+              "absolute inset-0 z-3 flex min-h-0 transition-opacity duration-180",
+              bootOverlayFading ? "opacity-0 pointer-events-none" : "opacity-100",
             )}
             aria-hidden={bootOverlayFading || !bootLoading}
           >
@@ -868,7 +877,7 @@ export default function PdfDocumentPreview({
         ) : null}
         {outlineOpen && outline && outline.length > 0 && !isMobile ? (
           <nav
-            className={styles.pdfOutlinePanel}
+            className="flex-none w-[224px] max-w-[40%] overflow-auto overscroll-contain pt-1.5 px-1 pb-3 border-r border-border bg-card"
             aria-label={t("workspace.pdfOutline", "Outline")}
           >
             {renderOutline(outline, 0)}
@@ -886,9 +895,9 @@ export default function PdfDocumentPreview({
             {outline && outline.length > 0 ? renderOutline(outline, 0) : null}
           </Drawer>
         ) : null}
-        <div className={styles.pdfScroll} ref={scrollRef}>
+        <div className={PDF_SCROLL_CLASS} ref={scrollRef}>
           {loadFailed ? (
-            <div className={styles.pdfEmpty}>
+            <div className="flex flex-col items-center justify-center gap-3 min-h-[200px] text-muted-foreground text-[13px]">
               <span>
                 {t("workspace.mediaLoadFailed", "Could not load preview")}
               </span>
@@ -908,7 +917,7 @@ export default function PdfDocumentPreview({
                 setDocReady(false);
                 setFirstPageReady(false);
               }}
-              className={styles.pdfDocument}
+              className="octop-pdf-document"
             >
               {Array.from({ length: numPages }, (_, index) => {
                 const pageNo = index + 1;
@@ -921,14 +930,14 @@ export default function PdfDocumentPreview({
                   <div
                     key={`${filename}-${pageNo}`}
                     data-pdf-page={pageNo}
-                    className={styles.pdfPageSlot}
+                    className="octop-pdf-page-slot"
                     style={{ width: renderWidth, height: pageHeight }}
                   >
                     {isVisible || !supportsIntersectionObserver ? (
                       <Page
                         pageNumber={pageNo}
                         width={renderWidth}
-                        className={styles.pdfPage}
+                        className="octop-pdf-page"
                         renderTextLayer
                         renderAnnotationLayer
                         loading={<PdfPageSkeletonBlock />}

@@ -1,7 +1,7 @@
+import { cn } from "@octop/ui";
 import type { PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import styles from "./RailEdgeControl.module.less";
 
 interface RailEdgeControlProps {
   /** Whether the panel this edge belongs to is currently expanded. */
@@ -66,20 +66,26 @@ export default function RailEdgeControl({
 
   return (
     <div
-      className={[
-        styles.edge,
-        side === "start" ? styles.edgeStart : styles.edgeEnd,
-        expanded ? null : styles.edgeCollapsed,
-        showToggle ? null : styles.edgeLineOnly,
+      data-slot="rail-edge"
+      data-side={side}
+      className={cn(
+        "group pointer-events-auto absolute inset-y-0 z-30 flex items-center justify-center",
+        expanded ? "w-4" : "w-3",
+        side === "start" ? "-left-2" : "-right-2",
         className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      )}
     >
-      {showLine ? <div className={styles.line} aria-hidden /> : null}
+      {showLine ? (
+        <div
+          data-slot="rail-edge-line"
+          className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-transparent opacity-100 transition-[background,opacity] duration-150 group-hover:bg-[var(--rail-edge-line-hover,var(--border))] group-hover:opacity-[var(--rail-edge-line-hover-opacity,1)]"
+          aria-hidden
+        />
+      ) : null}
       {onResizeStart ? (
         <div
-          className={styles.resizeGrip}
+          data-slot="rail-edge-resize-grip"
+          className="absolute inset-x-0 top-0 bottom-1/2 z-[1] cursor-col-resize touch-none select-none"
           onPointerDown={onResizeStart}
           role="separator"
           aria-orientation="vertical"
@@ -89,13 +95,17 @@ export default function RailEdgeControl({
       {showToggle ? (
         <button
           type="button"
-          className={`${styles.btn} ${
+          className={cn(
+            "pointer-events-none absolute top-1/2 left-1/2 z-[1] inline-flex h-9 w-4 items-center justify-center rounded-md border border-border bg-background p-0 text-muted-foreground opacity-0 shadow-xs transition-[opacity,color,border-color,background-color,box-shadow] duration-150 cursor-pointer",
+            "hover:border-border hover:bg-accent hover:text-foreground hover:shadow-sm",
+            "focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[1px]",
+            "group-hover:pointer-events-auto group-hover:opacity-100",
             placement === "before"
-              ? styles.btnBefore
+              ? "-translate-x-[calc(100%+3px)] -translate-y-1/2"
               : placement === "after"
-              ? styles.btnAfter
-              : ""
-          }`}
+              ? "translate-x-[3px] -translate-y-1/2"
+              : "-translate-x-1/2 -translate-y-1/2",
+          )}
           onClick={onToggle}
           aria-label={ariaLabel}
           aria-expanded={expanded}

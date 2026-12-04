@@ -21,12 +21,22 @@ import {
 import { Button, Image, Tabs } from "@/ui";
 import { ArrowDownToLine } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 import { isNotFoundApiError } from "../utils/apiError";
 import type { DocKind } from "../utils/docKind";
-import styles from "./DocumentPreviewCore.module.less";
 import DocumentPreviewLoading from "./DocumentPreviewLoading";
 import { PdfViewerSkeleton } from "./PdfViewerSkeleton";
+
+const VIEWER_EMPTY_CLASS =
+  "flex-1 flex flex-col items-center justify-center min-h-0 w-full h-full";
+const DOCUMENT_PREVIEW_CLASS =
+  "relative flex flex-1 min-h-0 w-full h-full overflow-hidden";
+const XLSX_HINT_CLASS = "m-0 flex-auto min-w-0 text-xs text-muted-foreground";
+const documentLoadingOverlayClass = (loading: boolean) =>
+  cn(
+    "absolute inset-0 z-2 flex min-h-0 transition-opacity duration-200",
+    loading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
+  );
 
 const PdfDocumentPreview = lazy(() => import("./PdfDocumentPreview"));
 
@@ -357,7 +367,9 @@ function ExcelCellContent({
   isImageCol: boolean;
 }) {
   if (cellLooksLikeImageRef(text) || (isImageCol && !text.trim())) {
-    return <span className={styles.xlsxImageCell}>—</span>;
+    return (
+      <span className="text-muted-foreground text-xs whitespace-nowrap">—</span>
+    );
   }
   return text;
 }
@@ -562,8 +574,8 @@ export default function DocumentPreviewCore({
 
   if (empty) {
     return (
-      <div className={styles.viewerEmpty}>
-        <p style={{ color: "var(--fn-text-tertiary)", margin: 0 }}>
+      <div className={VIEWER_EMPTY_CLASS}>
+        <p className="text-muted-foreground m-0">
           {t("workspace.emptyFile", "文件为空")}
         </p>
       </div>
@@ -572,14 +584,8 @@ export default function DocumentPreviewCore({
 
   if (error) {
     return (
-      <div className={styles.viewerEmpty}>
-        <p
-          style={{
-            color: "var(--fn-text-tertiary)",
-            margin: "0 0 12px",
-            textAlign: "center",
-          }}
-        >
+      <div className={VIEWER_EMPTY_CLASS}>
+        <p className="text-muted-foreground mt-0 mx-0 mb-3 text-center">
           {error === "missing"
             ? t("workspace.fileMaybeDeleted", "文件可能已被删除")
             : t("workspace.mediaLoadFailed", "无法加载预览")}
@@ -593,14 +599,8 @@ export default function DocumentPreviewCore({
 
   if (isDownloadOnlyKind(kind)) {
     return (
-      <div className={styles.viewerEmpty}>
-        <p
-          style={{
-            color: "var(--fn-text-tertiary)",
-            margin: "0 0 12px",
-            textAlign: "center",
-          }}
-        >
+      <div className={VIEWER_EMPTY_CLASS}>
+        <p className="text-muted-foreground mt-0 mx-0 mb-3 text-center">
           {t(
             "workspace.docPreviewUnsupported",
             "Online preview is not available for this document — please download it",
@@ -623,13 +623,13 @@ export default function DocumentPreviewCore({
     if (!src) {
       // Progress-bar skeleton while the blob downloads (large files take seconds).
       return (
-        <div className={styles.documentPreview}>
+        <div className={DOCUMENT_PREVIEW_CLASS}>
           <PdfViewerSkeleton percent={downloadPercent} />
         </div>
       );
     }
     return (
-      <div className={styles.documentPreview}>
+      <div className={DOCUMENT_PREVIEW_CLASS}>
         <Suspense fallback={<PdfViewerSkeleton percent={downloadPercent} />}>
           <PdfDocumentPreview fileUrl={src} filename={filename} />
         </Suspense>
@@ -639,8 +639,8 @@ export default function DocumentPreviewCore({
 
   if (kind === "excel") {
     return (
-      <div className={styles.documentPreview}>
-        <div className={styles.xlsxWrap}>
+      <div className={DOCUMENT_PREVIEW_CLASS}>
+        <div className="flex-1 min-h-0 w-full overflow-hidden py-3 px-4 bg-card flex flex-col gap-2">
           {excelSheets.length > 1 ? (
             <Tabs
               size="small"
@@ -653,8 +653,8 @@ export default function DocumentPreviewCore({
             />
           ) : null}
           {excelTruncated ? (
-            <div className={styles.xlsxHintRow}>
-              <p className={styles.xlsxHint}>
+            <div className="flex flex-none flex-wrap items-center gap-x-2 gap-y-1">
+              <p className={XLSX_HINT_CLASS}>
                 {t(
                   "workspace.excelPreviewTruncated",
                   "Preview shows the first {{rows}} rows and {{cols}} columns — download for the full sheet",
@@ -674,9 +674,9 @@ export default function DocumentPreviewCore({
             </div>
           ) : null}
           {activeTable ? (
-            <div className={styles.xlsxTableHost}>
+            <div className="flex-1 min-h-0 w-full overflow-auto overscroll-contain [scrollbar-gutter:stable] border border-border rounded-md bg-card">
               <table
-                className={styles.xlsxTable}
+                className="octop-xlsx-table"
                 style={{ minWidth: activeTable.scrollX }}
               >
                 <colgroup>
@@ -710,8 +710,8 @@ export default function DocumentPreviewCore({
                             key={col.key}
                             className={
                               col.isImageCol
-                                ? styles.xlsxImageTd
-                                : styles.xlsxTextTd
+                                ? "w-[168px]"
+                                : "whitespace-pre-wrap break-words [overflow-wrap:anywhere]"
                             }
                             title={col.isImageCol ? undefined : text}
                           >
@@ -729,18 +729,18 @@ export default function DocumentPreviewCore({
             </div>
           ) : null}
           {excelMedia.length > 0 ? (
-            <div className={styles.xlsxMediaGallery}>
-              <p className={styles.xlsxHint}>
+            <div className="flex-none flex flex-col gap-2 pt-2 pb-1">
+              <p className={XLSX_HINT_CLASS}>
                 {t("workspace.excelEmbeddedImages", "Embedded images")}
               </p>
               <Image.PreviewGroup>
-                <div className={styles.xlsxMediaRow}>
+                <div className="flex flex-wrap gap-2">
                   {excelMedia.map((item) => (
                     <Image
                       key={item.name}
                       src={item.dataUrl}
                       alt={item.name}
-                      className={styles.xlsxCellThumb}
+                      className="w-[120px] h-20 object-contain rounded border border-border bg-muted"
                     />
                   ))}
                 </div>
@@ -749,10 +749,7 @@ export default function DocumentPreviewCore({
           ) : null}
         </div>
         <div
-          className={cx(
-            styles.documentLoading,
-            !loading && styles.documentLoadingHidden,
-          )}
+          className={documentLoadingOverlayClass(loading)}
           aria-hidden={!loading}
         >
           <DocumentPreviewLoading
@@ -765,16 +762,17 @@ export default function DocumentPreviewCore({
   }
 
   return (
-    <div className={styles.documentPreview}>
+    <div className={DOCUMENT_PREVIEW_CLASS}>
       <div
-        className={kind === "word" ? styles.docxWrap : styles.pptxWrap}
+        className={
+          kind === "word"
+            ? "octop-docx-wrap"
+            : "flex-1 min-h-0 w-full overflow-auto p-4 bg-muted overscroll-contain"
+        }
         ref={containerRef}
       />
       <div
-        className={cx(
-          styles.documentLoading,
-          !loading && styles.documentLoadingHidden,
-        )}
+        className={documentLoadingOverlayClass(loading)}
         aria-hidden={!loading}
       >
         <DocumentPreviewLoading

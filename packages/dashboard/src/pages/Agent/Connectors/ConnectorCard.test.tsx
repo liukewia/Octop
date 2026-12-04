@@ -42,7 +42,7 @@ describe("<ConnectorCard />", () => {
 
     const title = screen.getByText(LONG_NAME);
     expect(title.getAttribute("title")).toBe(LONG_NAME);
-    expect(title.className).toMatch(/name/);
+    expect(title.className).toContain("truncate");
   });
 
   it("renders the OpenAlex catalog logo instead of the generic MCP fallback", () => {

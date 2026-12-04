@@ -2,13 +2,17 @@ import { useCallback, useRef, useState } from "react";
 import { Button, Spin, Tooltip } from "@/ui";
 import { Bot, Send, Square, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 import type { OctopAgent } from "../context/AgentContext";
 import AgentSelector from "./AgentSelector";
 import { useAgentThreadChat } from "../hooks/useAgentThreadChat";
 import MessageList from "../pages/Chat/components/MessageList";
 import chatStyles from "../pages/Chat/index.module.less";
-import styles from "./BrowserAiPanel.module.less";
+
+const PANEL_CLASS =
+  "box-border flex h-full min-h-0 min-w-0 flex-1 flex-col gap-2.5 overflow-hidden bg-transparent px-4 pt-3 pb-4";
+const CONTEXT_LABEL_CLASS = "whitespace-nowrap text-muted-foreground";
+const CONTEXT_VALUE_CLASS = "truncate font-mono text-foreground/80";
 
 export interface MobileAiPanelProps {
   activeAgent: OctopAgent | null;
@@ -29,13 +33,8 @@ export default function MobileAiPanel({
   deviceName,
   streamActive,
   onClose,
-  layout = "right",
 }: MobileAiPanelProps) {
   const { t } = useTranslation();
-  const panelClassName = cx(
-    styles.panel,
-    layout === "bottom" && styles.panelBottom,
-  );
   const [inputValue, setInputValue] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const imeComposingRef = useRef(false);
@@ -86,9 +85,9 @@ export default function MobileAiPanel({
 
   if (!activeAgent) {
     return (
-      <div className={panelClassName}>
-        <div className={styles.header}>
-          <div className={styles.headerTitle}>
+      <div className={PANEL_CLASS}>
+        <div>
+          <div>
             <Bot size={14} />
             <span>{t("remoteAndroid.ai.title", "AI 助手")}</span>
           </div>
@@ -101,18 +100,18 @@ export default function MobileAiPanel({
             />
           </Tooltip>
         </div>
-        <div className={styles.emptyState}>
-          <Bot size={30} color="var(--fn-text-quaternary, #9ca3af)" />
-          <div className={styles.emptyTitle}>
+        <div className="flex flex-1 flex-col items-center justify-center gap-2.5 px-4 py-6 text-center">
+          <Bot size={30} className="text-muted-foreground/70" />
+          <div className="text-sm font-semibold text-foreground">
             {t("remoteAndroid.ai.noAgentTitle", "请选择一个 Agent")}
           </div>
-          <div className={styles.emptyDesc}>
+          <div className="text-[13px] leading-[1.5] text-muted-foreground">
             {t(
               "remoteAndroid.ai.noAgentDesc",
               "远程手机右侧助手会复用当前 Agent 的对话能力。连接手机后，Agent 即可操作该设备。",
             )}
           </div>
-          <div className={styles.emptyAgentPicker}>
+          <div className="mt-3 flex justify-center">
             <AgentSelector variant="select" showLabel={false} />
           </div>
         </div>
@@ -123,13 +122,13 @@ export default function MobileAiPanel({
   const none = t("remoteAndroid.infoNone", "—");
 
   return (
-    <div className={panelClassName}>
-      <div className={styles.header}>
-        <div className={styles.headerTitle}>
+    <div className={PANEL_CLASS}>
+      <div>
+        <div>
           <Bot size={14} />
           <span>{t("remoteAndroid.ai.title", "AI 助手")}</span>
         </div>
-        <div className={styles.headerActions}>
+        <div>
           <Tooltip title={t("common.close", "关闭")}>
             <Button
               type="text"
@@ -141,31 +140,31 @@ export default function MobileAiPanel({
         </div>
       </div>
 
-      <div className={styles.contextSection}>
-        <div className={styles.expertSelectRow}>
-          <span className={styles.contextLabel}>
+      <div className="shrink-0 rounded-[10px] bg-muted/60 px-2.5 pt-[9px] pb-2.5">
+        <div className="mb-1.5 flex items-center gap-2 [&>div]:min-w-0 [&>div]:flex-1">
+          <span className={CONTEXT_LABEL_CLASS}>
             {t("remoteAndroid.ai.expert", "专家")}
           </span>
           <AgentSelector variant="select" showLabel={false} />
         </div>
-        <div className={styles.contextGrid}>
-          <span className={styles.contextLabel}>
+        <div className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-[11px]">
+          <span className={CONTEXT_LABEL_CLASS}>
             {t("remoteAndroid.ai.device", "设备")}
           </span>
           <span
-            className={styles.contextValue}
+            className={CONTEXT_VALUE_CLASS}
             title={deviceName || device || undefined}
           >
             {deviceName || device || none}
           </span>
-          <span className={styles.contextLabel}>
+          <span className={CONTEXT_LABEL_CLASS}>
             {t("remoteAndroid.ai.serial", "序列号")}
           </span>
-          <span className={styles.contextValue}>{device || none}</span>
-          <span className={styles.contextLabel}>
+          <span className={CONTEXT_VALUE_CLASS}>{device || none}</span>
+          <span className={CONTEXT_LABEL_CLASS}>
             {t("remoteAndroid.ai.session", "会话")}
           </span>
-          <span className={styles.contextValue}>
+          <span className={CONTEXT_VALUE_CLASS}>
             {streamActive
               ? t("remoteAndroid.ai.sessionActive", "已连接（Agent 可用）")
               : t("remoteAndroid.ai.sessionIdle", "未连接")}
@@ -173,13 +172,20 @@ export default function MobileAiPanel({
         </div>
       </div>
 
-      <div className={cx(styles.messages, chatStyles.messageListWrapper)}>
+      <div
+        className={cn(
+          "flex min-h-0 flex-1 flex-col overflow-hidden [&_.messageList]:pt-2 [&_.messageList]:pb-3 [&_.messageListInner]:max-w-full [&_.messageListInner]:min-w-0 [&_.messageListInner]:px-2",
+          chatStyles.messageListWrapper,
+        )}
+      >
         {booting ? (
-          <div className={styles.messagesLoading}>
+          <div className="flex flex-1 items-center justify-center p-4 text-xs text-muted-foreground">
             <Spin size="small" />
           </div>
         ) : bootError ? (
-          <div className={styles.messagesError}>{bootError}</div>
+          <div className="flex flex-1 items-center justify-center p-4 text-center text-xs text-destructive">
+            {bootError}
+          </div>
         ) : (
           <MessageList
             messages={messages}
@@ -189,11 +195,10 @@ export default function MobileAiPanel({
         )}
       </div>
 
-      <div className={styles.sendBar}>
-        <div className={styles.sendRow}>
+      <div>
+        <div>
           <textarea
             ref={textareaRef}
-            className={styles.sendTextarea}
             value={inputValue}
             onCompositionStart={() => {
               imeComposingRef.current = true;
@@ -212,7 +217,6 @@ export default function MobileAiPanel({
           />
           <button
             type="button"
-            className={styles.sendBtn}
             disabled={isStreaming ? booting : !inputValue.trim() || booting}
             onClick={isStreaming ? cancelStream : handleSend}
             title={

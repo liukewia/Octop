@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
 import { Button } from "@/ui";
+import { cn } from "@octop/ui";
 import { Wand2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 
 import {
   textAssistApi,
@@ -10,7 +10,6 @@ import {
 } from "../../api/modules/textAssist";
 import { apiErrorMessage } from "../../utils/apiError";
 import { message } from "@/utils/message";
-import styles from "./TextAssistBar.module.less";
 
 export type TextAssistBarProps = {
   kind: TextAssistKind;
@@ -67,14 +66,24 @@ export function TextAssistBar({
   }, [disabled, getName, getText, i18n.language, kind, loading, onApply, t]);
 
   return (
-    <div className={cx(styles.bar, compact && styles.compactBar, className)}>
+    <div
+      className={cn(
+        "flex items-center gap-3",
+        compact
+          ? "m-0 min-h-0 justify-end"
+          : "mt-0 mr-0 mb-3.5 ml-0 min-h-7 justify-between",
+        className,
+      )}
+    >
       {compact ? null : (
-        <span className={styles.hint}>{t("textAssist.hint")}</span>
+        <span className="min-w-0 flex-1 text-xs leading-[1.4] text-muted-foreground">
+          {t("textAssist.hint")}
+        </span>
       )}
       <Button
         type="link"
         size="small"
-        className={styles.button}
+        className="!h-[26px] shrink-0 !px-2 !text-xs"
         icon={<Wand2 size={14} />}
         loading={loading}
         disabled={disabled || loading}

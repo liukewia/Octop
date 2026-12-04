@@ -21,8 +21,12 @@ describe("DocumentPreviewCore pdf skeleton", () => {
     );
 
     // Two clean paper placeholders plus the top loading bar.
-    expect(container.querySelectorAll("[class*=skelPage]").length).toBe(2);
-    expect(container.querySelector("[class*=pdfLoadingBar]")).toBeTruthy();
+    expect(
+      container.querySelectorAll('[data-slot="pdf-skeleton-page"]').length,
+    ).toBe(2);
+    expect(
+      container.querySelector('[data-slot="pdf-loading-bar"]'),
+    ).toBeTruthy();
     // The real viewer (react-pdf Document) must not mount yet.
     expect(container.querySelector('[data-testid="pdf-document"]')).toBeNull();
     expect(container.querySelector('[aria-busy="true"]')).toBeTruthy();

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Alert, Button, Drawer, Form, Input, Modal, Space, Spin } from "@/ui";
+import { cn } from "@octop/ui";
 import {
   Fingerprint,
   KeyRound,
@@ -10,7 +11,6 @@ import {
 import { QRCodeSVG } from "qrcode.react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import { message } from "@/utils/message";
 import {
   authApi,
@@ -36,7 +36,24 @@ import {
   webauthnCreate,
   webauthnErrorMessage,
 } from "../utils/webauthn";
-import styles from "./AccountSecurityDrawer.module.less";
+
+const CARD_CLASS =
+  "flex flex-col gap-3 rounded-lg border border-border/60 bg-card px-4 py-3.5 shadow-xs";
+const CARD_LEAD_CLASS = "flex min-w-0 items-center gap-3";
+const CARD_IDENTITY_CLASS =
+  "flex min-w-0 flex-1 flex-row items-center justify-between gap-2.5";
+const CARD_TITLE_CLASS =
+  "m-0 min-w-0 text-sm leading-[1.35] font-semibold text-balance text-foreground";
+const CARD_DESC_CLASS =
+  "m-0 text-[13px] leading-[1.45] text-pretty text-foreground/80";
+const CARD_ACTIONS_CLASS =
+  "flex max-w-full flex-wrap items-center justify-end gap-2";
+const ICON_WRAP_CLASS =
+  "inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-muted text-foreground/80";
+const ICON_WRAP_ON_CLASS = "bg-success/10 text-success";
+const STATUS_PILL_CLASS =
+  "inline-flex h-[22px] max-w-full items-center rounded-full bg-muted px-2 text-xs leading-none font-medium whitespace-nowrap text-foreground/80";
+const STATUS_PILL_ON_CLASS = "bg-success/10 text-success";
 
 /** Official Microsoft Authenticator page, with iPhone and Android downloads. */
 const AUTHENTICATOR_APP_URL =
@@ -44,9 +61,14 @@ const AUTHENTICATOR_APP_URL =
 
 function AuthenticatorDownload({ label }: { label: string }) {
   return (
-    <p className={styles.downloadLine}>
+    <p className="mt-1.5 mb-0 text-xs leading-[1.45] break-all text-foreground/80">
       {label}
-      <a href={AUTHENTICATOR_APP_URL} target="_blank" rel="noopener noreferrer">
+      <a
+        href={AUTHENTICATOR_APP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-0.5 block text-primary underline underline-offset-2"
+      >
         {AUTHENTICATOR_APP_URL}
       </a>
     </p>
@@ -63,9 +85,11 @@ function UsageTips({
   extra?: ReactNode;
 }) {
   return (
-    <div className={styles.tips}>
-      <p className={styles.tipLabel}>{label}</p>
-      <ul className={styles.tipList}>
+    <div className="rounded-lg bg-muted/60 px-2.5 py-2">
+      <p className="mt-0 mb-1 text-xs leading-[1.4] font-semibold text-foreground">
+        {label}
+      </p>
+      <ul className="m-0 flex flex-col gap-0.5 pl-[1.15em] [&_li]:text-xs [&_li]:leading-[1.45] [&_li]:text-pretty [&_li]:text-foreground/80">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -77,7 +101,7 @@ function UsageTips({
 
 const PASSWORD_FIELD_ICON_PROPS = {
   size: 14 as const,
-  style: { color: "var(--fn-text-tertiary)" },
+  style: { color: "var(--muted-foreground)" },
 };
 
 function ChangePasswordCard() {
@@ -121,20 +145,20 @@ function ChangePasswordCard() {
   };
 
   return (
-    <section className={styles.card}>
-      <div className={styles.cardLead}>
-        <span className={styles.iconWrap} aria-hidden>
+    <section className={CARD_CLASS}>
+      <div className={CARD_LEAD_CLASS}>
+        <span className={ICON_WRAP_CLASS} aria-hidden>
           <Lock size={18} strokeWidth={1.75} />
         </span>
-        <h3 className={styles.cardTitle}>{t("account.changePassword")}</h3>
+        <h3 className={CARD_TITLE_CLASS}>{t("account.changePassword")}</h3>
       </div>
-      <p className={styles.cardDesc}>{t("account.changePasswordHint")}</p>
+      <p className={CARD_DESC_CLASS}>{t("account.changePasswordHint")}</p>
       <Form
         form={form}
         onFinish={onFinish}
         layout="vertical"
         requiredMark={false}
-        className={styles.passwordForm}
+        className="[&_.octop-form-item]:mb-3"
       >
         <Form.Item
           name="old_password"
@@ -195,7 +219,7 @@ function ChangePasswordCard() {
             prefix={<LockOpen {...PASSWORD_FIELD_ICON_PROPS} />}
           />
         </Form.Item>
-        <div className={styles.cardActions}>
+        <div className={CARD_ACTIONS_CLASS}>
           <Button type="primary" htmlType="submit" loading={changing}>
             {t("account.changePassword")}
           </Button>
@@ -415,9 +439,9 @@ export default function AccountSecurityDrawer({
   const passkeyCount = status?.passkeys?.length ?? 0;
 
   const body = (
-    <div className={styles.body}>
+    <div className="flex flex-col gap-3.5">
       {loading ? (
-        <div className={styles.loading}>
+        <div className="flex justify-center py-12">
           <Spin />
         </div>
       ) : (
@@ -431,9 +455,13 @@ export default function AccountSecurityDrawer({
             />
           ) : (
             <>
-              <div className={styles.introBlock}>
-                <p className={styles.intro}>{t("account.securityHint")}</p>
-                <p className={styles.note}>{t("account.securityCliNote")}</p>
+              <div className="flex flex-col gap-1 px-1 pt-0.5">
+                <p className="m-0 text-[13px] leading-[1.6] text-pretty text-foreground/80">
+                  {t("account.securityHint")}
+                </p>
+                <p className="m-0 text-xs leading-normal text-pretty text-muted-foreground">
+                  {t("account.securityCliNote")}
+                </p>
               </div>
               {(ssoLinked || ssoOnly) && (
                 <Alert
@@ -447,27 +475,27 @@ export default function AccountSecurityDrawer({
                 />
               )}
 
-              <div className={styles.stack}>
-                <section className={styles.card}>
-                  <div className={styles.cardTop}>
-                    <div className={styles.cardLead}>
+              <div className="flex flex-col gap-2.5">
+                <section className={CARD_CLASS}>
+                  <div className="flex flex-col gap-3">
+                    <div className={CARD_LEAD_CLASS}>
                       <span
-                        className={cx(
-                          styles.iconWrap,
-                          status?.totp_verified && styles.iconWrapOn,
+                        className={cn(
+                          ICON_WRAP_CLASS,
+                          status?.totp_verified && ICON_WRAP_ON_CLASS,
                         )}
                         aria-hidden
                       >
                         <ShieldCheck size={18} strokeWidth={1.75} />
                       </span>
-                      <div className={styles.cardIdentity}>
-                        <h3 className={styles.cardTitle}>
+                      <div className={CARD_IDENTITY_CLASS}>
+                        <h3 className={CARD_TITLE_CLASS}>
                           {t("account.securityTotp")}
                         </h3>
                         <span
-                          className={cx(
-                            styles.statusPill,
-                            status?.totp_verified && styles.statusPillOn,
+                          className={cn(
+                            STATUS_PILL_CLASS,
+                            status?.totp_verified && STATUS_PILL_ON_CLASS,
                           )}
                         >
                           {status?.totp_verified
@@ -477,8 +505,8 @@ export default function AccountSecurityDrawer({
                       </div>
                     </div>
                     {!totpUri ? (
-                      <div className={styles.cardSide}>
-                        <p className={styles.cardDesc}>
+                      <div className="flex min-w-0 flex-col items-stretch gap-3">
+                        <p className={CARD_DESC_CLASS}>
                           {t("account.securityTotpDesc")}
                         </p>
                         <UsageTips
@@ -494,7 +522,7 @@ export default function AccountSecurityDrawer({
                           }
                         />
                         {canEnroll ? (
-                          <div className={styles.cardActions}>
+                          <div className={CARD_ACTIONS_CLASS}>
                             {!status?.totp_verified ? (
                               <Button
                                 type="primary"
@@ -522,14 +550,14 @@ export default function AccountSecurityDrawer({
                     ) : null}
                   </div>
                   {totpUri ? (
-                    <div className={styles.enrollBox}>
-                      <p className={styles.cardDesc}>
+                    <div className="flex flex-col items-stretch gap-3 rounded-[10px] bg-muted/60 p-3">
+                      <p className={CARD_DESC_CLASS}>
                         {t("account.securityTotpScan")}
                       </p>
                       <AuthenticatorDownload
                         label={t("account.securityTotpDownload")}
                       />
-                      <div className={styles.qrWrap}>
+                      <div className="self-center rounded-xl bg-white p-2.5 shadow-[0_0_0_1px_rgba(0,0,0,0.06)]">
                         <QRCodeSVG value={totpUri} size={168} />
                       </div>
                       <Input
@@ -539,7 +567,7 @@ export default function AccountSecurityDrawer({
                         maxLength={8}
                         autoComplete="one-time-code"
                       />
-                      <div className={styles.cardActions}>
+                      <div className={CARD_ACTIONS_CLASS}>
                         <Button
                           onClick={() => {
                             setTotpUri(null);
@@ -562,27 +590,27 @@ export default function AccountSecurityDrawer({
                   ) : null}
                 </section>
 
-                <section className={styles.card}>
-                  <div className={styles.cardTop}>
-                    <div className={styles.cardLead}>
+                <section className={CARD_CLASS}>
+                  <div className="flex flex-col gap-3">
+                    <div className={CARD_LEAD_CLASS}>
                       <span
-                        className={cx(
-                          styles.iconWrap,
-                          passkeyCount > 0 && styles.iconWrapOn,
+                        className={cn(
+                          ICON_WRAP_CLASS,
+                          passkeyCount > 0 && ICON_WRAP_ON_CLASS,
                         )}
                         aria-hidden
                       >
                         <Fingerprint size={18} strokeWidth={1.75} />
                       </span>
-                      <div className={styles.cardIdentity}>
-                        <h3 className={styles.cardTitle}>
+                      <div className={CARD_IDENTITY_CLASS}>
+                        <h3 className={CARD_TITLE_CLASS}>
                           {t("account.securityPasskeys")}
                         </h3>
                         {passkeyCount > 0 ? (
                           <span
-                            className={cx(
-                              styles.statusPill,
-                              styles.statusPillOn,
+                            className={cn(
+                              STATUS_PILL_CLASS,
+                              STATUS_PILL_ON_CLASS,
                             )}
                           >
                             {t("account.securityPasskeyCount", {
@@ -592,8 +620,8 @@ export default function AccountSecurityDrawer({
                         ) : null}
                       </div>
                     </div>
-                    <div className={styles.cardSide}>
-                      <p className={styles.cardDesc}>
+                    <div className="flex min-w-0 flex-col items-stretch gap-3">
+                      <p className={CARD_DESC_CLASS}>
                         {t("account.securityPasskeyDesc")}
                       </p>
                       {passkeyReady ? (
@@ -606,7 +634,7 @@ export default function AccountSecurityDrawer({
                         />
                       ) : null}
                       {canEnroll && passkeyReady ? (
-                        <div className={styles.cardActions}>
+                        <div className={CARD_ACTIONS_CLASS}>
                           <Button
                             type="primary"
                             disabled={busy}
@@ -621,7 +649,7 @@ export default function AccountSecurityDrawer({
                     </div>
                   </div>
                   {!passkeyReady || passkeyCount > 0 ? (
-                    <div className={styles.cardExtra}>
+                    <div className="flex min-w-0 flex-col gap-2.5 border-t border-border/60 pt-3">
                       {!passkeyReady ? (
                         <Alert
                           type="info"
@@ -647,7 +675,7 @@ export default function AccountSecurityDrawer({
                                   <>
                                     {" "}
                                     <Link
-                                      className={styles.inlineLink}
+                                      className="whitespace-nowrap text-primary"
                                       to="/admin/advanced?tab=webauthn"
                                     >
                                       {t("account.securityPasskeyOpenSettings")}
@@ -660,18 +688,18 @@ export default function AccountSecurityDrawer({
                         />
                       ) : null}
                       {passkeyCount > 0 ? (
-                        <ul className={styles.passkeyList}>
+                        <ul className="m-0 flex list-none flex-col gap-2 p-0">
                           {(status?.passkeys ?? []).map((item) => (
                             <li
                               key={item.credential_id}
-                              className={styles.passkeyRow}
+                              className="flex items-center gap-2 rounded-[10px] bg-muted/60 py-2 pr-2 pl-3"
                             >
-                              <div className={styles.passkeyMeta}>
-                                <span className={styles.passkeyName}>
+                              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                                <span className="truncate text-[13px] leading-[1.35] font-semibold text-foreground">
                                   {item.name.trim() ||
                                     t("account.securityPasskeyDefaultName")}
                                 </span>
-                                <span className={styles.passkeySub}>
+                                <span className="text-xs leading-[1.4] text-muted-foreground">
                                   {formatPasskeyTime(item.last_used_at)}
                                 </span>
                               </div>
@@ -699,24 +727,24 @@ export default function AccountSecurityDrawer({
                   ) : null}
                 </section>
 
-                <section className={styles.card}>
-                  <div className={styles.cardTop}>
-                    <div className={styles.cardLead}>
+                <section className={CARD_CLASS}>
+                  <div className="flex flex-col gap-3">
+                    <div className={CARD_LEAD_CLASS}>
                       <span
-                        className={cx(
-                          styles.iconWrap,
-                          hasFactor && styles.iconWrapOn,
+                        className={cn(
+                          ICON_WRAP_CLASS,
+                          hasFactor && ICON_WRAP_ON_CLASS,
                         )}
                         aria-hidden
                       >
                         <KeyRound size={18} strokeWidth={1.75} />
                       </span>
-                      <div className={styles.cardIdentity}>
-                        <h3 className={styles.cardTitle}>
+                      <div className={CARD_IDENTITY_CLASS}>
+                        <h3 className={CARD_TITLE_CLASS}>
                           {t("account.securityRecovery")}
                         </h3>
                         {hasFactor ? (
-                          <span className={styles.statusPill}>
+                          <span className={STATUS_PILL_CLASS}>
                             {t("account.securityRecoveryCount", {
                               count: status?.recovery_remaining ?? 0,
                             })}
@@ -724,8 +752,8 @@ export default function AccountSecurityDrawer({
                         ) : null}
                       </div>
                     </div>
-                    <div className={styles.cardSide}>
-                      <p className={styles.cardDesc}>
+                    <div className="flex min-w-0 flex-col items-stretch gap-3">
+                      <p className={CARD_DESC_CLASS}>
                         {hasFactor
                           ? t("account.securityRecoveryDesc")
                           : t("account.securityRecoveryNeedFactor")}
@@ -738,7 +766,7 @@ export default function AccountSecurityDrawer({
                         ]}
                       />
                       {canEnroll && hasFactor ? (
-                        <div className={styles.cardActions}>
+                        <div className={CARD_ACTIONS_CLASS}>
                           <Button
                             disabled={busy}
                             onClick={() =>
@@ -769,7 +797,6 @@ export default function AccountSecurityDrawer({
         placement="right"
         width={isMobile ? "100%" : 520}
         destroyOnHidden
-        className={styles.drawer}
       >
         {body}
       </Drawer>
@@ -783,7 +810,9 @@ export default function AccountSecurityDrawer({
         onOk={() => reauthForm.submit()}
         destroyOnHidden
       >
-        <p className={styles.reauthHint}>{t("account.securityReauthHint")}</p>
+        <p className="mt-0 mb-3.5 text-[13px] leading-[1.55] text-foreground/80">
+          {t("account.securityReauthHint")}
+        </p>
         <Form
           form={reauthForm}
           layout="vertical"
@@ -861,12 +890,12 @@ export default function AccountSecurityDrawer({
         }
       >
         <Alert
-          className={styles.recoveryWarn}
+          className="mb-3"
           type="warning"
           showIcon
           message={t("account.securityRecoveryShowOnce")}
         />
-        <ul className={styles.recoveryList}>
+        <ul className="m-0 grid list-none grid-cols-2 gap-1.5 rounded-xl bg-muted p-1.5 max-[640px]:grid-cols-1 [&_li]:m-0 [&_li]:rounded-lg [&_li]:bg-card [&_li]:px-2.5 [&_li]:py-2 [&_li]:text-center [&_li]:font-mono [&_li]:text-[13px] [&_li]:leading-[1.4] [&_li]:tracking-[0.01em] [&_li]:break-all [&_li]:text-foreground">
           {(recoveryCodes ?? []).map((code, index) => (
             <li key={`${index}-${code}`}>{code}</li>
           ))}

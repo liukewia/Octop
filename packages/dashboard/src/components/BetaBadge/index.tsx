@@ -1,7 +1,6 @@
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "@/ui";
-import cx from "classnames";
-import styles from "./index.module.less";
 
 interface BetaBadgeProps {
   isMobile?: boolean;
@@ -16,7 +15,10 @@ export default function BetaBadge({ isMobile, tooltip }: BetaBadgeProps) {
   return (
     <Tooltip title={tip} mouseEnterDelay={0.35}>
       <span
-        className={cx(styles.betaBadge, isMobile && styles.betaBadgeMobile)}
+        className={cn(
+          "inline-flex shrink-0 items-center rounded-full border-0 bg-primary text-[10px] leading-none font-bold tracking-[0.04em] whitespace-nowrap text-primary-foreground uppercase shadow-[0_1px_4px_var(--fn-color-brand-shadow)]",
+          isMobile ? "px-[7px] py-[2px]" : "px-2 py-[3px]",
+        )}
         aria-label={tip}
       >
         {t("header.betaBadge")}

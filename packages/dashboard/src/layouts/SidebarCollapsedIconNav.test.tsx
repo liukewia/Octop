@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event";
 import type { TFunction } from "i18next";
 import { describe, expect, it, vi } from "vitest";
 import SidebarCollapsedIconNav from "./SidebarCollapsedIconNav";
-import styles from "./Sidebar.module.less";
 import type { NavItem } from "./sidebarNav";
 
 /**
@@ -73,20 +72,26 @@ describe("collapsed icon nav", () => {
           />
         </div>,
       );
-      const stack = container.querySelector(`.${styles.collapsedNav}`);
+      const stack = container.querySelector(
+        '[data-slot="sidebar-collapsed-nav"]',
+      );
       expect(stack).not.toBeNull();
       expect(stack?.parentElement).toHaveStyle({ width: `${railWidth}px` });
       for (const name of ["对话", "专家"]) {
         const button = screen.getByRole("button", { name });
-        expect(button.classList.contains(styles.collapsedNavBtn)).toBe(true);
+        expect(button).toHaveAttribute(
+          "data-slot",
+          "sidebar-collapsed-nav-btn",
+        );
         expect(button.parentElement).toBe(stack);
       }
-      expect(screen.getByRole("button", { name: "对话" }).className).toContain(
-        styles.collapsedNavBtnActive,
+      expect(screen.getByRole("button", { name: "对话" })).toHaveAttribute(
+        "data-active",
+        "true",
       );
-      expect(
-        screen.getByRole("button", { name: "专家" }).className,
-      ).not.toContain(styles.collapsedNavBtnActive);
+      expect(screen.getByRole("button", { name: "专家" })).not.toHaveAttribute(
+        "data-active",
+      );
     },
   );
 

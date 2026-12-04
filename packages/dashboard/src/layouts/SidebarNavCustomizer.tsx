@@ -29,7 +29,6 @@ import {
   type SidebarNavItemZone,
   type SidebarNavLayout,
 } from "./sidebarNavLayout";
-import styles from "./SidebarNavCustomizer.module.less";
 
 type DragPayload =
   | { type: "item"; key: string }
@@ -145,7 +144,7 @@ export default function SidebarNavCustomizer({
         </Button>
       }
       footer={
-        <div className={styles.footer}>
+        <div className="flex items-center justify-between gap-2">
           <Popconfirm
             title={t("nav.resetLayoutConfirm")}
             onConfirm={reset}
@@ -154,7 +153,7 @@ export default function SidebarNavCustomizer({
           >
             <Button type="text">{t("nav.resetLayout")}</Button>
           </Popconfirm>
-          <div className={styles.footerActions}>
+          <div className="flex gap-2">
             <Button onClick={onClose}>{t("common.cancel")}</Button>
             <Button type="primary" loading={saving} onClick={() => void save()}>
               {t("common.save")}
@@ -163,9 +162,13 @@ export default function SidebarNavCustomizer({
         </div>
       }
     >
-      <section className={styles.section}>
-        <div className={styles.sectionLabel}>{t("nav.ungrouped")}</div>
-        <p className={styles.hint}>{t("nav.ungroupedHint")}</p>
+      <section className="mb-4">
+        <div className="mb-1.5 text-xs font-semibold tracking-[0.04em] text-muted-foreground">
+          {t("nav.ungrouped")}
+        </div>
+        <p className="mt-0 mb-2 text-xs leading-[1.4] text-muted-foreground">
+          {t("nav.ungroupedHint")}
+        </p>
         <ItemList
           zone={{ kind: "ungrouped" }}
           keys={draft.ungrouped}
@@ -191,7 +194,7 @@ export default function SidebarNavCustomizer({
           return (
             <section
               key={group.id}
-              className={styles.group}
+              className="mb-2.5 rounded-md border border-border p-2"
               onDragOver={allowDrop}
               onDrop={(event) => {
                 event.preventDefault();
@@ -207,9 +210,9 @@ export default function SidebarNavCustomizer({
                 }
               }}
             >
-              <div className={styles.groupHead}>
+              <div className="mb-1.5 flex items-center gap-1.5">
                 <span
-                  className={styles.handle}
+                  className="inline-flex size-[22px] shrink-0 cursor-grab items-center justify-center text-muted-foreground"
                   draggable
                   title={t("nav.dragToReorder")}
                   onDragStart={(event) =>
@@ -219,7 +222,7 @@ export default function SidebarNavCustomizer({
                   <GripVertical size={14} />
                 </span>
                 <Input
-                  className={styles.groupName}
+                  className="min-w-0 flex-1"
                   size="small"
                   maxLength={40}
                   value={group.name ?? ""}
@@ -266,8 +269,10 @@ export default function SidebarNavCustomizer({
         })}
       </div>
 
-      <section className={styles.section}>
-        <div className={styles.sectionLabel}>{t("nav.hiddenItems")}</div>
+      <section className="mb-4">
+        <div className="mb-1.5 text-xs font-semibold tracking-[0.04em] text-muted-foreground">
+          {t("nav.hiddenItems")}
+        </div>
         <ItemList
           zone={{ kind: "hidden" }}
           keys={draft.hidden}
@@ -304,7 +309,7 @@ function ItemList({
 }) {
   return (
     <div
-      className={styles.list}
+      className="flex min-h-9 flex-col gap-1 rounded-md border border-dashed border-border p-1 pb-3.5"
       onDragOver={allowDrop}
       onDrop={(event) => {
         event.preventDefault();
@@ -312,7 +317,7 @@ function ItemList({
       }}
     >
       {keys.length === 0 ? (
-        <div className={styles.empty}>
+        <div className="p-2 text-center text-xs text-muted-foreground">
           {hidden ? t("nav.hiddenEmpty") : t("nav.dropHere")}
         </div>
       ) : null}
@@ -322,7 +327,7 @@ function ItemList({
         return (
           <div
             key={key}
-            className={styles.row}
+            className="flex min-h-9 items-center gap-2 rounded-md bg-sidebar px-1.5 py-1 hover:bg-sidebar-accent"
             onDragOver={allowDrop}
             onDrop={(event) => {
               event.preventDefault();
@@ -331,7 +336,7 @@ function ItemList({
             }}
           >
             <span
-              className={styles.handle}
+              className="inline-flex size-[22px] shrink-0 cursor-grab items-center justify-center text-muted-foreground"
               draggable
               title={t("nav.dragToReorder")}
               onDragStart={(event) => {
@@ -341,8 +346,12 @@ function ItemList({
             >
               <GripVertical size={14} />
             </span>
-            <span className={styles.itemIcon}>{item.icon}</span>
-            <span className={styles.itemLabel}>{t(item.labelKey)}</span>
+            <span className="inline-flex shrink-0 text-foreground/80">
+              {item.icon}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-[13px]">
+              {t(item.labelKey)}
+            </span>
             <Button
               type="text"
               size="small"

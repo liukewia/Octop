@@ -8,6 +8,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Button, ConfigProvider, Tooltip } from "@/ui";
+import { cn } from "@octop/ui";
 import {
   AppWindow,
   GripHorizontal,
@@ -16,8 +17,6 @@ import {
   X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
-import styles from "./AssistantFrame.module.less";
 
 export type AssistantPlacement = "right" | "bottom" | "float";
 
@@ -344,24 +343,56 @@ export default function AssistantFrame({
       {dirs.map((dir) => (
         <div
           key={dir}
-          className={floating ? styles.floatHandle : styles.dockHandle}
+          className={
+            floating
+              ? cn(
+                  "absolute z-[3] touch-none",
+                  dir === "n" && "top-0 right-4 left-4 h-2 cursor-ns-resize",
+                  dir === "s" && "right-4 bottom-0 left-4 h-2 cursor-ns-resize",
+                  dir === "w" && "top-4 bottom-4 left-0 w-2 cursor-ew-resize",
+                  dir === "e" && "top-4 right-0 bottom-4 w-2 cursor-ew-resize",
+                  dir === "nw" && "top-0 left-0 size-4 cursor-nwse-resize",
+                  dir === "ne" && "top-0 right-0 size-4 cursor-nesw-resize",
+                  dir === "sw" && "bottom-0 left-0 size-4 cursor-nesw-resize",
+                  dir === "se" && "right-0 bottom-0 size-4 cursor-nwse-resize",
+                )
+              : cn(
+                  "z-[3] touch-none after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-[2px] after:bg-border after:content-[''] hover:after:bg-primary",
+                  dir === "w" &&
+                    "relative w-1.5 flex-none cursor-ew-resize after:h-7 after:w-[3px]",
+                  dir === "n" &&
+                    "relative h-1.5 flex-none cursor-ns-resize after:h-[3px] after:w-7",
+                )
+          }
           data-dir={dir}
           onPointerDown={onResizePointerDown(dir)}
         />
       ))}
-      <div className={overlay ? styles.glass : styles.dockShell}>
+      <div
+        className={cn(
+          "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden",
+          overlay
+            ? "size-full rounded-[18px] border border-border/60 bg-card/93 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.4),0_12px_32px_-12px_rgba(0,0,0,0.22)] backdrop-blur-[20px] backdrop-saturate-[140%]"
+            : placement === "right"
+            ? "border-l border-border bg-background"
+            : "border-t border-border bg-background",
+        )}
+      >
         <div
-          className={styles.header}
+          className="flex flex-none flex-wrap items-center justify-between gap-2 border-b border-border/60 px-2.5 py-2 data-[float='1']:cursor-grab data-[float='1']:touch-none data-[float='1']:select-none data-[float='1']:active:cursor-grabbing"
           data-float={floating ? "1" : "0"}
           onPointerDown={onHeaderPointerDown}
         >
-          <span className={styles.title}>
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[13px] font-semibold">
             {floating ? (
-              <GripHorizontal size={14} className={styles.grip} />
+              <GripHorizontal
+                size={14}
+                className="flex-none text-muted-foreground/70"
+              />
             ) : null}
-            <span className={styles.titleText}>{title}</span>
+            <span className="truncate">{title}</span>
           </span>
-          <span className={styles.actions}>
+          <span className="flex max-w-full flex-[1_0_auto] flex-wrap items-center justify-end gap-0.5">
             {headerExtra}
             {placementLocked ? null : placements ? (
               placements.map((item) => (
@@ -370,7 +401,9 @@ export default function AssistantFrame({
                     size="small"
                     type="text"
                     className={
-                      placement === item ? styles.activeAction : undefined
+                      placement === item
+                        ? "bg-accent text-primary"
+                        : undefined
                     }
                     aria-pressed={placement === item}
                     icon={placementIcon(item)}
@@ -390,7 +423,9 @@ export default function AssistantFrame({
                   size="small"
                   type="text"
                   className={
-                    placement === "right" ? styles.activeAction : undefined
+                    placement === "right"
+                      ? "bg-accent text-primary"
+                      : undefined
                   }
                   aria-pressed={placement === "right"}
                   icon={<PanelRight size={14} />}
@@ -409,7 +444,12 @@ export default function AssistantFrame({
             />
           </span>
         </div>
-        <div className={`${styles.body} ${bodyClassName ?? ""}`}>
+        <div
+          className={cn(
+            "flex min-h-0 flex-1 flex-col overflow-hidden",
+            bodyClassName,
+          )}
+        >
           {children}
         </div>
       </div>
@@ -419,7 +459,7 @@ export default function AssistantFrame({
   const frame = floating ? (
     <div
       ref={frameRef}
-      className={styles.float}
+      className="fixed z-[1450] box-border flex"
       style={{ left: geo.x, top: geo.y, width: geo.w, height: geo.h }}
     >
       {shell}
@@ -428,7 +468,9 @@ export default function AssistantFrame({
     <div
       ref={frameRef}
       className={
-        placement === "right" ? styles.overlayRight : styles.overlayBottom
+        placement === "right"
+          ? "fixed top-[72px] right-3 bottom-3 z-[1450] box-border flex"
+          : "fixed right-3 bottom-3 left-3 z-[1450] box-border flex"
       }
       style={
         placement === "right" ? { width: geo.dockW } : { height: geo.dockH }
@@ -440,7 +482,9 @@ export default function AssistantFrame({
     <div
       ref={frameRef}
       className={
-        placement === "right" ? styles.inlineRight : styles.inlineBottom
+        placement === "right"
+          ? "relative flex h-full min-h-0 min-w-0 shrink-0 flex-row self-stretch"
+          : "relative flex min-h-0 min-w-0 shrink-0 flex-col"
       }
       style={
         placement === "right" ? { width: geo.dockW } : { height: geo.dockH }

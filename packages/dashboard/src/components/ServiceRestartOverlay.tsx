@@ -5,7 +5,6 @@ import { CheckCircle, AlertTriangle, Power } from "lucide-react";
 import { Button, Spin } from "@/ui";
 import { useTranslation } from "react-i18next";
 import type { RestartPhase } from "../hooks/useServiceRestart";
-import styles from "./ServiceRestartOverlay.module.less";
 
 const OVERLAY_Z_INDEX = 2_147_483_000;
 
@@ -90,17 +89,17 @@ export default function ServiceRestartOverlay({
       aria-busy={phase === "restarting"}
       aria-label={t("advancedSettings.update.restarting")}
     >
-      <div className={styles.panel} style={PANEL_STYLE}>
+      <div style={PANEL_STYLE}>
         {phase === "confirm" && (
           <>
-            <Power size={28} className={styles.confirmIcon} />
+            <Power size={28} className="text-primary" />
             <p style={TITLE_STYLE}>
               {t("advancedSettings.update.restartConfirmTitle")}
             </p>
             <p style={SUBTITLE_STYLE}>
               {t("advancedSettings.update.restartConfirmContent")}
             </p>
-            <div className={styles.actions}>
+            <div className="mt-1 flex gap-2">
               {onCancel && (
                 <Button onClick={onCancel}>
                   {t("advancedSettings.update.restartCancel")}
@@ -125,7 +124,7 @@ export default function ServiceRestartOverlay({
         )}
         {phase === "success" && (
           <>
-            <CheckCircle size={28} className={styles.successIcon} />
+            <CheckCircle size={28} className="text-[#22c55e]" />
             <p style={TITLE_STYLE}>
               {t("advancedSettings.update.restartSuccess")}
             </p>
@@ -136,11 +135,11 @@ export default function ServiceRestartOverlay({
         )}
         {phase === "timeout" && (
           <>
-            <AlertTriangle size={28} className={styles.warnIcon} />
+            <AlertTriangle size={28} className="text-[#f59e0b]" />
             <p style={TITLE_STYLE}>
               {t("advancedSettings.update.restartTimeout")}
             </p>
-            <div className={styles.actions}>
+            <div className="mt-1 flex gap-2">
               {onRetry && (
                 <Button type="primary" onClick={onRetry}>
                   {t("advancedSettings.update.restartServiceBtn")}

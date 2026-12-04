@@ -14,7 +14,7 @@ import {
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 import {
   AuthFileDownloadLink,
   isAuthDownloadHref,
@@ -25,7 +25,12 @@ import { loadMermaid } from "./mermaidLoader";
 import { HighlightedCode } from "./syntaxHighlight";
 import { useMathPlugins } from "./mathPlugins";
 import { stabilizeStreamingMarkdown } from "./stabilizeStreamingMarkdown";
-import styles from "./index.module.less";
+
+const CODE_BLOCK_WRAPPER_CLASS =
+  "octop-markdown-codeblock-wrapper my-[0.75em] rounded-lg overflow-hidden border border-border";
+const CODE_BLOCK_HEADER_CLASS =
+  "flex items-center justify-between py-1 px-3 bg-muted/70 border-b border-border text-xs";
+const CODE_BLOCK_LANG_CLASS = "text-muted-foreground font-mono lowercase";
 
 /* ---- Mermaid block component ---- */
 function MermaidBlock({ code }: { code: string }) {
@@ -94,7 +99,7 @@ function MermaidBlock({ code }: { code: string }) {
 
   if (error) {
     return (
-      <pre className={styles.codeBlock}>
+      <pre className="octop-markdown-codeblock">
         <code>{code}</code>
       </pre>
     );
@@ -107,7 +112,7 @@ function MermaidBlock({ code }: { code: string }) {
   return (
     <div
       ref={containerRef}
-      className={styles.mermaidBlock}
+      className="octop-markdown-mermaid"
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );
@@ -210,7 +215,7 @@ function ShellRunButton({
   return (
     <button
       type="button"
-      className={styles.codeRunBtn}
+      className="inline-flex items-center border-0 bg-transparent text-primary cursor-pointer text-[11px] py-0.5 px-1.5 rounded whitespace-nowrap hover:enabled:bg-muted disabled:text-muted-foreground/60 disabled:cursor-not-allowed"
       onClick={() => onRun(code)}
       disabled={disabled}
       title={disabled ? disabledTitle : label}
@@ -232,7 +237,12 @@ function CodeCopyButton({ code }: { code: string }) {
   };
 
   return (
-    <button className={styles.codeCopyBtn} onClick={handleCopy} title="Copy">
+    <button
+      type="button"
+      className="inline-flex items-center justify-center border-0 bg-transparent text-muted-foreground cursor-pointer text-[14px] py-0.5 px-1.5 rounded transition-colors duration-150 hover:bg-muted hover:text-foreground"
+      onClick={handleCopy}
+      title="Copy"
+    >
       {copied ? "✓" : "⎘"}
     </button>
   );
@@ -289,9 +299,9 @@ const Markdown = memo(function Markdown({
 
   return (
     <div
-      className={cx(
-        styles.markdownBody,
-        isStreaming && styles.markdownStreaming,
+      className={cn(
+        "octop-markdown",
+        isStreaming && "octop-markdown-streaming",
         className,
       )}
       style={style}
@@ -313,9 +323,9 @@ const Markdown = memo(function Markdown({
             if (match && match[1] === "mermaid") {
               if (isStreaming) {
                 return (
-                  <div className={styles.codeBlockWrapper}>
-                    <div className={styles.codeBlockHeader}>
-                      <span className={styles.codeBlockLang}>mermaid</span>
+                  <div className={CODE_BLOCK_WRAPPER_CLASS}>
+                    <div className={CODE_BLOCK_HEADER_CLASS}>
+                      <span className={CODE_BLOCK_LANG_CLASS}>mermaid</span>
                       <CodeCopyButton code={codeString} />
                     </div>
                     <HighlightedCode
@@ -334,10 +344,10 @@ const Markdown = memo(function Markdown({
             if (match) {
               const shellLang = isShellLanguage(match[1]);
               return (
-                <div className={styles.codeBlockWrapper}>
-                  <div className={styles.codeBlockHeader}>
-                    <span className={styles.codeBlockLang}>{match[1]}</span>
-                    <div className={styles.codeBlockActions}>
+                <div className={CODE_BLOCK_WRAPPER_CLASS}>
+                  <div className={CODE_BLOCK_HEADER_CLASS}>
+                    <span className={CODE_BLOCK_LANG_CLASS}>{match[1]}</span>
+                    <div className="inline-flex items-center gap-1">
                       {shellLang && (
                         <ShellRunButton
                           code={codeString}
@@ -367,9 +377,9 @@ const Markdown = memo(function Markdown({
               codeString.includes("\n")
             ) {
               return (
-                <div className={styles.codeBlockWrapper}>
-                  <div className={styles.codeBlockHeader}>
-                    <span className={styles.codeBlockLang}>text</span>
+                <div className={CODE_BLOCK_WRAPPER_CLASS}>
+                  <div className={CODE_BLOCK_HEADER_CLASS}>
+                    <span className={CODE_BLOCK_LANG_CLASS}>text</span>
                     <CodeCopyButton code={codeString} />
                   </div>
                   <HighlightedCode
@@ -384,7 +394,10 @@ const Markdown = memo(function Markdown({
 
             // Inline code
             return (
-              <code className={styles.inlineCode} {...props}>
+              <code
+                className="py-0.5 px-1.5 rounded bg-muted font-mono text-[0.9em] text-muted-foreground whitespace-pre-wrap break-words"
+                {...props}
+              >
                 {children}
               </code>
             );
@@ -398,7 +411,7 @@ const Markdown = memo(function Markdown({
             children?: ReactNode;
           } & TableHTMLAttributes<HTMLTableElement>) {
             return (
-              <div className={styles.tableWrapper}>
+              <div className="octop-markdown-table-wrap">
                 <table {...props}>{children}</table>
               </div>
             );

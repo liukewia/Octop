@@ -6,7 +6,6 @@ import { CheckCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CatalogTypeCard } from "../../../components/CatalogTypeCard";
 import { storageKindGroup, type StorageTypeDef } from "./useStorageBackends";
-import cardStyles from "../../../components/CatalogTypeCard/catalogTypeCard.module.less";
 import styles from "./storage.module.less";
 
 interface StorageTypeCardProps {
@@ -47,7 +46,7 @@ export const StorageTypeCard = memo(function StorageTypeCard({
       onClick={() => onClick(typeDef)}
       configuredBadge={
         isConfigured ? (
-          <div className={cardStyles.configuredBadge}>
+          <div className="absolute top-3 right-3 flex items-center gap-[3px] text-xs font-medium text-success">
             <CheckCircle size={15} />
             <span>{t("storage.configuredBadge")}</span>
           </div>

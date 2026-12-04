@@ -226,16 +226,16 @@ export const Typography = {
 const tagPresets: Record<string, string> = {
   default: "border-transparent bg-secondary text-secondary-foreground",
   success:
-    "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
+    "border-transparent bg-success/8 text-success-foreground dark:bg-success/16",
   processing:
-    "border-sky-500/20 bg-sky-500/10 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300",
+    "border-transparent bg-info/8 text-info-foreground dark:bg-info/16",
   error:
-    "border-destructive/20 bg-destructive/10 text-destructive dark:border-destructive/30 dark:bg-destructive/15",
+    "border-transparent bg-destructive/8 text-destructive-foreground dark:bg-destructive/16",
   warning:
-    "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300",
+    "border-transparent bg-warning/8 text-warning-foreground dark:bg-warning/16",
   magenta:
     "border-pink-500/20 bg-pink-500/10 text-pink-700 dark:border-pink-500/30 dark:bg-pink-500/15 dark:text-pink-300",
-  red: "border-destructive/20 bg-destructive/10 text-destructive dark:border-destructive/30 dark:bg-destructive/15",
+  red: "border-transparent bg-destructive/8 text-destructive-foreground dark:bg-destructive/16",
   volcano:
     "border-orange-500/20 bg-orange-500/10 text-orange-700 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300",
   orange:

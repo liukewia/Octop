@@ -1,7 +1,6 @@
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import { useAuthImageSrc } from "../hooks/useAuthImageSrc";
-import styles from "./AuthImage.module.less";
 
 interface AuthImageProps {
   url: string;
@@ -19,13 +18,24 @@ export default function AuthImage({
   const { src, loadState } = useAuthImageSrc(url, alt);
 
   if (loadState === "loading") {
-    return <div className={cx(styles.placeholder, className)} aria-hidden />;
+    return (
+      <div
+        className={cn(
+          "flex items-center justify-center bg-foreground/8 text-[11px] text-muted-foreground",
+          className,
+        )}
+        aria-hidden
+      />
+    );
   }
 
   if (loadState === "error" || !src) {
     return (
       <div
-        className={cx(styles.placeholder, styles.error, className)}
+        className={cn(
+          "flex items-center justify-center bg-destructive/12 text-[11px] text-muted-foreground",
+          className,
+        )}
         role="img"
         aria-label={alt || t("chat.imageLoadFailed")}
       />

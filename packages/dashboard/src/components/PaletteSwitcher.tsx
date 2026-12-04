@@ -1,10 +1,23 @@
 import { ColorPicker, Tooltip } from "@/ui";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
 import type { AggregationColor } from "@/ui";
-import cx from "classnames";
 import { useTheme } from "../context/ThemeContext";
 import { PALETTE_SWATCH, VALID_PALETTES } from "../styles/themePalettes";
-import styles from "./PaletteSwitcher.module.less";
+
+export const paletteOptionClass = (active: boolean) =>
+  cn(
+    "group flex size-[42px] cursor-pointer items-center justify-center rounded-full border-0 p-0 transition-[background-color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    active
+      ? "bg-primary/10 dark:bg-primary/15"
+      : "bg-transparent hover:bg-accent",
+  );
+
+export const paletteSwatchClass = (active: boolean) =>
+  cn(
+    "size-[22px] shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.08)] transition-[transform,box-shadow] duration-150 group-hover:scale-[1.08]",
+    active && "shadow-[0_0_0_2px_var(--card),0_0_0_4px_var(--foreground)]",
+  );
 
 /**
  * Curated 8-swatch brand palette picker plus a custom color swatch.
@@ -19,7 +32,7 @@ export default function PaletteSwitcher() {
 
   return (
     <div
-      className={styles.picker}
+      className="inline-flex flex-wrap items-center gap-1"
       role="group"
       aria-label={t("account.palette")}
     >
@@ -30,13 +43,13 @@ export default function PaletteSwitcher() {
           <Tooltip key={key} title={label} mouseEnterDelay={0.35}>
             <button
               type="button"
-              className={cx(styles.option, active && styles.active)}
+              className={paletteOptionClass(active)}
               aria-label={label}
               aria-pressed={active}
               onClick={() => setPalette(key)}
             >
               <span
-                className={styles.swatch}
+                className={paletteSwatchClass(active)}
                 style={{ backgroundColor: PALETTE_SWATCH[key] }}
                 aria-hidden
               />
@@ -46,7 +59,8 @@ export default function PaletteSwitcher() {
       })}
       <Tooltip title={t("header.palette.custom")} mouseEnterDelay={0.35}>
         <span
-          className={cx(styles.option, isCustom && styles.active)}
+          className={paletteOptionClass(isCustom)}
+          data-active={isCustom ? "true" : undefined}
           aria-label={t("header.palette.custom")}
           aria-pressed={isCustom}
           role="button"
@@ -59,7 +73,10 @@ export default function PaletteSwitcher() {
             disabledAlpha
           >
             <span
-              className={cx(styles.swatch, styles.customSwatch)}
+              className={cn(
+                paletteSwatchClass(isCustom),
+                "octop-custom-swatch",
+              )}
               style={isCustom ? { backgroundColor: customColor } : undefined}
               aria-hidden
             />

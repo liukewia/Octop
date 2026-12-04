@@ -1,10 +1,10 @@
 import { Dropdown, Select, Spin } from "@/ui";
 import type { DefaultOptionType } from "@/ui";
 import type { MenuProps } from "@/ui";
+import { cn } from "@octop/ui";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronDown } from "lucide-react";
-import cx from "classnames";
 import { useAgent, type OctopAgent } from "../context/AgentContext";
 import { ownedSoloExperts, ownedTeamAgents } from "../utils/sharedExpert";
 import {
@@ -22,7 +22,15 @@ import {
 } from "../pages/Experts/components/ManagedAvatarMark";
 import { incomingShareProps, SharedAvatarMark } from "./SharedResourceBadge";
 import RemoteExpertHint from "../pages/Chat/components/RemoteExpertHint";
-import styles from "./AgentSelector.module.less";
+
+const STATE_DOT_CLASS =
+  "size-[5px] shrink-0 rounded-full bg-muted-foreground/70 data-[state=running]:bg-[#22c55e] data-[state=stopped]:bg-[#eab308] data-[state=created]:bg-[#eab308] data-[state=stopping]:bg-[#eab308] data-[state=starting]:bg-[#eab308] data-[state=failed]:bg-[#ef4444] data-[state=error]:bg-[#ef4444]";
+
+const CHIP_ICON_CLASS =
+  "inline-flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-full leading-none text-[var(--chip-accent,#2563eb)] [&_img]:block [&_svg]:block";
+
+const OPTION_ICON_CLASS =
+  "inline-flex size-3.5 shrink-0 items-center justify-center overflow-hidden rounded-full leading-none [&_img]:block [&_svg]:block";
 
 interface AgentSelectorProps {
   style?: React.CSSProperties;
@@ -128,18 +136,21 @@ function AgentChip({
       tabIndex={measure ? -1 : undefined}
       data-chip-id={measure ? agent.agent_id : undefined}
       data-group-key={measure ? groupKey : undefined}
-      className={cx(
-        active ? styles.chipActive : styles.chip,
-        disconnected && styles.chipDisconnected,
+      className={cn(
+        "inline-flex h-7 max-w-[228px] cursor-pointer items-center gap-[5px] rounded-full border py-[3px] pr-2.5 pl-1.5 text-xs leading-none font-medium transition-[border-color,background-color,color] duration-150",
+        active
+          ? "border-[color-mix(in_srgb,var(--chip-accent,var(--primary))_45%,transparent)] bg-[color-mix(in_srgb,var(--chip-accent,var(--primary))_12%,var(--background))] text-foreground"
+          : "border-border bg-secondary text-secondary-foreground hover:border-[color-mix(in_srgb,var(--foreground)_20%,var(--border))] hover:bg-accent hover:text-accent-foreground",
+        disconnected && "opacity-65",
       )}
       style={{ "--chip-accent": accent } as React.CSSProperties}
       onClick={() => onSelect(agent.agent_id)}
       title={title}
     >
-      <AgentIcon agent={agent} size={16} className={styles.chipIcon} />
-      <span className={styles.chipName}>{agent.name}</span>
+      <AgentIcon agent={agent} size={16} className={CHIP_ICON_CLASS} />
+      <span className="truncate leading-none">{agent.name}</span>
       <span
-        className={styles.stateDot}
+        className={STATE_DOT_CLASS}
         data-state={disconnected ? "failed" : agent.state}
       />
     </button>
@@ -150,20 +161,22 @@ function moreItemLabel(agent: OctopAgent, disconnectedLabel: string) {
   const accent = agentAccent(agent);
   const disconnected = Boolean(agent.bridge_disconnected);
   return (
-    <span className={styles.optionRow}>
+    <span className="inline-flex min-w-0 items-center gap-1.5 leading-none">
       <AgentIcon
         agent={agent}
         size={14}
-        className={styles.optionIcon}
+        className={OPTION_ICON_CLASS}
         style={{ color: accent }}
       />
-      <span className={styles.chipName}>{agent.name}</span>
+      <span className="truncate leading-none">{agent.name}</span>
       {disconnected ? (
-        <span className={styles.optionDesc}>{disconnectedLabel}</span>
+        <span className="truncate text-[11px] text-muted-foreground">
+          {disconnectedLabel}
+        </span>
       ) : null}
       <RemoteExpertHint agent={agent} compact />
       <span
-        className={styles.stateDot}
+        className={STATE_DOT_CLASS}
         data-state={disconnected ? "failed" : agent.state}
       />
     </span>
@@ -289,7 +302,10 @@ export default function AgentSelector({
 
   if (loading) {
     return (
-      <div className={cx(styles.wrap, className)} style={style}>
+      <div
+        className={cn("flex w-full min-w-0 flex-col items-stretch gap-2", className)}
+        style={style}
+      >
         <Spin size="small" />
       </div>
     );
@@ -368,10 +384,10 @@ export default function AgentSelector({
   ) => {
     const groupKey = `${group.key}-${group.label}`;
     return (
-      <div key={groupKey} className={styles.group}>
+      <div key={groupKey} className="flex shrink-0 flex-nowrap items-center gap-1.5">
         {showGroupLabels ? (
           <span
-            className={styles.groupLabel}
+            className="shrink-0 text-[11px] leading-none font-medium tracking-[0.02em] whitespace-nowrap text-muted-foreground"
             data-group-label={measure ? "" : undefined}
             data-group-key={measure ? groupKey : undefined}
           >
@@ -394,20 +410,32 @@ export default function AgentSelector({
   };
 
   return (
-    <div className={cx(styles.wrap, className)} style={style}>
-      <div className={styles.row}>
+    <div
+      className={cn("flex w-full min-w-0 flex-col items-stretch gap-2", className)}
+      style={style}
+    >
+      <div className="flex min-w-0 items-center gap-3">
         {showLabel && !showGroupLabels ? (
-          <span className={styles.label}>{heading}</span>
+          <span className="shrink-0 text-xs leading-none font-medium tracking-[0.02em] text-muted-foreground">
+            {heading}
+          </span>
         ) : null}
 
         {useBar ? (
           selectable.length > 0 ? (
-            <div className={styles.bar} ref={barRef}>
-              <div className={styles.measure} ref={measureRef} aria-hidden>
+            <div
+              className="relative flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-hidden"
+              ref={barRef}
+            >
+              <div
+                className="pointer-events-none invisible absolute top-0 left-0 flex flex-nowrap items-center gap-x-3.5 gap-y-1.5"
+                ref={measureRef}
+                aria-hidden
+              >
                 {labeledGroups.map((group) => renderGroup(group, true))}
                 <button
                   type="button"
-                  className={styles.moreBtn}
+                  className="inline-flex h-[26px] shrink-0 cursor-pointer items-center gap-0.5 border-0 bg-transparent px-1 text-xs leading-none text-muted-foreground hover:text-foreground/80"
                   data-more-sizer=""
                   tabIndex={-1}
                 >
@@ -415,19 +443,25 @@ export default function AgentSelector({
                   <ChevronDown size={12} aria-hidden />
                 </button>
               </div>
-              <div data-testid="agent-selector-chips" className={styles.track}>
+              <div
+                data-testid="agent-selector-chips"
+                className="flex min-w-0 flex-nowrap items-center gap-x-3.5 gap-y-1.5"
+              >
                 {visibleGroups.map((group) => renderGroup(group, false))}
               </div>
               {showMore ? (
                 <Dropdown
                   trigger={["click"]}
                   menu={{
-                    className: styles.moreMenu,
+                    className: "max-h-[360px] overflow-y-auto",
                     items: moreItems,
                     onClick: ({ key }) => commit(key),
                   }}
                 >
-                  <button type="button" className={styles.moreBtn}>
+                  <button
+                    type="button"
+                    className="inline-flex h-[26px] shrink-0 cursor-pointer items-center gap-0.5 border-0 bg-transparent px-1 text-xs leading-none text-muted-foreground hover:text-foreground/80"
+                  >
                     {moreLabel}
                     <ChevronDown size={12} aria-hidden />
                   </button>
@@ -437,7 +471,7 @@ export default function AgentSelector({
           ) : null
         ) : (
           <Select
-            className={styles.select}
+            className="w-full min-w-[160px] max-w-[280px]"
             value={
               currentId &&
               selectable.some((agent) => agent.agent_id === currentId)
@@ -456,28 +490,30 @@ export default function AgentSelector({
               const accent = agentAccent(agent);
               const disconnected = Boolean(agent.bridge_disconnected);
               return (
-                <div className={styles.optionRowMulti}>
+                <div className="flex min-w-0 items-center gap-1.5">
                   <AgentIcon
                     agent={agent}
                     size={14}
-                    className={styles.optionIcon}
+                    className={OPTION_ICON_CLASS}
                     style={{ color: accent }}
                   />
-                  <div className={styles.optionMeta}>
-                    <div className={styles.optionName}>{agent.name}</div>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-xs font-medium text-foreground">
+                      {agent.name}
+                    </div>
                     {disconnected ? (
-                      <div className={styles.optionDesc}>
+                      <div className="truncate text-[11px] text-muted-foreground">
                         {disconnectedLabel}
                       </div>
                     ) : agent.description ? (
-                      <div className={styles.optionDesc}>
+                      <div className="truncate text-[11px] text-muted-foreground">
                         {agent.description}
                       </div>
                     ) : null}
                   </div>
                   <RemoteExpertHint agent={agent} compact />
                   <span
-                    className={styles.stateDot}
+                    className={STATE_DOT_CLASS}
                     data-state={disconnected ? "failed" : agent.state}
                   />
                 </div>
@@ -486,7 +522,11 @@ export default function AgentSelector({
           />
         )}
       </div>
-      {hint ? <span className={styles.hint}>{hint}</span> : null}
+      {hint ? (
+        <span className="text-xs leading-[1.3] text-muted-foreground">
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -497,14 +537,14 @@ function selectOption(agent: OctopAgent, disconnectedLabel: string) {
   return {
     value: agent.agent_id,
     label: (
-      <span className={styles.optionRow}>
+      <span className="inline-flex min-w-0 items-center gap-1.5 leading-none">
         <AgentIcon
           agent={agent}
           size={14}
-          className={styles.optionIcon}
+          className={OPTION_ICON_CLASS}
           style={{ color: accent }}
         />
-        <span className={styles.chipName}>{agent.name}</span>
+        <span className="truncate leading-none">{agent.name}</span>
         <RemoteExpertHint agent={agent} compact />
       </span>
     ),

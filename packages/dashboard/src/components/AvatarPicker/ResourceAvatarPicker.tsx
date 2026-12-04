@@ -1,11 +1,10 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/ui";
+import { cn } from "@octop/ui";
 import { ImagePlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import { message } from "@/utils/message";
 
-import styles from "./AvatarPicker.module.less";
 import { ResourceAvatar } from "./ResourceAvatar";
 import type { AvatarPreset, AvatarPresetCatalog } from "./types";
 import { pickImageFile, validateAvatarFile } from "./validate";
@@ -72,8 +71,8 @@ export function ResourceAvatarPicker({
   };
 
   return (
-    <div className={styles.picker}>
-      <div className={styles.pickerHead}>
+    <div className="mb-0 flex flex-col gap-3 rounded-[14px] border border-border bg-background p-3">
+      <div className="flex items-center gap-3">
         {renderPreview ? (
           renderPreview({
             displayUrl,
@@ -89,7 +88,7 @@ export function ResourceAvatarPicker({
           />
         )}
         {(allowUpload && onPick) || (compact && presetAvailable) ? (
-          <div className={styles.actions}>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             {compact && presetAvailable && (
               <Button
                 size="small"
@@ -146,7 +145,9 @@ export function ResourceAvatarPicker({
               </Button>
             ) : null}
             {!compact && (
-              <span className={styles.hint}>{t("experts.avatarHint")}</span>
+              <span className="text-xs text-muted-foreground">
+                {t("experts.avatarHint")}
+              </span>
             )}
           </div>
         ) : null}
@@ -154,13 +155,13 @@ export function ResourceAvatarPicker({
       {presets.length > 0 && onSelectPreset ? (
         <>
           {!compact && (
-            <div className={styles.presetLabel}>
+            <div className="text-xs text-muted-foreground">
               {t("adminUsers.avatarSamples")}
             </div>
           )}
           <div
             id={presetGridId}
-            className={styles.presetGrid}
+            className="flex flex-wrap gap-2"
             style={compact && !presetsOpen ? { display: "none" } : undefined}
           >
             {presets.map((preset, index) => {
@@ -183,11 +184,16 @@ export function ResourceAvatarPicker({
                 <button
                   key={preset.id}
                   type="button"
-                  className={cx(
-                    styles.preset,
-                    plain && styles.presetPlain,
-                    portrait && styles.presetPortrait,
-                    selected && styles.presetActive,
+                  className={cn(
+                    "inline-flex cursor-pointer items-center justify-center border-2 border-transparent bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-50 [&_img]:block [&_img]:size-full [&_img]:rounded-lg [&_img]:object-cover",
+                    plain
+                      ? "size-11 overflow-hidden rounded-xl text-foreground/80 [&_svg]:size-[22px]"
+                      : "size-9 rounded-[10px] [&_svg]:size-[18px]",
+                    portrait && "overflow-hidden",
+                    selected &&
+                      (plain
+                        ? "border-primary text-primary shadow-[0_0_0_2px_color-mix(in_srgb,var(--primary)_24%,transparent)]"
+                        : "border-primary shadow-[0_0_0_2px_color-mix(in_srgb,var(--primary)_24%,transparent)]"),
                   )}
                   style={
                     plain || portrait

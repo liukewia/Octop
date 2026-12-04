@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 import type { CSSProperties } from "react";
 import { stripFrontmatter } from "../../utils/markdown";
 import { copyText } from "../../utils/copyText";
-import styles from "./index.module.less";
 
 interface MarkdownCopyProps {
   content: string;
@@ -116,7 +115,7 @@ export function MarkdownCopy({
       padding: 16,
       height: "100%",
       overflow: "auto",
-      backgroundColor: "var(--fn-bg-primary)",
+      backgroundColor: "var(--background)",
       borderRadius: 6,
       ...markdownViewerProps.style,
     },
@@ -130,13 +129,15 @@ export function MarkdownCopy({
   };
 
   return (
-    <div className={styles.markdownCopy}>
+    <div className="flex flex-col h-full">
       {showControls && (
-        <div className={styles.controls}>
+        <div className="flex justify-between items-center mb-2 text-xs font-semibold h-5">
           <div>{t("common.content")}</div>
-          <div className={styles.controlGroup}>
-            <div className={styles.previewToggle}>
-              <span className={styles.previewLabel}>{t("common.preview")}</span>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground whitespace-nowrap">
+                {t("common.preview")}
+              </span>
               <Switch
                 checked={localShowMarkdown}
                 onChange={handleShowMarkdownChange}
@@ -154,16 +155,16 @@ export function MarkdownCopy({
       )}
 
       {localShowMarkdown ? (
-        <div className={styles.markdownViewer}>
+        <div className="flex-1 min-h-[300px] max-h-[300px] overflow-auto border border-input rounded-md bg-background">
           <Markdown content={markdownContent} {...defaultMarkdownViewerProps} />
         </div>
       ) : (
-        <div className={styles.textareaContainer}>
+        <div className="flex-1 flex flex-col">
           <Input.TextArea
             value={editable ? editContent : content}
             onChange={handleContentChange}
             {...defaultTextareaProps}
-            className={styles.textarea}
+            className="flex-1 font-mono text-[13px] resize-none min-h-[300px] max-h-[300px] p-3 border border-input rounded-md bg-background text-foreground transition-[border-color] duration-150 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
             readOnly={!editable || textareaProps.disabled}
           />
         </div>

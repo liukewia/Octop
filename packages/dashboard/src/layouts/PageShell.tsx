@@ -30,7 +30,6 @@ import {
   titleRowEndPadding,
   DESKTOP_NO_DRAG_CLASS,
 } from "../utils/desktopChrome";
-import styles from "./PageShell.module.less";
 
 /** One option for URL-synced path tabs (Workbench / Personalization). */
 export interface PathTabOption {
@@ -89,7 +88,7 @@ function PathTabsSegmented({
     <Tabs
       value={pathTabs.value}
       onValueChange={(val) => pathTabs.onChange(val)}
-      className={isMobile ? styles.pathTabsMobileSegmented : undefined}
+      className={isMobile ? "w-full" : undefined}
     >
       <TabsList className={isMobile ? "w-full" : undefined}>
         {pathTabs.options.map((opt) => (
@@ -97,7 +96,7 @@ function PathTabsSegmented({
             {isMobile ? (
               opt.label
             ) : (
-              <span className={styles.pathTabLabel}>
+              <span className="inline-flex items-center gap-1.5">
                 {opt.icon}
                 {opt.label}
               </span>
@@ -227,7 +226,7 @@ function PageShell({
     >
       {/* sidebar-01 site header */}
       <header
-        className={styles.siteHeader}
+        className="flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-background py-2"
         style={{
           paddingLeft: isMobile ? outerPad : 16,
           paddingRight: titleRowEndPadding(isMobile ? outerPad : 16),
@@ -246,7 +245,11 @@ function PageShell({
             ) : (
               <PageShellBreadcrumbInner title={title} />
             )}
-            {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
+            {subtitle ? (
+              <p className="mt-px mb-0 block text-xs leading-[1.4] text-muted-foreground">
+                {subtitle}
+              </p>
+            ) : null}
           </div>
         </div>
         {titleActions && (
@@ -265,7 +268,7 @@ function PageShell({
 
       {agentScoped && (
         <div
-          className={styles.agentBar}
+          className="mb-0 min-w-0 shrink-0 rounded-lg border border-border bg-muted/40 px-3 py-2 shadow-none max-md:px-2.5"
           style={{
             margin: isMobile ? "12px 14px 0" : "14px 24px 0",
           }}
@@ -294,7 +297,7 @@ function PageShell({
         }}
       >
         {isMobile && pathTabs && (
-          <div className={styles.pathTabsMobile}>
+          <div className="-mt-1 mb-3 shrink-0">
             <PathTabsSegmented pathTabs={pathTabs} isMobile />
           </div>
         )}
@@ -319,7 +322,7 @@ function PageShellFillTabs({ children, titleGap, ...shell }: TabbedShellProps) {
   const isMobile = useIsMobile();
   return (
     <PageShell {...shell} titleGap={titleGap ?? 12} fill={!isMobile}>
-      <div className={styles.fillTabs}>{children}</div>
+      <div className="octop-fill-tabs">{children}</div>
     </PageShell>
   );
 }
@@ -339,9 +342,11 @@ function PageShellTabbed({
   const isMobile = useIsMobile();
   return (
     <PageShell {...shell} titleGap={titleGap ?? 12} fill={!isMobile}>
-      <div className={styles.tabbed}>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden max-md:flex-none max-md:overflow-visible">
         {tabBar}
-        <div className={styles.tabbedBody}>{children}</div>
+        <div className="min-h-0 flex-1 overflow-auto pt-1.5 pr-1.5 max-md:flex-none max-md:overflow-visible max-md:pt-0 max-md:pr-0">
+          {children}
+        </div>
       </div>
     </PageShell>
   );
@@ -350,6 +355,10 @@ function PageShellTabbed({
 PageShell.FillTabs = PageShellFillTabs;
 PageShell.Tabbed = PageShellTabbed;
 
+export const pageShellStyles = {
+  fillChild:
+    "flex flex-1 min-h-0 flex-col overflow-hidden max-md:flex-none max-md:overflow-visible",
+} as const;
+
 export default PageShell;
-export { styles as pageShellStyles };
 export type { PageShellProps };

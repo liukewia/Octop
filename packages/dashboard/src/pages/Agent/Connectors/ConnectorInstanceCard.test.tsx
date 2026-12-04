@@ -58,7 +58,7 @@ describe("<ConnectorInstanceCard />", () => {
 
     const title = screen.getByText(LONG_TITLE);
     expect(title.getAttribute("title")).toBe(LONG_TITLE);
-    expect(title.className).toMatch(/name/);
+    expect(title.className).toContain("truncate");
   });
 
   it("marks an incoming share on the avatar instead of a title pill", () => {
@@ -77,6 +77,6 @@ describe("<ConnectorInstanceCard />", () => {
     expect(screen.queryByLabelText("来自 Admin")).not.toBeInTheDocument();
     const title = screen.getByText(LONG_TITLE);
     expect(title.getAttribute("title")).toBe(LONG_TITLE);
-    expect(title.className).toMatch(/name/);
+    expect(title.className).toContain("truncate");
   });
 });

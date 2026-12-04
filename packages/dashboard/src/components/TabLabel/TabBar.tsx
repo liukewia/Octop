@@ -1,8 +1,7 @@
 import { Tabs } from "@/ui";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import TabLabel, { type TabIcon } from "./index";
-import styles from "./index.module.less";
 
 export interface TabBarItem<T extends string = string> {
   key: T;
@@ -33,7 +32,10 @@ export default function TabBar<T extends string>({
 
   return (
     <Tabs
-      className={cx(styles.tabBar, plain && styles.tabBarPlainAnt)}
+      className={cn(
+        "octop-no-scrollbar flex min-w-0 shrink-0 gap-1 overflow-x-auto pb-0",
+        plain ? "mb-0 [&_[data-slot=tabs-header]]:mb-3" : "mb-3.5",
+      )}
       activeKey={activeKey}
       onChange={(key) => onChange(key as T)}
       items={tabs.map((tab) => ({

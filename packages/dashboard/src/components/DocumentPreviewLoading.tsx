@@ -4,9 +4,8 @@
  */
 
 import { Progress, Spin } from "@/ui";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
-import styles from "./DocumentPreviewLoading.module.less";
 
 export type DocumentPreviewLoadingPhase = "file" | "parse" | "render";
 
@@ -37,18 +36,24 @@ export default function DocumentPreviewLoading({
 
   return (
     <div
-      className={cx(styles.root, fill && styles.fill, className)}
+      className={cn(
+        "box-border flex flex-col items-center justify-center gap-3 bg-card px-4 py-6 text-muted-foreground",
+        fill && "h-full min-h-[200px] w-full flex-1 self-stretch",
+        className,
+      )}
       role="status"
       aria-live="polite"
       aria-busy="true"
     >
       <Spin size="large" />
-      <p className={styles.tip}>{tip}</p>
+      <p className="m-0 max-w-[28em] text-center text-[13px] leading-[1.5] text-foreground/80">
+        {tip}
+      </p>
       {showPercent ? (
         <Progress
           percent={Math.max(0, Math.min(100, Math.round(percent)))}
           size="small"
-          className={styles.progress}
+          className="m-0 w-[min(240px,70%)]"
           aria-label={tip}
         />
       ) : null}

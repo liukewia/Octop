@@ -7,8 +7,8 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { Collapse, Drawer, Spin, Tag } from "@/ui";
+import { cn } from "@octop/ui";
 import { ChevronLeft } from "lucide-react";
-import cx from "classnames";
 import { request } from "../api/request";
 import { withFromWorkspace } from "../utils/fromWorkspace";
 import type { OctopAgent } from "../context/AgentContext";
@@ -40,7 +40,9 @@ import {
   subagentAccentIconStyle,
 } from "../utils/expertColor";
 import expertStyles from "../pages/Experts/index.module.less";
-import styles from "./AgentProfileDrawer.module.less";
+
+const VIEW_MORE_LINK_CLASS =
+  "shrink-0 cursor-pointer border-0 bg-transparent p-0 text-xs leading-none whitespace-nowrap text-primary hover:enabled:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:opacity-40";
 
 interface AgentDetail {
   name: string;
@@ -86,10 +88,10 @@ function ProfileEntityCard({
 }) {
   return (
     <div className={expertStyles.fileItem}>
-      <div className={styles.entityCard}>
-        <div className={styles.entityCardHeader}>
+      <div className="flex w-full min-w-0 flex-col gap-0.5 px-3 py-2.5">
+        <div className="flex min-w-0 items-center gap-2 [&>:last-child]:shrink-0">
           {icon}
-          <div className={cx(expertStyles.fileLabel, styles.entityCardTitle)}>
+          <div className={cn(expertStyles.fileLabel, "min-w-0 flex-1 truncate")}>
             {title}
           </div>
           {trailing}
@@ -315,7 +317,7 @@ export default function AgentProfileDrawer({
         <Spin />
       </div>
     ) : (
-      <pre className={styles.fileContent}>
+      <pre className="m-0 font-sans text-[13px] leading-[1.6] break-words whitespace-pre-wrap text-foreground">
         {fileContent || t("workspace.emptyFile")}
       </pre>
     );
@@ -341,15 +343,17 @@ export default function AgentProfileDrawer({
           <div className={expertStyles.drawerSectionTitle}>
             {t("experts.basicInfo")}
           </div>
-          <div className={styles.nameRow}>
-            <div className={styles.name}>{detail?.name ?? agent.name}</div>
+          <div className="mb-1.5 flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-2">
+            <div className="min-w-0 text-[15px] font-semibold break-words">
+              {detail?.name ?? agent.name}
+            </div>
             <CopyableResourceId
               label={isTeam ? t("experts.teamId") : t("experts.agentId")}
               value={agent.agent_id}
               copyTitle={
                 isTeam ? t("experts.copyTeamId") : t("experts.copyAgentId")
               }
-              className={styles.agentId}
+              className="min-w-0"
             />
           </div>
           <p
@@ -478,7 +482,7 @@ export default function AgentProfileDrawer({
               {
                 key: "config",
                 label: (
-                  <div className={styles.sectionTitleRow}>
+                  <div className="flex items-center justify-between gap-3">
                     <div className={expertStyles.drawerSectionTitle}>
                       {t("experts.configFiles", {
                         count: workspaceFiles.length,
@@ -486,7 +490,7 @@ export default function AgentProfileDrawer({
                     </div>
                     <button
                       type="button"
-                      className={styles.viewMoreLink}
+                      className={VIEW_MORE_LINK_CLASS}
                       disabled={!isAgentChatReady(agent.state)}
                       title={
                         isAgentChatReady(agent.state)
@@ -579,7 +583,7 @@ export default function AgentProfileDrawer({
                   {
                     key: "skills",
                     label: (
-                      <div className={styles.sectionTitleRow}>
+                      <div className="flex items-center justify-between gap-3">
                         <div className={expertStyles.drawerSectionTitle}>
                           {t("experts.skillFilesTitle", {
                             count: agentSkills.length,
@@ -587,7 +591,7 @@ export default function AgentProfileDrawer({
                         </div>
                         <button
                           type="button"
-                          className={styles.viewMoreLink}
+                          className={VIEW_MORE_LINK_CLASS}
                           onClick={(event) => {
                             event.stopPropagation();
                             setSkillCatalogOpen(true);
@@ -673,7 +677,7 @@ export default function AgentProfileDrawer({
                   {
                     key: "subagents",
                     label: (
-                      <div className={styles.sectionTitleRow}>
+                      <div className="flex items-center justify-between gap-3">
                         <div className={expertStyles.drawerSectionTitle}>
                           {t("experts.subagentFilesTitle", {
                             count: subagents.length,
@@ -681,7 +685,7 @@ export default function AgentProfileDrawer({
                         </div>
                         <button
                           type="button"
-                          className={styles.viewMoreLink}
+                          className={VIEW_MORE_LINK_CLASS}
                           onClick={(event) => {
                             event.stopPropagation();
                             setSubagentCatalogOpen(true);
@@ -765,7 +769,7 @@ export default function AgentProfileDrawer({
     viewingFile !== null ? (
       <button
         type="button"
-        className={styles.drawerTitleBack}
+        className="inline-flex max-w-full cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left text-base font-semibold text-foreground [&_span]:truncate"
         onClick={closeFileView}
       >
         <ChevronLeft size={18} strokeWidth={2} />
@@ -784,7 +788,6 @@ export default function AgentProfileDrawer({
           width="100%"
           placement="bottom"
           height="82vh"
-          rootClassName={styles.mobileDrawer}
           styles={mobileDrawerStyles}
           onClose={handleDrawerClose}
           destroyOnHidden

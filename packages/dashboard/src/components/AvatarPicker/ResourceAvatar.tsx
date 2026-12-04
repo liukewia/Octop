@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 
 import { useAuthImageSrc } from "../../hooks/useAuthImageSrc";
-import styles from "./AvatarPicker.module.less";
 import type { AvatarPreset, AvatarPresetCatalog } from "./types";
 
 export function resolveAvatarPreset(
@@ -43,10 +42,12 @@ export function ResourceAvatar({
   const PresetIcon = preset.Icon;
   return (
     <span
-      className={cx(
-        styles.preview,
-        large && styles.previewLarge,
-        portrait && styles.previewPortrait,
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center overflow-hidden [&_img]:size-full [&_img]:object-cover",
+        large
+          ? "size-16 rounded-[18px] [&_svg]:size-[30px]"
+          : "size-14 rounded-2xl [&_svg]:size-[26px]",
+        portrait && "bg-transparent",
         className,
       )}
       style={style}
@@ -54,7 +55,11 @@ export function ResourceAvatar({
       {photo ? (
         <img src={src} alt="" />
       ) : portrait ? (
-        <img src={preset.src} alt="" className={styles.previewPortraitImg} />
+        <img
+          src={preset.src}
+          alt=""
+          className="block size-full object-cover"
+        />
       ) : PresetIcon ? (
         <PresetIcon />
       ) : null}

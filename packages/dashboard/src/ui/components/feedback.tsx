@@ -17,17 +17,14 @@ const alertStyles: Record<string, string> = {
   success: "border-border bg-card text-card-foreground",
   info: "border-border bg-card text-card-foreground",
   warning: "border-border bg-card text-card-foreground",
-  error: "border-destructive/50 bg-card text-destructive",
+  error:
+    "border-destructive/32 bg-destructive/4 text-destructive-foreground dark:bg-destructive/8",
 };
 
 const alertIcons: Record<string, ReactNode> = {
-  success: (
-    <CircleCheckIcon className="size-4 text-emerald-600 dark:text-emerald-400" />
-  ),
-  info: <InfoIcon className="size-4 text-sky-600 dark:text-sky-400" />,
-  warning: (
-    <TriangleAlertIcon className="size-4 text-amber-600 dark:text-amber-400" />
-  ),
+  success: <CircleCheckIcon className="size-4 text-success" />,
+  info: <InfoIcon className="size-4 text-info" />,
+  warning: <TriangleAlertIcon className="size-4 text-warning" />,
   error: <CircleAlertIcon className="size-4 text-destructive" />,
 };
 

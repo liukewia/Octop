@@ -1,3 +1,0 @@
-/* Scan dashboard source files so Tailwind v4 generates utility classes
-   used alongside @octop/ui components inside packages/dashboard/src. */
-@source "../";

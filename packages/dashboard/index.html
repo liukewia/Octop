@@ -16,7 +16,7 @@
     />
     <meta
       name="theme-color"
-      content="#1a1c28"
+      content="#161616"
       media="(prefers-color-scheme: dark)"
     />
     <!-- PWA: standalone mode for iOS Safari -->
@@ -108,7 +108,7 @@
           if (systemDark()) mode = "dark";
         }
         document.documentElement.setAttribute("data-theme", mode);
-        var themeColor = mode === "dark" ? "#1a1c28" : "#ffffff";
+        var themeColor = mode === "dark" ? "#161616" : "#ffffff";
         var metas = document.querySelectorAll('meta[name="theme-color"]');
         for (var i = 0; i < metas.length; i++) {
           metas[i].setAttribute("content", themeColor);
@@ -162,7 +162,7 @@
       }
       html[data-theme="dark"],
       html[data-theme="dark"] body {
-        background: #0e0e0e;
+        background: #161616;
       }
       html[data-theme="dark"] #octop-boot {
         background: radial-gradient(
@@ -170,7 +170,7 @@
             rgba(240, 139, 154, 0.1),
             transparent 68%
           ),
-          #0e0e0e;
+          #161616;
         color: rgba(255, 255, 255, 0.6);
       }
       .octop-boot-stack {

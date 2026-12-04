@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 
 import { preferencesApi } from "../../api/modules/preferences";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
@@ -34,7 +34,13 @@ import {
   type OnboardingStep,
   type OnboardingStepKey,
 } from "./onboardingSteps";
-import styles from "./OnboardingGuide.module.less";
+
+const HERO_TITLE_CLASS =
+  "mt-3 mb-2 text-xl font-semibold text-foreground animate-[octop-fade-up_0.45s_cubic-bezier(0.22,1,0.36,1)_0.08s_both] motion-reduce:animate-none";
+const HERO_TEXT_CLASS =
+  "m-0 max-w-[440px] text-sm leading-[22px] text-pretty text-foreground/80 animate-[octop-fade-up_0.45s_cubic-bezier(0.22,1,0.36,1)_0.14s_both] motion-reduce:animate-none";
+const INTRO_ACTIONS_CLASS =
+  "mt-6 flex flex-col items-center gap-1 animate-[octop-fade-up_0.45s_cubic-bezier(0.22,1,0.36,1)_0.5s_both] motion-reduce:animate-none";
 
 const STEP_ICONS: Record<OnboardingStepKey, ComponentType<LucideProps>> = {
   chat: MessageSquare,
@@ -156,19 +162,28 @@ export default function OnboardingGuide({
       target: isMobile ? null : () => navTarget(s) as HTMLElement,
       placement: isMobile ? "center" : sidePlacement(s),
       title: (
-        <div key={`title-${i}`} className={styles.stepHead}>
-          <span className={styles.stepIcon} aria-hidden>
+        <div
+          key={`title-${i}`}
+          className="flex items-center gap-2.5 text-base font-semibold text-foreground animate-[octop-fade-up_0.35s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none"
+        >
+          <span
+            className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-primary/10 text-primary shadow-[inset_0_0_0_1px_var(--border)] animate-[octop-pop_0.45s_cubic-bezier(0.34,1.56,0.64,1)_both] motion-reduce:animate-none dark:bg-primary/15"
+            aria-hidden
+          >
             <Icon size={20} strokeWidth={1.8} />
           </span>
           <span>{t(`onboarding.steps.${s.key}.title`)}</span>
         </div>
       ),
       description: (
-        <div key={`body-${i}`} className={styles.stepBody}>
-          <p className={styles.stepText}>
+        <div
+          key={`body-${i}`}
+          className="animate-[octop-fade-up_0.35s_cubic-bezier(0.22,1,0.36,1)_0.06s_both] motion-reduce:animate-none"
+        >
+          <p className="mt-1 mb-2.5 text-sm leading-[22px] text-foreground/80">
             {t(`onboarding.steps.${s.key}.${member ? "bodyMember" : "body"}`)}
           </p>
-          <p className={styles.stepTip}>
+          <p className="m-0 flex gap-1.5 rounded-lg bg-muted/60 px-2.5 py-2 text-xs leading-[18px] text-foreground/80 [&_svg]:mt-0.5 [&_svg]:shrink-0 [&_svg]:text-warning">
             <Lightbulb size={14} strokeWidth={1.8} aria-hidden />
             <span>
               {t(`onboarding.steps.${s.key}.${member ? "tipMember" : "tip"}`)}
@@ -196,24 +211,24 @@ export default function OnboardingGuide({
         // The tour mask appears at once; fading this one out over it would
         // briefly double the dim.
         maskTransitionName={phase === "tour" ? "" : undefined}
-        className={styles.modal}
+        className="overflow-hidden px-6 pt-7 pb-6"
       >
-        <div className={styles.intro}>
+        <div className="flex flex-col items-center text-center">
           <img
             src={publicUrl("octop-mascot-peek.webp")}
             alt=""
-            className={styles.mascot}
+            className="-mb-4 aspect-[352/320] h-auto w-28 object-contain select-none animate-[octop-pop_0.5s_cubic-bezier(0.34,1.56,0.64,1)_both,octop-float_3.2s_ease-in-out_0.6s_infinite] motion-reduce:animate-none"
             draggable={false}
           />
-          <h3 className={styles.heroTitle}>{t("onboarding.intro.title")}</h3>
-          <p className={styles.heroText}>{t("onboarding.intro.body")}</p>
-          <ul className={styles.conceptGrid}>
+          <h3 className={HERO_TITLE_CLASS}>{t("onboarding.intro.title")}</h3>
+          <p className={HERO_TEXT_CLASS}>{t("onboarding.intro.body")}</p>
+          <ul className="mt-5 mb-0 grid w-full list-none grid-cols-3 gap-2 p-0">
             {steps.map((s, i) => {
               const Icon = STEP_ICONS[s.key];
               return (
                 <li
                   key={s.key}
-                  className={styles.concept}
+                  className="flex items-center justify-center gap-1.5 rounded-lg border border-border bg-muted px-2 py-2.5 text-[13px] text-foreground transition-[background-color,border-color] duration-150 [animation-delay:calc(0.2s+var(--i)*0.06s)] animate-[octop-fade-up_0.4s_cubic-bezier(0.22,1,0.36,1)_both] hover:border-[color-mix(in_srgb,var(--foreground)_25%,var(--border))] hover:bg-accent motion-reduce:animate-none motion-reduce:transition-none [&_svg]:shrink-0 [&_svg]:text-primary"
                   style={{ "--i": i } as CSSProperties}
                 >
                   <Icon size={18} strokeWidth={1.8} aria-hidden />
@@ -222,7 +237,7 @@ export default function OnboardingGuide({
               );
             })}
           </ul>
-          <div className={styles.introActions}>
+          <div className={INTRO_ACTIONS_CLASS}>
             <Button
               type="primary"
               size="large"
@@ -235,7 +250,7 @@ export default function OnboardingGuide({
               {t("onboarding.later")}
             </Button>
           </div>
-          <span className={styles.duration}>
+          <span className="mt-2 text-xs text-muted-foreground animate-[octop-fade-up_0.45s_cubic-bezier(0.22,1,0.36,1)_0.6s_both] motion-reduce:animate-none">
             {t("onboarding.intro.duration", { count: steps.length })}
             {!isMobile && ` · ${t("onboarding.keyboardHint")}`}
           </span>
@@ -248,16 +263,16 @@ export default function OnboardingGuide({
         onChange={setCurrent}
         onClose={() => finish()}
         steps={tourSteps}
-        rootClassName={styles.tour}
+        rootClassName="w-[min(360px,calc(100vw-32px))]"
         disabledInteraction
         // Same dim as the intro and wrap-up modals, so switching between them
         // does not flicker (Tour's own mask is a fixed 50% black).
         mask={{ color: token.colorBgMask }}
         gap={{ offset: 6, radius: 10 }}
         indicatorsRender={(cur, total) => (
-          <div className={styles.tourProgress}>
+          <div className="flex items-center gap-2.5">
             <div
-              className={styles.tourBar}
+              className="h-1 flex-1 overflow-hidden rounded-full bg-border/60"
               role="progressbar"
               aria-valuemin={1}
               aria-valuemax={total}
@@ -265,17 +280,17 @@ export default function OnboardingGuide({
               aria-label={progressLabel}
             >
               <span
-                className={styles.tourBarFill}
+                className="block h-full rounded-[inherit] bg-primary transition-[width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                 style={{ width: `${((cur + 1) / total) * 100}%` }}
               />
             </div>
-            <span className={styles.tourCount}>
+            <span className="text-xs text-muted-foreground tabular-nums">
               {cur + 1} / {total}
             </span>
           </div>
         )}
         actionsRender={() => (
-          <div className={styles.tourActions}>
+          <div className="flex items-center justify-end gap-2 [&>:first-child]:mr-auto [&>:first-child]:-ml-[7px]">
             <Button type="text" size="small" onClick={() => finish()}>
               {t("onboarding.skip")}
             </Button>
@@ -306,24 +321,39 @@ export default function OnboardingGuide({
         // page. Closing still fades.
         maskTransitionName={doneSettled ? undefined : ""}
         afterOpenChange={setDoneSettled}
-        className={styles.modal}
+        className="overflow-hidden px-6 pt-7 pb-6"
       >
-        <div className={styles.done}>
-          <div className={styles.burst} aria-hidden>
+        <div className="flex flex-col items-center text-center">
+          <div
+            className="relative flex size-24 items-center justify-center"
+            aria-hidden
+          >
             {Array.from({ length: 12 }, (_, i) => (
               <span
                 key={i}
-                className={styles.spark}
+                className={cn(
+                  "absolute top-1/2 left-1/2 -mt-[3px] -ml-[3px] size-1.5 rounded-full animate-[octop-spark_0.9s_cubic-bezier(0.22,1,0.36,1)_0.15s_both] motion-reduce:hidden",
+                  i % 3 === 1
+                    ? "bg-success"
+                    : i % 3 === 2
+                    ? "bg-warning"
+                    : "bg-primary",
+                )}
                 style={{ "--a": `${i * 30}deg` } as CSSProperties}
               />
             ))}
-            <span className={styles.doneCheck}>
+            <span className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground animate-[octop-pop_0.5s_cubic-bezier(0.34,1.56,0.64,1)_both] motion-reduce:animate-none">
               <Check size={30} strokeWidth={2.4} />
             </span>
           </div>
-          <h3 className={styles.heroTitle}>{t("onboarding.done.title")}</h3>
-          <p className={styles.heroText}>{t("onboarding.done.body")}</p>
-          <div className={cx(styles.introActions, styles.doneActions)}>
+          <h3 className={HERO_TITLE_CLASS}>{t("onboarding.done.title")}</h3>
+          <p className={HERO_TEXT_CLASS}>{t("onboarding.done.body")}</p>
+          <div
+            className={cn(
+              INTRO_ACTIONS_CLASS,
+              "flex-row flex-wrap justify-center gap-2",
+            )}
+          >
             <Button type="primary" size="large" onClick={() => finish("/chat")}>
               {t("onboarding.done.chat")}
             </Button>

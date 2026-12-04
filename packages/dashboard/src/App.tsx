@@ -28,7 +28,7 @@ import { VoiceOutputProvider } from "./context/VoiceOutputContext";
 import { useUnauthorizedRedirect } from "./hooks/useUnauthorizedRedirect";
 import "./styles/theme-vars.css";
 import "@octop/ui/styles.css";
-import "./styles/ui-theme-override.css";
+import "./styles/components.css";
 import "./styles/layout.css";
 
 function ThemedApp() {

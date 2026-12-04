@@ -1,6 +1,5 @@
 import { isValidElement, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import styles from "./index.module.less";
 
 export const TAB_ICON_SIZE = 15;
 
@@ -32,9 +31,12 @@ function renderTabIcon(icon: TabIcon): ReactNode {
 export default function TabLabel({ icon, children }: TabLabelProps) {
   const rendered = icon != null ? renderTabIcon(icon) : null;
   return (
-    <span className={styles.tabLabel}>
+    <span className="inline-flex items-center gap-1.5">
       {rendered != null ? (
-        <span className={styles.tabIcon} aria-hidden="true">
+        <span
+          className="flex shrink-0 items-center leading-none"
+          aria-hidden="true"
+        >
           {rendered}
         </span>
       ) : null}

@@ -21,11 +21,22 @@ import { useTranslation } from "react-i18next";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 import { isNotFoundApiError } from "../utils/apiError";
 import type { Model3DKind } from "../utils/modelKind";
 import DocumentPreviewLoading from "./DocumentPreviewLoading";
-import styles from "./Model3DPreviewCore.module.less";
+
+const toolbarButtonClass = (active = false) =>
+  cn(
+    "inline-flex items-center justify-center w-[30px] h-[30px] p-0 border-0 rounded-[7px] bg-transparent text-muted-foreground cursor-pointer transition-[color,background-color] duration-150 hover:bg-accent hover:text-foreground",
+    active &&
+      "text-primary bg-primary/12 hover:text-primary hover:bg-primary/18",
+  );
+
+const ERROR_OVERLAY_CLASS = "absolute inset-0 z-4 flex bg-card";
+const ERROR_STATE_CLASS =
+  "flex-1 flex flex-col items-center justify-center gap-2.5 p-6 text-center text-muted-foreground";
+const ERROR_TEXT_CLASS = "m-0 max-w-[340px] text-[13px]";
 
 export interface Model3DPreviewCoreProps {
   kind: Model3DKind;
@@ -535,27 +546,30 @@ export default function Model3DPreviewCore({
 
   return (
     <div
-      className={styles.root}
+      className="relative flex flex-1 flex-col w-full h-full min-h-[280px] overflow-hidden select-none bg-[radial-gradient(circle_at_50%_42%,color-mix(in_srgb,var(--foreground)_5%,var(--card))_0%,var(--muted)_100%)]"
       aria-label={filename}
       data-testid="model-3d-preview"
     >
-      <div ref={hostRef} className={styles.canvasHost} />
+      <div
+        ref={hostRef}
+        className="relative flex-1 w-full h-full min-h-[280px] cursor-grab active:cursor-grabbing [&>canvas]:block [&>canvas]:w-full [&>canvas]:h-full [&>canvas]:outline-none"
+      />
 
       {loading && !error && (
-        <div className={styles.loadingOverlay}>
+        <div className="absolute inset-0 z-3 flex bg-card">
           <DocumentPreviewLoading phase={loadPhase} percent={downloadPercent} />
         </div>
       )}
 
       {error === "missing" && (
-        <div className={styles.errorOverlay} role="status">
-          <div className={styles.errorState}>
+        <div className={ERROR_OVERLAY_CLASS} role="status">
+          <div className={ERROR_STATE_CLASS}>
             <AlertCircle
               size={32}
               strokeWidth={1.6}
-              className={styles.errorIcon}
+              className="text-muted-foreground"
             />
-            <p className={styles.errorText}>
+            <p className={ERROR_TEXT_CLASS}>
               {t("workspace.fileMaybeDeleted", "文件可能已被删除")}
             </p>
           </div>
@@ -563,14 +577,14 @@ export default function Model3DPreviewCore({
       )}
 
       {(error === "webgl" || error === "error") && (
-        <div className={styles.errorOverlay} role="status">
-          <div className={styles.errorState}>
+        <div className={ERROR_OVERLAY_CLASS} role="status">
+          <div className={ERROR_STATE_CLASS}>
             <AlertCircle
               size={32}
               strokeWidth={1.6}
-              className={styles.errorIcon}
+              className="text-muted-foreground"
             />
-            <p className={styles.errorText}>
+            <p className={ERROR_TEXT_CLASS}>
               {error === "webgl"
                 ? t(
                     "workspace.model3dWebglUnavailable",
@@ -578,7 +592,7 @@ export default function Model3DPreviewCore({
                   )
                 : t("workspace.mediaLoadFailed", "无法加载预览")}
             </p>
-            <div className={styles.errorActions}>
+            <div className="inline-flex items-center gap-2">
               {error === "error" && (
                 <Button
                   size="small"
@@ -605,7 +619,7 @@ export default function Model3DPreviewCore({
 
       {!loading && !error && (
         <>
-          <div className={styles.metaBadge}>
+          <div className="absolute top-3 left-3 z-2 inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full border border-border bg-popover/85 backdrop-blur-sm text-muted-foreground text-[11px] font-mono pointer-events-none">
             <Box size={12} strokeWidth={2} aria-hidden />
             <span>{kind.toUpperCase()}</span>
             {triangleCount !== null && triangleCount > 0 && (
@@ -616,11 +630,11 @@ export default function Model3DPreviewCore({
             )}
           </div>
 
-          <div className={styles.hintBadge}>
+          <div className="absolute left-3 bottom-3.5 z-2 py-1 px-2.5 rounded-lg bg-popover/75 text-muted-foreground text-[11px] pointer-events-none max-[520px]:hidden">
             {t("workspace.model3dOrbitHint", "左键旋转 · 滚轮缩放 · 右键平移")}
           </div>
 
-          <div className={styles.toolbar}>
+          <div className="absolute right-3 bottom-3 z-2 inline-flex items-center gap-1 p-1 rounded-[10px] border border-border bg-popover/90 backdrop-blur-sm shadow-[0_2px_10px_color-mix(in_srgb,var(--foreground)_10%,transparent)]">
             {hasAnimations && (
               <Tooltip
                 title={
@@ -631,10 +645,7 @@ export default function Model3DPreviewCore({
               >
                 <button
                   type="button"
-                  className={cx(
-                    styles.toolbarBtn,
-                    playingAnim && styles.toolbarBtnActive,
-                  )}
+                  className={toolbarButtonClass(playingAnim)}
                   onClick={() => setPlayingAnim((v) => !v)}
                   aria-label={
                     playingAnim
@@ -649,10 +660,7 @@ export default function Model3DPreviewCore({
             <Tooltip title={t("workspace.model3dAutoRotate", "自动旋转")}>
               <button
                 type="button"
-                className={cx(
-                  styles.toolbarBtn,
-                  autoRotate && styles.toolbarBtnActive,
-                )}
+                className={toolbarButtonClass(autoRotate)}
                 onClick={() => setAutoRotate((v) => !v)}
                 aria-label={t("workspace.model3dAutoRotate", "自动旋转")}
               >
@@ -662,10 +670,7 @@ export default function Model3DPreviewCore({
             <Tooltip title={t("workspace.model3dWireframe", "线框模式")}>
               <button
                 type="button"
-                className={cx(
-                  styles.toolbarBtn,
-                  wireframe && styles.toolbarBtnActive,
-                )}
+                className={toolbarButtonClass(wireframe)}
                 onClick={() => setWireframe((v) => !v)}
                 aria-label={t("workspace.model3dWireframe", "线框模式")}
               >
@@ -675,10 +680,7 @@ export default function Model3DPreviewCore({
             <Tooltip title={t("workspace.model3dGrid", "参考网格")}>
               <button
                 type="button"
-                className={cx(
-                  styles.toolbarBtn,
-                  showGrid && styles.toolbarBtnActive,
-                )}
+                className={toolbarButtonClass(showGrid)}
                 onClick={() => setShowGrid((v) => !v)}
                 aria-label={t("workspace.model3dGrid", "参考网格")}
               >
@@ -688,7 +690,7 @@ export default function Model3DPreviewCore({
             <Tooltip title={t("workspace.model3dResetView", "重置视角")}>
               <button
                 type="button"
-                className={styles.toolbarBtn}
+                className={toolbarButtonClass()}
                 onClick={handleResetView}
                 aria-label={t("workspace.model3dResetView", "重置视角")}
               >

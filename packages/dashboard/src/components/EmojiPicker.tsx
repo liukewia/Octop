@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
 import { Input, Popover } from "@/ui";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import { SUBAGENT_EMOJI_OPTIONS } from "../utils/subagentEmojis";
-import styles from "./EmojiPicker.module.less";
 
 interface EmojiPickerProps {
   value?: string;
@@ -32,7 +31,7 @@ export default function EmojiPicker({
   const current = (value || "").trim() || fallback;
 
   const panel = (
-    <div className={styles.panel}>
+    <div className="flex w-[min(320px,72vw)] flex-col gap-2 p-2.5">
       <Input
         allowClear
         size="small"
@@ -40,10 +39,10 @@ export default function EmojiPicker({
         onChange={(e) => setQuery(e.target.value)}
         placeholder={t("common.emojiSearchPlaceholder")}
         aria-label={t("common.emojiSearchPlaceholder")}
-        className={styles.search}
+        className="shrink-0"
       />
       <div
-        className={styles.grid}
+        className="grid max-h-[240px] grid-cols-8 gap-1 overflow-auto p-0.5"
         role="listbox"
         aria-label={t("common.emojiPickerLabel")}
       >
@@ -56,7 +55,12 @@ export default function EmojiPicker({
               role="option"
               aria-selected={active}
               aria-label={emoji}
-              className={cx(styles.option, active && styles.active)}
+              className={cn(
+                "flex aspect-square min-h-[34px] w-full cursor-pointer items-center justify-center rounded-md border p-0 text-xl leading-none transition-[background-color,border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-[1px] focus-visible:outline-ring",
+                active
+                  ? "border-foreground bg-primary/10 dark:bg-primary/15"
+                  : "border-transparent bg-transparent hover:bg-accent",
+              )}
               onClick={() => {
                 onChange?.(emoji);
                 setOpen(false);
@@ -68,7 +72,9 @@ export default function EmojiPicker({
           );
         })}
         {options.length === 0 ? (
-          <div className={styles.empty}>{t("common.emojiNoResults")}</div>
+          <div className="col-span-full px-2 py-4 text-center text-[13px] text-muted-foreground">
+            {t("common.emojiNoResults")}
+          </div>
         ) : null}
       </div>
     </div>
@@ -85,19 +91,23 @@ export default function EmojiPicker({
       content={panel}
       placement="bottomLeft"
       arrow={false}
-      overlayClassName={styles.overlay}
     >
       <button
         type="button"
-        className={styles.trigger}
+        className="inline-flex min-h-9 cursor-pointer items-center gap-2.5 rounded-md border border-input bg-background py-1 pr-3 pl-2 text-foreground transition-[border-color,box-shadow] duration-150 hover:border-ring focus-visible:border-ring focus-visible:shadow-[0_0_0_2px_var(--fn-color-brand-shadow)] focus-visible:outline-none"
         aria-label={t("common.emojiPickerLabel")}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <span className={styles.triggerEmoji} aria-hidden>
+        <span
+          className="inline-flex size-7 items-center justify-center rounded-lg bg-muted text-lg leading-none"
+          aria-hidden
+        >
           {current}
         </span>
-        <span className={styles.triggerHint}>{t("common.emojiPick")}</span>
+        <span className="text-[13px] text-foreground/80">
+          {t("common.emojiPick")}
+        </span>
       </button>
     </Popover>
   );

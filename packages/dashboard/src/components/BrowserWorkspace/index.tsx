@@ -15,7 +15,7 @@ import {
   RefreshCw,
   User,
 } from "lucide-react";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 import { api } from "../../api";
 import { bridgeApi } from "../../api/modules/bridge";
 import type {
@@ -36,7 +36,6 @@ import { normalizeUrl } from "../../utils/normalizeUrl";
 import { viewportModeLabel } from "../../utils/browserViewport";
 import { showApiError } from "../../utils/showApiToast";
 import BrowserViewer, { type BrowserViewerHandle } from "../BrowserViewer";
-import styles from "./index.module.less";
 
 export type PanelMode = "hidden" | "bottom" | "right" | "popup";
 
@@ -300,19 +299,23 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
   const showHeader = !hasSession || !hideHeaderRefresh;
 
   return (
-    <div ref={panelRef} className={styles.browserWorkspace} style={style}>
+    <div
+      ref={panelRef}
+      className="flex h-full flex-col overflow-hidden border-l border-border/60 bg-background"
+      style={style}
+    >
       {showHeader && (
-        <div className={styles.header}>
-          <div className={styles.headerLeft}>
+        <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/60 px-3 py-2">
+          <div className="flex items-center gap-2 overflow-hidden">
             {!hasSession && (
-              <span className={styles.emptyHeaderTitle}>
+              <span className="flex items-center text-[13px] font-semibold text-foreground/80">
                 <Globe size={14} style={{ marginRight: 6 }} />
                 {t("browserWorkspace.title")}
               </span>
             )}
           </div>
           {!hideHeaderRefresh && (
-            <div className={styles.headerRight}>
+            <div className="flex items-center gap-1">
               <Tooltip title={t("browserWorkspace.reconnect")}>
                 <Button
                   type="text"
@@ -328,11 +331,11 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
 
       {/* Auth alert banner */}
       {authAlert && isAuthNeeded && (
-        <div className={styles.authBanner}>
+        <div className="relative flex shrink-0 items-center bg-[linear-gradient(90deg,#faad14,#fa8c16)] px-3 py-2 text-[13px] font-medium text-white animate-[octop-auth-banner-slide-in_0.3s_ease-out]">
           <AlertTriangle size={14} style={{ marginRight: 8 }} />
           {authAlert}
           <button
-            className={styles.authBannerClose}
+            className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer border-0 bg-transparent px-1 py-0 text-base leading-none text-white/80 hover:text-white"
             onClick={() => setAuthAlert(null)}
           >
             ×
@@ -375,15 +378,24 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
       </div>
 
       {/* Footer — control / stream / resolution, then handoff actions */}
-      <div className={styles.footer}>
+      <div className="flex min-h-[42px] shrink-0 items-center justify-between gap-2.5 border-t border-border/60 px-3 py-2">
         {hasSession ? (
           <>
-            <div className={styles.footerLeft}>
-              <span className={cx(styles.statusDot, styles[controlOwner])} />
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <span
-                className={cx(
-                  styles.controlLabel,
-                  controlOwner === "user" && styles.takeoverActive,
+                className={cn(
+                  "inline-block size-1.5 rounded-full",
+                  controlOwner === "agent"
+                    ? "bg-[#52c41a]"
+                    : "bg-[#faad14] animate-[octop-user-dot-pulse_1.5s_ease-in-out_infinite]",
+                )}
+              />
+              <span
+                className={cn(
+                  "shrink-0 text-xs whitespace-nowrap",
+                  controlOwner === "user"
+                    ? "font-semibold text-[#fa8c16]"
+                    : "text-muted-foreground",
                 )}
               >
                 {controlOwner === "agent"
@@ -391,15 +403,21 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
                   : t("browserWorkspace.userTakeover")}
               </span>
               {isAuthNeeded && (
-                <Tag color="warning" className={styles.authTag}>
+                <Tag
+                  color="warning"
+                  className="m-0 text-[11px] animate-[octop-auth-pulse_2s_ease-in-out_infinite]"
+                >
                   {t("browserWorkspace.needLogin")}
                 </Tag>
               )}
               <Tag
-                className={cx(
-                  styles.stateTag,
-                  isStreaming && styles.stateTagStreaming,
-                  controlOwner === "user" && styles.stateTagTakeover,
+                className={cn(
+                  "!me-0 rounded-[3px] px-1.5 py-px text-[11px]",
+                  isStreaming
+                    ? "border-[color-mix(in_srgb,#52c41a_35%,transparent)] bg-[color-mix(in_srgb,#52c41a_16%,var(--muted))] text-[#389e0d]"
+                    : "bg-muted text-foreground/80",
+                  controlOwner === "user" &&
+                    "!border-[#fa8c16] !bg-[linear-gradient(90deg,#faad14,#fa8c16)] font-semibold !text-white shadow-[0_0_8px_rgba(250,173,20,0.4)] animate-[octop-takeover-pulse_1.5s_ease-in-out_infinite]",
                 )}
               >
                 {streamStatusLabel}
@@ -410,12 +428,12 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
                   value={vpMode}
                   onChange={setVpMode}
                   options={viewportSelectOptions}
-                  className={styles.footerResolution}
+                  className="w-[104px]"
                   aria-label={t("browserWorkspace.resolution")}
                 />
               </Tooltip>
             </div>
-            <Space className={styles.footerRight} size={6}>
+            <Space className="shrink-0" size={6}>
               {controlOwner === "user" ? (
                 <Button
                   size="small"
@@ -443,7 +461,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
             </Space>
           </>
         ) : (
-          <span className={styles.emptyFooterHint}>
+          <span className="text-xs italic text-muted-foreground/70">
             {t("browserWorkspace.emptyFooterHint")}
           </span>
         )}

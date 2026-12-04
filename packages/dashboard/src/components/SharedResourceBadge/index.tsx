@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 import { Share2 } from "lucide-react";
 import { Tooltip } from "@/ui";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import {
   isSharedExpertViewer,
   type SharedExpertAccess,
 } from "../../utils/sharedExpert";
-import styles from "./SharedResourceBadge.module.less";
 
 type Props = {
   /** Resource is shared beyond its owner. */
@@ -36,9 +35,9 @@ export function SharedResourceBadge({
     : t("sharedResource.shared", "已共享");
   return (
     <span
-      className={cx(
-        styles.iconMark,
-        incoming ? styles.incomingIcon : styles.outgoingIcon,
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center leading-none opacity-70",
+        incoming ? "text-muted-foreground" : "text-primary",
         className,
       )}
       title={label}
@@ -86,12 +85,17 @@ export function SharedAvatarMark({
       defaultValue: "来自 {{name}}",
     });
   return (
-    <span className={cx(styles.avatarHost, className)}>
+    <span
+      className={cn(
+        "group/avatar relative inline-flex shrink-0 leading-none",
+        className,
+      )}
+    >
       {children}
       {incoming ? (
         <Tooltip title={tip} mouseEnterDelay={0.3}>
           <span
-            className={styles.avatarMark}
+            className="absolute -right-[8%] -bottom-[8%] z-[1] inline-flex size-[38%] max-h-4 max-w-4 min-h-2.5 min-w-2.5 items-center justify-center rounded-none bg-transparent leading-none text-primary shadow-none group-has-[[data-managed-avatar-mark]]/avatar:bottom-[max(38%,11px)] group-has-[[data-managed-avatar-mark]]/avatar:z-[2] [&_svg]:size-[70%]"
             aria-label={tip}
             onClick={(event) => event.stopPropagation()}
           >

@@ -1,14 +1,14 @@
 import { ColorPicker, Tooltip } from "@/ui";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
 import type { AggregationColor } from "@/ui";
-import cx from "classnames";
 import {
   DEFAULT_PALETTE,
   PALETTE_SWATCH,
   VALID_PALETTES,
   type ThemePalette,
 } from "../styles/themePalettes";
-import styles from "./PaletteSwitcher.module.less";
+import { paletteOptionClass, paletteSwatchClass } from "./PaletteSwitcher";
 
 interface ExpertColorPickerProps {
   /** Curated palette key, or an arbitrary hex string for a custom color. */
@@ -35,7 +35,7 @@ export default function ExpertColorPicker({
 
   return (
     <div
-      className={cx(styles.picker, styles.expertPicker)}
+      className="flex max-w-full min-w-0 flex-nowrap items-center gap-1 p-1"
       role="group"
       aria-label={t("experts.color")}
     >
@@ -46,13 +46,19 @@ export default function ExpertColorPicker({
           <Tooltip key={key} title={label} mouseEnterDelay={0.35}>
             <button
               type="button"
-              className={cx(styles.option, active && styles.active)}
+              className={cn(
+                paletteOptionClass(active),
+                "min-w-0 flex-[0_1_42px]",
+              )}
               aria-label={label}
               aria-pressed={active}
               onClick={() => onChange?.(key)}
             >
               <span
-                className={styles.swatch}
+                className={cn(
+                  paletteSwatchClass(active),
+                  "aspect-square h-auto max-w-[calc(100%-8px)]",
+                )}
                 style={{ backgroundColor: PALETTE_SWATCH[key] }}
                 aria-hidden
               />
@@ -62,7 +68,11 @@ export default function ExpertColorPicker({
       })}
       <Tooltip title={t("experts.customColor")} mouseEnterDelay={0.35}>
         <span
-          className={cx(styles.option, !curated && styles.active)}
+          className={cn(
+            paletteOptionClass(!curated),
+            "min-w-0 flex-[0_1_42px]",
+          )}
+          data-active={!curated ? "true" : undefined}
           aria-label={t("experts.customColor")}
           aria-pressed={!curated}
           role="button"
@@ -75,7 +85,10 @@ export default function ExpertColorPicker({
             disabledAlpha
           >
             <span
-              className={cx(styles.swatch, styles.customSwatch)}
+              className={cn(
+                paletteSwatchClass(!curated),
+                "octop-custom-swatch aspect-square h-auto max-w-[calc(100%-8px)]",
+              )}
               style={!curated ? { backgroundColor: resolved } : undefined}
               aria-hidden
             />

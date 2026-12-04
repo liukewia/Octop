@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Button as UiButton } from "@octop/ui";
 import { useLayoutMode } from "../context/LayoutModeContext";
 import type { MinimalNavPane } from "./layoutModeStorage";
-import styles from "./Sidebar.module.less";
 
 export default function SidebarMinimalPaneToggle({
   settingsLabel,
@@ -28,11 +27,11 @@ export default function SidebarMinimalPaneToggle({
 
   if (collapsed) {
     return (
-      <div className={styles.minimalPaneToggleCollapsed}>
+      <div className="flex flex-col items-center gap-0.5 pt-1 pb-2">
         <Tooltip title={nextLabel} placement="right">
           <button
             type="button"
-            className={styles.minimalPaneIconBtn}
+            className="flex size-9 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-muted-foreground transition-colors duration-150 hover:bg-sidebar-accent hover:text-foreground"
             onClick={() => onSelect(nextPane, { expand: true })}
             aria-label={nextLabel}
           >
@@ -44,8 +43,8 @@ export default function SidebarMinimalPaneToggle({
   }
 
   return (
-    <div className={styles.minimalPaneHeader}>
-      <span className={styles.navGroupLabel}>
+    <div className="mx-2 mt-1 mb-0.5 box-border flex items-center justify-between gap-1.5 px-2 pt-1.5 pb-1">
+      <span className="min-w-0 flex-1 text-xs leading-[1.3] font-medium tracking-normal text-muted-foreground normal-case">
         {minimalPane === "records" ? t("nav.paneRecords") : settingsLabel}
       </span>
       <div className="flex items-center gap-1">
@@ -70,7 +69,7 @@ export default function SidebarMinimalPaneToggle({
         <Tooltip title={nextLabel} placement="top">
           <button
             type="button"
-            className={styles.minimalPaneSwitchBtn}
+            className="mr-0.5 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-muted-foreground opacity-45 transition-all duration-150 hover:bg-foreground/6 hover:text-foreground/80 hover:opacity-85"
             onClick={() => onSelect(nextPane)}
             aria-label={nextLabel}
           >

@@ -1,7 +1,6 @@
-import cx from "classnames";
+import { cn } from "@octop/ui";
 
 import { OCTOP_EMPTY_MASCOT_SRC } from "../../assets/mascot";
-import styles from "./EmptyState.module.less";
 
 interface OctopEmptyMascotProps {
   className?: string;
@@ -23,7 +22,10 @@ export function OctopEmptyMascot({
       src={OCTOP_EMPTY_MASCOT_SRC}
       alt=""
       draggable={false}
-      className={cx(styles.mascot, className)}
+      className={cn(
+        "mx-auto my-0 block size-40 shrink-0 object-contain select-none [-webkit-user-drag:none]",
+        className,
+      )}
       style={size === 160 ? undefined : { width: size, height: size }}
     />
   );

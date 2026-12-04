@@ -3,9 +3,8 @@
  * Stores absolute token counts; presets/preview prefer K (or M when ≥1M).
  */
 import { InputNumber } from "@/ui";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
-import styles from "./TokenCountInput.module.less";
 
 export function formatTokenScaleLabel(tokens: number): string {
   if (tokens >= 1_000_000) {
@@ -53,7 +52,7 @@ export function TokenCountInput({
     typeof value === "number" && Number.isFinite(value) ? value : null;
 
   return (
-    <div className={styles.field}>
+    <div className="flex flex-col gap-1.5">
       <InputNumber
         value={numeric ?? undefined}
         onChange={(next) => onChange?.(typeof next === "number" ? next : null)}
@@ -72,8 +71,8 @@ export function TokenCountInput({
         }}
       />
       {presets.length > 0 ? (
-        <div className={styles.presets} role="group">
-          <span className={styles.presetsLabel}>
+        <div className="flex flex-wrap items-center gap-1" role="group">
+          <span className="mr-0.5 text-xs text-muted-foreground">
             {t("common.tokenCountPresets")}
           </span>
           {presets.map((preset) => {
@@ -83,7 +82,12 @@ export function TokenCountInput({
                 key={preset}
                 type="button"
                 disabled={disabled}
-                className={cx(styles.preset, selected && styles.presetActive)}
+                className={cn(
+                  "cursor-pointer appearance-none rounded-md border px-1.5 py-px text-xs leading-[18px] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50",
+                  selected
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border bg-background text-foreground/80 hover:enabled:border-primary hover:enabled:text-primary",
+                )}
                 onClick={() => onChange?.(preset)}
               >
                 {formatTokenScaleLabel(preset)}
@@ -93,7 +97,7 @@ export function TokenCountInput({
         </div>
       ) : null}
       {numeric != null && numeric > 0 ? (
-        <div className={styles.preview}>
+        <div className="text-xs leading-[1.4] text-muted-foreground">
           {t("common.tokenCountPreview", {
             label: formatTokenScaleLabel(numeric),
             exact: formatExact(numeric),

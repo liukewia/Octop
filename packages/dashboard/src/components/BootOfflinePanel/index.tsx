@@ -1,7 +1,6 @@
 import { Button, Result } from "@/ui";
 import { useTranslation } from "react-i18next";
 import { OctopEmptyMascot } from "../EmptyState";
-import styles from "./BootOfflinePanel.module.less";
 
 interface BootOfflinePanelProps {
   /** Defaults to a full page reload. */
@@ -24,9 +23,11 @@ export default function BootOfflinePanel({ onRetry }: BootOfflinePanelProps) {
   };
 
   return (
-    <div role="alert" className={styles.wrap}>
+    <div
+      role="alert"
+      className="box-border flex h-dvh items-center justify-center bg-sidebar px-6 pt-6 pb-[18vh]"
+    >
       <Result
-        className={styles.result}
         icon={<OctopEmptyMascot />}
         title={t("errors.offlineTitle")}
         subTitle={t("errors.offlineSubtitle")}

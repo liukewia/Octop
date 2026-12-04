@@ -57,7 +57,7 @@ const iconOnlySizeClass: Record<ButtonSize, string> = {
 };
 
 const baseClass =
-  "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap font-medium outline-none transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+  "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap font-medium outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 /* `type` keeps antd's vocabulary, but each value now resolves to one of
    shadcn's default variants instead of an antd-flavoured approximation. */
@@ -69,7 +69,7 @@ function variantClass(
   if (danger) {
     switch (type) {
       case "primary":
-        return "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60";
+        return "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/24 dark:focus-visible:ring-destructive/40";
       case "text":
       case "ghost":
         return "text-destructive hover:bg-destructive/10 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40";
@@ -88,15 +88,15 @@ function variantClass(
       return "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50";
     case "ghost":
       return ghost
-        ? "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50"
+        ? "border border-input bg-background shadow-xs/5 hover:bg-accent/50 hover:text-accent-foreground dark:bg-input/32 dark:border-input dark:hover:bg-input/48"
         : "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50";
     case "link":
       return "text-primary underline-offset-4 hover:underline";
     case "dashed":
-      return "border border-dashed border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground dark:hover:bg-input/30";
+      return "border border-dashed border-input bg-transparent shadow-xs/5 hover:bg-accent/50 hover:text-accent-foreground dark:hover:bg-input/32";
     case "default":
     default:
-      return "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50";
+      return "border border-input bg-background shadow-xs/5 hover:bg-accent/50 hover:text-accent-foreground dark:bg-input/32 dark:border-input dark:hover:bg-input/48";
   }
 }
 

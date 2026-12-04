@@ -2,11 +2,9 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Tooltip } from "@/ui";
 import { ArrowUpCircle } from "lucide-react";
-import cx from "classnames";
 import { useUpdateStatus } from "../../hooks/useUpdateStatus";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { userCan } from "../../utils/permissions";
-import styles from "./index.module.less";
 
 interface AppVersionBadgeProps {
   isMobile?: boolean;
@@ -35,11 +33,7 @@ export default function AppVersionBadge({ isMobile }: AppVersionBadgeProps) {
     <Tooltip title={tooltip} mouseEnterDelay={0.35}>
       <button
         type="button"
-        className={cx(
-          styles.headerVersion,
-          isMobile && styles.headerVersionMobile,
-          styles.headerVersionClickable,
-        )}
+        className="m-0 inline-flex h-auto w-auto shrink-0 cursor-pointer items-center justify-center rounded-none border-0 bg-transparent p-0 text-destructive transition-[color,opacity] duration-150 hover:opacity-85"
         data-update-badge=""
         onClick={handleClick}
         aria-label={tooltip}

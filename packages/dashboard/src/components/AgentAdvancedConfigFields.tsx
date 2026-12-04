@@ -1,6 +1,5 @@
 import { Form, InputNumber, Switch } from "@/ui";
 import type { ReactNode } from "react";
-import styles from "./AgentAdvancedConfigFields.module.less";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
@@ -75,8 +74,10 @@ function RuntimeGroup({
 }) {
   if (!grouped) return <>{children}</>;
   return (
-    <fieldset className={styles.group}>
-      <legend>{title}</legend>
+    <fieldset className="mt-0 mr-0 mb-5 ml-0 min-w-0 rounded-md border border-border/60 px-4 pt-3 pb-0">
+      <legend className="float-none m-0 w-auto px-1.5 text-sm font-semibold text-foreground">
+        {title}
+      </legend>
       {children}
     </fieldset>
   );

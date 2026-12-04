@@ -17,7 +17,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 
 import type {
   BrowserStreamState,
@@ -29,7 +29,6 @@ import { paintBase64JpegToCanvas } from "../../utils/browserCanvas";
 import { normalizeUrl } from "../../utils/normalizeUrl";
 import { ChromeTabBar } from "../ChromeTabBar";
 import StreamConnectingIndicator from "../StreamConnectingIndicator";
-import styles from "./index.module.less";
 
 /** Imperative handle so the parent can paint incoming frames onto the canvas. */
 export interface BrowserViewerHandle {
@@ -190,7 +189,7 @@ export const BrowserViewer = forwardRef<
       : undefined;
 
   return (
-    <div className={styles.browserViewer}>
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-md border border-border/60 bg-background">
       <ChromeTabBar
         tabs={tabs.map((tab) => ({
           key: String(tab.id),
@@ -213,7 +212,7 @@ export const BrowserViewer = forwardRef<
       />
 
       {/* Address bar */}
-      <div className={styles.addressBar}>
+      <div className="flex items-center gap-1 border-b border-border/60 bg-muted/60 px-2 py-1.5">
         <Tooltip title={t("browserViewer.goBack")}>
           <Button
             size="small"
@@ -237,7 +236,7 @@ export const BrowserViewer = forwardRef<
         </Tooltip>
         <Input
           size="small"
-          className={styles.urlInput}
+          className="min-w-0 flex-1"
           value={navUrl}
           placeholder={t("browserViewer.urlPlaceholder")}
           onChange={(e) => onNavUrlChange(e.target.value)}
@@ -254,9 +253,11 @@ export const BrowserViewer = forwardRef<
               >
                 <button
                   type="button"
-                  className={cx(
-                    styles.bookmarkBtn,
-                    bookmarked && styles.bookmarkBtnActive,
+                  className={cn(
+                    "flex cursor-pointer items-center border-0 bg-transparent p-0 transition-opacity disabled:cursor-not-allowed disabled:opacity-30",
+                    bookmarked
+                      ? "text-warning opacity-100"
+                      : "text-muted-foreground opacity-70 hover:enabled:text-foreground hover:enabled:opacity-100",
                   )}
                   disabled={!navUrlNormalized}
                   aria-label={
@@ -285,13 +286,13 @@ export const BrowserViewer = forwardRef<
 
       {/* Viewport (canvas screencast) */}
       <div
-        className={cx(
-          styles.viewportContainer,
-          interactive && styles.viewportInteractive,
+        className={cn(
+          "relative flex min-h-0 flex-1 overflow-hidden bg-[#1f1f1f]",
+          interactive && "cursor-grab",
         )}
       >
         {isError ? (
-          <div className={styles.placeholder}>
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-white/65">
             <AlertTriangle
               size={24}
               style={{ marginBottom: 8, color: "#faad14" }}
@@ -306,7 +307,7 @@ export const BrowserViewer = forwardRef<
             )}
           </div>
         ) : isConnecting && !frameReady ? (
-          <div className={styles.placeholder}>
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-white/65">
             <StreamConnectingIndicator
               label={
                 isStreaming
@@ -320,10 +321,10 @@ export const BrowserViewer = forwardRef<
           <canvas
             ref={canvasRef}
             tabIndex={0}
-            className={cx(
-              styles.canvas,
-              interactive && styles.canvasInteractive,
-              !frameReady && styles.canvasHidden,
+            className={cn(
+              "block size-full bg-[#1f1f1f] object-contain",
+              interactive && "cursor-grab",
+              !frameReady && "invisible",
             )}
             style={{
               cursor: isDragging ? "grabbing" : "default",
@@ -340,7 +341,7 @@ export const BrowserViewer = forwardRef<
         )}
         <textarea
           ref={keyboard.inputRef}
-          className={styles.keyboardInput}
+          className="pointer-events-none absolute top-2 left-2 size-px border-0 p-0 opacity-0"
           aria-label={t("browserViewer.keyboardInput")}
           tabIndex={-1}
           readOnly={!interactive}
@@ -354,7 +355,7 @@ export const BrowserViewer = forwardRef<
         />
         {overlay}
         {interactive && isStreaming && (
-          <div className={styles.interactiveHint}>
+          <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-xl bg-black/55 px-2.5 py-1 text-xs whitespace-nowrap text-white">
             {t("browserViewer.interactiveHint")}
           </div>
         )}

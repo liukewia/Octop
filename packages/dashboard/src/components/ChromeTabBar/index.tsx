@@ -1,8 +1,7 @@
 import type { MouseEvent, ReactNode } from "react";
 import { Tooltip } from "@/ui";
+import { cn } from "@octop/ui";
 import { Plus, X } from "lucide-react";
-import cx from "classnames";
-import styles from "./index.module.less";
 
 export type ChromeTabItem = {
   key: string;
@@ -42,22 +41,35 @@ export function ChromeTabBar({
   className,
 }: ChromeTabBarProps) {
   return (
-    <div className={cx(styles.tabBar, className)}>
-      <div className={styles.tabsScroll} role="tablist">
+    <div
+      className={cn(
+        "flex min-w-0 shrink-0 items-center gap-[var(--browser-chrome-tab-gap)] border-b border-border/60 bg-muted p-[var(--browser-chrome-tab-bar-pad)]",
+        className,
+      )}
+    >
+      <div
+        className="octop-no-scrollbar flex min-w-0 flex-1 items-center gap-[var(--browser-chrome-tab-gap)] overflow-x-auto"
+        role="tablist"
+      >
         {tabs.map((tab) => {
           const selected = tab.key === activeKey;
           const node = (
             <div
               role="tab"
               aria-selected={selected}
-              className={cx(styles.tab, selected && styles.tabActive)}
+              className={cn(
+                "box-border flex max-w-[200px] shrink-0 cursor-pointer items-center gap-1 rounded-[var(--browser-chrome-tab-radius)] border-t-2 p-[var(--browser-chrome-tab-pad)] text-[length:var(--browser-chrome-tab-font-size)] leading-[var(--browser-chrome-tab-line-height)] whitespace-nowrap select-none",
+                selected
+                  ? "border-t-[var(--browser-chrome-tab-accent)] bg-background text-foreground"
+                  : "border-t-transparent text-muted-foreground hover:text-foreground",
+              )}
               onClick={() => onChange(tab.key)}
             >
               {tab.leading}
-              <span className={styles.tabLabel}>{tab.label}</span>
+              <span className="min-w-0 flex-1 truncate">{tab.label}</span>
               {tab.closable && onClose ? (
                 <span
-                  className={styles.tabClose}
+                  className="flex shrink-0 items-center rounded-[3px] px-0.5 py-px leading-none opacity-50 hover:bg-border hover:opacity-100"
                   role="button"
                   tabIndex={0}
                   onClick={(e) => {
@@ -91,7 +103,7 @@ export function ChromeTabBar({
           <Tooltip title={newTabTitle}>
             <button
               type="button"
-              className={styles.tabNew}
+              className="flex shrink-0 cursor-pointer items-center justify-center rounded-[4px] border-0 bg-transparent px-1.5 py-1 text-muted-foreground hover:bg-background hover:text-foreground"
               onClick={onNewTab}
               title={newTabTitle}
               aria-label={newTabTitle}
@@ -101,7 +113,11 @@ export function ChromeTabBar({
           </Tooltip>
         ) : null}
       </div>
-      {trailing ? <div className={styles.trailing}>{trailing}</div> : null}
+      {trailing ? (
+        <div className="flex shrink-0 items-center gap-1 pr-0.5 pb-0.5">
+          {trailing}
+        </div>
+      ) : null}
     </div>
   );
 }

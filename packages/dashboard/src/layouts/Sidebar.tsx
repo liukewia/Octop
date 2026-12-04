@@ -25,8 +25,8 @@ import {
   SidebarInput,
   SidebarMenu,
   SidebarMenuItem,
+  cn,
 } from "@octop/ui";
-import cx from "classnames";
 import { useTheme } from "../context/ThemeContext";
 import { useLayoutMode } from "../context/LayoutModeContext";
 import { useDesktopChromeStyle } from "../hooks/useDesktopChrome";
@@ -65,7 +65,6 @@ import {
 import { sectionsFromLayout, type SidebarNavLayout } from "./sidebarNavLayout";
 import SidebarNavCustomizer from "./SidebarNavCustomizer";
 import OnboardingGuide from "../components/OnboardingGuide";
-import styles from "./Sidebar.module.less";
 import { typeSize } from "../utils/mobileTypeScale";
 
 const NAV_GROUPS_STORAGE_KEY = "octop:sidebar-nav-groups";
@@ -197,21 +196,38 @@ function NavItemButton({
 
   return (
     <div
-      className={cx(styles.navItemRow, active && styles.navItemRowActive)}
+      className={cn(
+        "group mb-0.5 flex w-full items-stretch rounded-md transition-colors duration-150 hover:bg-sidebar-accent",
+        active && "bg-sidebar-accent",
+      )}
       data-nav-key={item.key}
       data-active={active ? "true" : undefined}
       onMouseEnter={() => prefetchRoute(item.path)}
     >
       <button
         type="button"
-        className={styles.navItemMain}
+        className={cn(
+          "flex h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md border-0 bg-transparent px-2 text-left font-normal transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 max-md:h-[38px] max-md:gap-2.5 max-md:px-2.5",
+          active
+            ? "font-medium text-sidebar-accent-foreground"
+            : "text-sidebar-foreground group-hover:text-sidebar-accent-foreground",
+        )}
         onClick={() => onNavigate(item.path)}
         style={{
           fontSize: typeSize(13.5, isMobile),
           paddingRight: showToggle ? 4 : 8,
         }}
       >
-        <span className={styles.navItemIcon}>{item.icon}</span>
+        <span
+          className={cn(
+            "flex shrink-0 items-center transition-colors duration-150",
+            active
+              ? "text-sidebar-accent-foreground"
+              : "text-muted-foreground group-hover:text-sidebar-accent-foreground",
+          )}
+        >
+          {item.icon}
+        </span>
         <span
           style={{
             overflow: "hidden",
@@ -225,7 +241,7 @@ function NavItemButton({
         >
           {t(item.labelKey)}
           {item.key === "admin-advanced" && role === "admin" && hasUpdate ? (
-            <span className={styles.navUpdateBadge}>
+            <span className="shrink-0 rounded-[4px] bg-destructive px-1 py-px text-[9px] leading-[1.2] font-semibold tracking-normal whitespace-nowrap text-white max-md:text-[10px]">
               {t("nav.newVersionBadge", "有新版本")}
             </span>
           ) : null}
@@ -252,7 +268,7 @@ function NavItemButton({
       {showToggle ? (
         <button
           type="button"
-          className={styles.chatRailExpandBtn}
+          className="my-1 mr-1 ml-0 flex size-6 shrink-0 cursor-pointer appearance-none items-center justify-center rounded-sm border-0 bg-transparent p-0 text-muted-foreground transition-colors duration-150 hover:bg-foreground/8 hover:text-foreground"
           onClick={(e) => {
             e.stopPropagation();
             onToggleChatRail?.();
@@ -335,8 +351,8 @@ function NavList({
 
         if (isFlat) {
           return (
-            <div key={sectionKey} className={styles.navGroup}>
-              <SidebarMenu className={styles.navGroupItems}>
+            <div key={sectionKey} className="mb-2.5 last:mb-0">
+              <SidebarMenu className="overflow-hidden">
                 {visibleItems.map((item) => (
                   <SidebarMenuItem key={item.key}>
                     <NavItemButton
@@ -363,28 +379,28 @@ function NavList({
             key={sectionKey}
             open={!groupCollapsed}
             onOpenChange={() => toggleGroup(section.id!)}
-            className={styles.navGroup}
+            className="mb-2.5 last:mb-0"
           >
             <CollapsibleTrigger
               type="button"
-              className={styles.navGroupHeader}
+              className="group mt-0.5 flex h-7 w-full cursor-pointer items-center justify-between gap-1.5 rounded-md border-0 bg-transparent px-2 text-left transition-colors duration-150 select-none hover:bg-sidebar-accent"
               aria-expanded={!groupCollapsed}
             >
-              <SidebarGroupLabel className={cx(styles.navGroupLabel, "h-auto px-0")}>
+              <SidebarGroupLabel className="h-auto min-w-0 flex-1 px-0 text-xs leading-[1.3] font-medium tracking-normal text-muted-foreground normal-case">
                 {navSectionLabel(section, t)}
               </SidebarGroupLabel>
               <ChevronDown
                 size={12}
                 strokeWidth={2}
-                className={cx(
-                  styles.navGroupChevron,
-                  groupCollapsed && styles.navGroupChevronFolded,
+                className={cn(
+                  "shrink-0 text-muted-foreground opacity-45 transition-[transform,opacity] duration-200 group-hover:opacity-75",
+                  groupCollapsed && "-rotate-90",
                 )}
                 aria-hidden
               />
             </CollapsibleTrigger>
 
-            <CollapsibleContent className={styles.navGroupItems}>
+            <CollapsibleContent className="overflow-hidden">
               <SidebarMenu>
                 {visibleItems.map((item) => (
                   <SidebarMenuItem key={item.key}>
@@ -536,7 +552,8 @@ export default function Sidebar({
       <img
         src={isRailCollapsed ? publicUrl("logo_mark.svg") : wordmarkSrc}
         alt="Octop"
-        className={isRailCollapsed ? styles.brandMarkCollapsed : undefined}
+        data-slot={isRailCollapsed ? "sidebar-brand-mark-collapsed" : undefined}
+        className={isRailCollapsed ? "translate-x-[2px]" : undefined}
         style={{
           height: isRailCollapsed ? 26 : isMobile ? 38 : 36,
           width: "auto",
@@ -548,7 +565,7 @@ export default function Sidebar({
       />
       {!isRailCollapsed && !isMobile && (
         /* Let the version badges shrink without squeezing the wordmark. */
-        <div className={styles.brandMeta}>
+        <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden">
           <CurrentVersionBadge isMobile={isMobile} />
         </div>
       )}
@@ -557,7 +574,6 @@ export default function Sidebar({
 
   const userFooter = (
     <div
-      className={styles.sidebarUser}
       style={{
         flexShrink: 0,
         borderTop:
@@ -680,7 +696,7 @@ export default function Sidebar({
   );
 
   const minimalNavBody = (
-    <div className={styles.minimalNavBody}>
+    <div className="flex h-full min-h-0 flex-1 flex-col">
       {isRailCollapsed ? (
         <div style={{ flexShrink: 0 }}>
           <SidebarCollapsedIconNav
@@ -705,7 +721,7 @@ export default function Sidebar({
         </div>
       ) : (
         <>
-          <div className={styles.minimalPrimaryBlock}>
+          <div className="shrink-0">
             <NavList
               sections={navSections}
               selectedKey={selectedKey}
@@ -718,7 +734,7 @@ export default function Sidebar({
             {paneToggle}
           </div>
           <div
-            className={styles.minimalSettingsPane}
+            className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto"
             hidden={minimalPane !== "settings"}
           >
             <NavList
@@ -742,7 +758,7 @@ export default function Sidebar({
       */}
       <div
         id={CHAT_HISTORY_RAIL_ID}
-        className={styles.minimalRecordsPane}
+        className="flex min-h-0 flex-1 flex-col overflow-hidden [&[hidden]]:!hidden"
         hidden={isRailCollapsed || minimalPane !== "records"}
       >
         {!onChatPath ? (
@@ -760,7 +776,7 @@ export default function Sidebar({
   if (isMobile) {
     return (
       <div
-        className={styles.mobileDrawer}
+        className="border-r border-sidebar-border bg-sidebar motion-reduce:!transition-none"
         style={{
           position: "fixed",
           top: 0,
@@ -770,8 +786,6 @@ export default function Sidebar({
           width: EXPANDED_WIDTH,
           boxSizing: "border-box",
           paddingLeft: "env(safe-area-inset-left, 0px)",
-          background: "var(--fn-sidebar-bg)",
-          borderRight: "1px solid var(--fn-sidebar-border)",
           zIndex: 100,
           display: "flex",
           flexDirection: "column",
@@ -808,19 +822,7 @@ export default function Sidebar({
             type="button"
             onClick={onToggle}
             aria-label={t("nav.collapseSidebar")}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 32,
-              height: 32,
-              border: "none",
-              borderRadius: "var(--fn-radius-md)",
-              background: "transparent",
-              color: "var(--fn-text-tertiary)",
-              cursor: "pointer",
-              flexShrink: 0,
-            }}
+            className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
           >
             <X size={16} strokeWidth={1.8} />
           </button>
@@ -863,7 +865,7 @@ export default function Sidebar({
   const navFoldButton = !isRailCollapsed ? (
     <button
       type="button"
-      className={styles.navFold}
+      className="ml-auto inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-muted-foreground hover:bg-sidebar-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       onClick={onNavFold ?? onToggle}
       aria-expanded={!collapsed}
       aria-label={navFoldLabel}
@@ -878,9 +880,10 @@ export default function Sidebar({
   // Expanded: fold control sits in the brand row, right of the version.
   // Collapsed: the seam's center chevron expands it, so the mark stays clear.
   return (
-    <div className={styles.navRailHost}>
+    <div className="relative z-[3] flex min-h-0 shrink-0 self-stretch">
       <div
-        className={styles.navRail}
+        data-slot="sidebar-nav-rail"
+        className="motion-reduce:!transition-none"
         style={{
           width: isRailCollapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH,
           // On macOS the collapsed rail is the traffic-light column.
@@ -889,7 +892,7 @@ export default function Sidebar({
           minWidth: `max(${
             isRailCollapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH
           }px, var(--window-controls-inset-start, 0px))`,
-          background: "var(--sidebar, var(--fn-sidebar-bg))",
+          background: "var(--sidebar)",
           borderRight: "1px solid var(--sidebar-border)",
           transition:
             "width 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -905,12 +908,15 @@ export default function Sidebar({
           {/* macOS only: room for the traffic lights. Windows caption is a
               separate full-width row above the shell, so no blank here. */}
           {reserveTrafficLightBand ? (
-            <div className={styles.navChrome} aria-hidden />
+            <div className="relative box-border h-9 flex-[0_0_36px]" aria-hidden />
           ) : null}
           <div
-            className={cx(
-              styles.brandRow,
-              isRailCollapsed && styles.brandRowCollapsed,
+            data-slot="sidebar-brand-row"
+            className={cn(
+              "relative flex min-h-12 min-w-0 shrink-0 items-center gap-1.5",
+              isRailCollapsed
+                ? "justify-center px-0 pt-2.5 pb-3"
+                : "pt-2.5 pr-2 pb-2 pl-3",
             )}
           >
             {brandInner}
@@ -919,9 +925,9 @@ export default function Sidebar({
           {sidebarSearchBox}
         </SidebarHeader>
         <SidebarContent
-          className={cx(
+          className={cn(
             "gap-0",
-            isRailCollapsed ? styles.navScrollCollapsed : undefined,
+            isRailCollapsed && "octop-no-scrollbar",
           )}
           style={{
             flex: 1,

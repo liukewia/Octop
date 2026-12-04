@@ -91,7 +91,6 @@ vi.mock("../../hooks/useRailShortcuts", () => ({
   useRailShortcuts: () => undefined,
 }));
 
-import styles from "../../components/RailEdgeControl.module.less";
 import MainLayout from "./index";
 
 beforeEach(() => {
@@ -112,7 +111,9 @@ describe("左侧导航接缝", () => {
     expect(button.querySelector("svg")?.getAttribute("class")).toContain(
       "chevron-left",
     );
-    expect(container.querySelector(`.${styles.line}`)).toBeTruthy();
+    expect(
+      container.querySelector('[data-slot="rail-edge-line"]'),
+    ).toBeTruthy();
     expect(
       screen.queryByRole("button", { name: "展开对话历史" }),
     ).not.toBeInTheDocument();

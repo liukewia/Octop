@@ -1,4 +1,5 @@
 import { App } from "@/ui";
+import { cn } from "@octop/ui";
 import { Bell } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -32,7 +33,6 @@ import {
 } from "../utils/dashboardPushToast";
 import { peekSystemNotifyRegistration } from "../sw-register";
 import { publicUrl } from "../utils/publicUrl";
-import styles from "./useDashboardPushToast.module.less";
 
 const PING_INTERVAL_MS = 25_000;
 const MAX_RETRY_MS = 15_000;
@@ -81,7 +81,7 @@ function PushToastIcon({ agent }: { agent?: OctopAgent }) {
       <Bell size={16} />
     );
   return (
-    <span className={styles.icon}>
+    <span className="flex size-6 shrink-0 items-center justify-center rounded-md text-[var(--push-accent,var(--primary))]">
       <SharedAvatarMark {...incomingShareProps(agent)}>
         <ManagedAvatarMark runner={managedRunnerId(agent)}>
           {icon}
@@ -155,23 +155,32 @@ export function useDashboardPushToast(): void {
       notificationRef.current.open({
         key: noticeKey,
         placement: "bottomRight",
-        className: styles.notice,
+        className: cn(
+          "cursor-pointer !rounded-xl !border !border-border/60 !border-l-4 !border-l-[var(--push-accent,var(--primary))]",
+          "!shadow-[0_10px_28px_rgba(15,23,42,0.1),0_2px_8px_rgba(15,23,42,0.04)] transition-shadow duration-200",
+          "hover:!shadow-[0_14px_32px_rgba(15,23,42,0.14),0_4px_10px_rgba(15,23,42,0.06)]",
+          "dark:!border-border dark:!shadow-[0_4px_16px_rgba(0,0,0,0.3)] dark:hover:!shadow-[0_6px_20px_rgba(0,0,0,0.38)]",
+        ),
         style: {
           ["--push-accent" as string]: accent,
         },
         message: (
-          <span className={styles.header}>
+          <span className="flex min-w-0 items-center gap-2.5">
             <PushToastIcon agent={agent} />
-            <span className={styles.title}>{pushTitle(parsed)}</span>
+            <span className="min-w-0 text-[13px] font-medium leading-[1.4] text-foreground">
+              {pushTitle(parsed)}
+            </span>
           </span>
         ),
         description: (
           <>
-            <span className={styles.body}>{truncatePushText(parsed.text)}</span>
+            <span className="mt-0.5 line-clamp-4 overflow-hidden pl-[34px] text-[13px] leading-[1.55] break-words whitespace-pre-wrap text-foreground/80">
+              {truncatePushText(parsed.text)}
+            </span>
             {extra === "enable" ? (
               <button
                 type="button"
-                className={styles.enable}
+                className="mt-2.5 ml-[34px] inline-flex cursor-pointer items-center rounded-md border border-[var(--push-accent,var(--primary))] bg-transparent px-2.5 py-1 text-left font-sans text-xs leading-[1.4] text-[var(--push-accent,var(--primary))] hover:bg-[color-mix(in_srgb,var(--push-accent,var(--primary))_12%,transparent)]"
                 onClick={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
@@ -190,7 +199,7 @@ export function useDashboardPushToast(): void {
             ) : null}
             {extra === "enabled" ? (
               <span
-                className={`${styles.status} ${styles.statusEnabled}`}
+                className="mt-2 ml-[34px] block text-xs leading-[1.45] text-[var(--push-accent,var(--primary))]"
                 onClick={(event) => event.stopPropagation()}
               >
                 {tRef.current("chat.pushToast.enabled")}
@@ -198,7 +207,7 @@ export function useDashboardPushToast(): void {
             ) : null}
             {extra === "denied" ? (
               <span
-                className={styles.status}
+                className="mt-2 ml-[34px] block text-xs leading-[1.45] text-foreground/80"
                 onClick={(event) => event.stopPropagation()}
               >
                 {tRef.current("chat.pushToast.denied")}

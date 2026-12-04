@@ -1,12 +1,11 @@
 import { useCallback } from "react";
 import { Tooltip } from "@/ui";
+import { cn } from "@octop/ui";
 import { Copy } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 
 import { message } from "@/utils/message";
 import { copyText } from "@/utils/copyText";
-import styles from "./CopyableResourceId.module.less";
 
 type CopyableResourceIdProps = {
   label: string;
@@ -39,16 +38,31 @@ export function CopyableResourceId({
     <Tooltip title={copyTitle ?? t("common.copy")}>
       <button
         type="button"
-        className={cx(inline ? styles.inlineRoot : styles.root, className)}
+        className={cn(
+          inline
+            ? "m-0 inline-flex max-w-full cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-left text-xs leading-[1.5715] text-muted-foreground transition-colors duration-150 hover:text-foreground/80"
+            : "group m-0 flex max-w-full cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-left text-muted-foreground transition-colors duration-150 hover:text-foreground/80",
+          className,
+        )}
         onClick={() => void copy()}
       >
-        <span className={inline ? styles.inlineText : styles.label}>
+        <span
+          className={
+            inline
+              ? "min-w-0 truncate"
+              : "shrink-0 text-[10px] font-medium tracking-[0.04em] uppercase opacity-75"
+          }
+        >
           {inline ? (valueOnly ? value : `${label}: ${value}`) : label}
         </span>
-        {!inline ? <span className={styles.value}>{value}</span> : null}
+        {!inline ? (
+          <span className="truncate font-mono text-[11px] text-foreground/80 transition-colors duration-150 group-hover:text-foreground">
+            {value}
+          </span>
+        ) : null}
         <Copy
           size={inline ? 12 : 11}
-          className={inline ? styles.inlineIcon : styles.icon}
+          className={inline ? "shrink-0 opacity-55" : "shrink-0 opacity-50"}
           aria-hidden
         />
       </button>

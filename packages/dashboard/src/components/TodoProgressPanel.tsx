@@ -5,27 +5,26 @@ import {
   Loader2,
   XCircle,
 } from "lucide-react";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
-import cx from "classnames";
 import {
   countCompletedTodos,
   type TodoListItem,
 } from "../utils/parseWriteTodos";
-import styles from "./TodoProgressPanel.module.less";
 
 function statusIcon(status: TodoListItem["status"], isStreaming: boolean) {
   if (status === "in_progress" && isStreaming) {
-    return <Loader2 size={16} className={styles.todoStatusInProgressSpin} />;
+    return <Loader2 size={16} className="animate-spin text-info" />;
   }
   switch (status) {
     case "completed":
-      return <CheckCircle2 size={16} className={styles.todoStatusCompleted} />;
+      return <CheckCircle2 size={16} className="text-success" />;
     case "in_progress":
-      return <CircleDot size={16} className={styles.todoStatusInProgress} />;
+      return <CircleDot size={16} className="text-info" />;
     case "cancelled":
-      return <XCircle size={16} className={styles.todoStatusCancelled} />;
+      return <XCircle size={16} className="text-destructive" />;
     default:
-      return <Circle size={16} className={styles.todoStatusPending} />;
+      return <Circle size={16} className="text-muted-foreground" />;
   }
 }
 
@@ -47,17 +46,18 @@ export function TodoListView({
 
   return (
     <div
-      className={cx(
-        styles.todoListBlock,
-        variant === "panel" && styles.todoProgressPanel,
+      className={cn(
+        "mt-2 rounded-[10px] border border-border/60 bg-muted px-3 py-2.5",
+        variant === "panel" &&
+          "mt-0 mb-2.5 border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
         className,
       )}
     >
-      <div className={styles.todoListHeader}>
-        <div className={styles.todoListTitle}>
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <div className="text-xs font-semibold text-foreground/80">
           {t("chatUsage.todoListTitle", "Task progress")}
         </div>
-        <div className={styles.todoListSummary}>
+        <div className="text-[11px] whitespace-nowrap text-muted-foreground">
           {t("chatUsage.todoListSummary", {
             completed,
             total: items.length,
@@ -65,25 +65,26 @@ export function TodoListView({
           })}
         </div>
       </div>
-      <ul className={styles.todoListItems}>
+      <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {items.map((item) => (
-          <li key={item.id} className={styles.todoListItem}>
-            <span className={styles.todoListIcon}>
+          <li
+            key={item.id}
+            className="grid grid-cols-[18px_minmax(0,1fr)_auto] items-start gap-2"
+          >
+            <span className="mt-px inline-flex">
               {statusIcon(item.status, isStreaming)}
             </span>
             <span
-              className={cx(
-                styles.todoListText,
-                item.status === "completed"
-                  ? styles.todoListTextCompleted
-                  : item.status === "cancelled"
-                  ? styles.todoListTextCancelled
-                  : "",
+              className={cn(
+                "text-[13px] leading-[1.45] break-words",
+                item.status === "completed" || item.status === "cancelled"
+                  ? "text-muted-foreground line-through"
+                  : "text-foreground",
               )}
             >
               {item.content}
             </span>
-            <span className={styles.todoListStatus}>
+            <span className="text-[11px] whitespace-nowrap text-muted-foreground">
               {t(`chatUsage.todoStatus.${item.status}`, item.status)}
             </span>
           </li>
@@ -107,9 +108,7 @@ export function TodoProgressPanel({
       items={items}
       isStreaming={isStreaming}
       variant="panel"
-      className={
-        followingProcessSummary ? styles.followingProcessSummary : undefined
-      }
+      className={followingProcessSummary ? "mt-1.5" : undefined}
     />
   );
 }

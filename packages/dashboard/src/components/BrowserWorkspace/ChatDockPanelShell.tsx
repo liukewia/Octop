@@ -18,7 +18,7 @@ import {
   PictureInPicture2,
   X,
 } from "lucide-react";
-import cx from "classnames";
+import { cn } from "@octop/ui";
 import { beginPointerDragSession } from "../../hooks/usePointerDragSession";
 import type { PanelMode } from "./index";
 import { useDesktopChromeStyle } from "../../hooks/useDesktopChrome";
@@ -29,7 +29,6 @@ import {
   windowControlsEndSpacerPx,
 } from "../../utils/desktopChrome";
 import { isDesktopShell } from "../../utils/desktopBridge";
-import styles from "./ChatBrowserPanel.module.less";
 
 interface ChatDockPanelShellProps {
   mode: PanelMode;
@@ -52,8 +51,8 @@ const POPUP_MIN_W = 360;
 const POPUP_MIN_H = 280;
 
 /**
- * Stacking for floating dock. Keep CSS (ChatBrowserPanel.module.less) in sync:
- *   .popupMask  / .popup  use the same numbers.
+ * Stacking for floating dock. Keep inline Tailwind z-index classes (z-[1100] mask / z-[1101] popup)
+ * and popup z-index hierarchy in sync:
  * Antd Dropdown defaults (~1050) sit *under* the panel without POPUP_Z.menu.
  */
 const POPUP_Z = {
@@ -238,7 +237,7 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
         target.closest('[data-slot="select-trigger"]') ||
         target.closest('[data-slot="segmented"]') ||
         target.closest('[data-slot="dropdown-trigger"]') ||
-        target.closest(`.${styles.popupResizeHandle}`)
+        target.closest('[data-slot="dock-popup-resize-handle"]')
       ) {
         return;
       }
@@ -445,31 +444,44 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
     [mode, t],
   );
 
+  const toolbarIconBtnClass =
+    "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 leading-none text-foreground/80 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
   const panel = (
     <div
       ref={panelRef}
       data-dock-panel=""
-      className={cx(
-        styles.chatBrowserPanel,
-        styles[mode],
-        popupPos && !popupFullscreen && styles.popupPlaced,
-        isPopupDragging && styles.popupDragging,
-        isPopupResizing && styles.popupResizing,
-        popupFullscreen && styles.popupFullscreen,
+      className={cn(
+        "relative flex h-full flex-col bg-background text-foreground",
+        mode === "bottom" &&
+          "min-h-[200px] w-full shrink-0 overflow-hidden border-t border-l-0 border-border",
+        mode === "right" &&
+          "min-w-0 max-w-[max(0px,calc(100%-var(--chat-main-min,320px)-6px))] shrink overflow-hidden border-l border-border",
+        mode === "popup" &&
+          "fixed top-1/2 left-1/2 z-[1101] h-[600px] max-h-[calc(100vh-48px)] w-[720px] max-w-[calc(100vw-48px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md border border-border shadow-lg",
+        mode === "popup" && popupPos && !popupFullscreen && "translate-x-0 translate-y-0",
+        isPopupDragging && "pointer-events-none select-none",
+        isPopupResizing && "select-none",
+        popupFullscreen &&
+          "!inset-0 !top-0 !right-0 !bottom-0 !left-0 !h-screen !max-h-screen !w-screen !max-w-screen !translate-x-0 !translate-y-0 !rounded-none !border-0 !shadow-none",
       )}
       style={popupStyle}
     >
       <div
-        className={styles.toolbar}
+        className="octop-dock-toolbar relative z-[2] box-border flex h-[var(--fn-chat-chrome-height,57px)] max-h-[var(--fn-chat-chrome-height,57px)] min-h-[var(--fn-chat-chrome-height,57px)] flex-[0_0_var(--fn-chat-chrome-height,57px)] cursor-grab items-center gap-2 overflow-hidden border-b-0 bg-background pr-3 pl-4 text-foreground active:cursor-grabbing"
         onPointerDown={handlePopupDragStart}
         style={toolbarStyle}
       >
-        <div className={styles.toolbarTitle}>{title}</div>
-        <div className={styles.toolbarSpacer} />
+        <div className="octop-dock-toolbar-title flex max-w-none min-w-0 flex-1 items-center gap-2 overflow-hidden text-sm leading-[1.3] font-normal text-[var(--chat-title-color,var(--foreground))]">
+          {title}
+        </div>
+        <div className="min-w-0 flex-1" />
         {toolbarActions ? (
-          <div className={styles.toolbarActions}>{toolbarActions}</div>
+          <div className="octop-dock-toolbar-actions flex min-h-0 min-w-0 shrink items-center gap-1.5 overflow-x-auto">
+            {toolbarActions}
+          </div>
         ) : null}
-        <div className={styles.toolbarModes}>
+        <div className="flex shrink-0 items-center gap-0.5">
           {mode === "popup" && (
             <Tooltip
               title={
@@ -480,7 +492,7 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
             >
               <button
                 type="button"
-                className={styles.toolbarIconBtn}
+                className={toolbarIconBtnClass}
                 onClick={togglePopupFullscreen}
                 onPointerDown={(e) => e.stopPropagation()}
                 aria-label={
@@ -512,13 +524,11 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
             overlayStyle={
               mode === "popup" ? { zIndex: POPUP_Z.menu } : undefined
             }
-            overlayClassName={
-              mode === "popup" ? styles.popupLayoutDropdown : undefined
-            }
+            overlayClassName={mode === "popup" ? "!z-[2100]" : undefined}
           >
             <button
               type="button"
-              className={styles.toolbarIconBtn}
+              className={toolbarIconBtnClass}
               aria-label={t("browserWorkspace.panelLayout", "面板布局")}
               onPointerDown={(e) => e.stopPropagation()}
             >
@@ -527,7 +537,7 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
           </Dropdown>
           <button
             type="button"
-            className={styles.toolbarIconBtn}
+            className={toolbarIconBtnClass}
             onClick={onClose}
             onPointerDown={(e) => e.stopPropagation()}
             aria-label={t("common.close", "关闭")}
@@ -539,7 +549,7 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
           <span
             {...{ [WINDOW_CONTROLS_SPACER_ATTR]: "" }}
             aria-hidden
-            className={styles.windowControlsSpacer}
+            className="h-px shrink-0"
             style={{ width: windowControlsSpacerPx }}
           />
         ) : null}
@@ -547,7 +557,8 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
       {children}
       {mode === "popup" && !popupFullscreen && (
         <div
-          className={styles.popupResizeHandle}
+          data-slot="dock-popup-resize-handle"
+          className="absolute right-0 bottom-0 z-[5] size-4 cursor-nwse-resize touch-none after:absolute after:right-[3px] after:bottom-[3px] after:size-2 after:border-r-2 after:border-b-2 after:border-muted-foreground/70 after:opacity-70 after:content-[''] hover:after:border-foreground hover:after:opacity-100"
           onPointerDown={handlePopupResizeStart}
           role="separator"
           aria-orientation="horizontal"
@@ -564,9 +575,9 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
   return (
     <>
       <div
-        className={cx(
-          styles.popupMask,
-          popupFullscreen && styles.popupMaskFullscreen,
+        className={cn(
+          "fixed inset-0 z-[1100] bg-black/45 dark:bg-black/65",
+          popupFullscreen && "!bg-black/85",
         )}
         onClick={handleMaskClick}
         aria-hidden

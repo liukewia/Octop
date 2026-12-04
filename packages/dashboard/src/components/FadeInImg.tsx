@@ -1,7 +1,6 @@
+import { cn } from "@octop/ui";
 import { useCallback, useState } from "react";
 import type { ImgHTMLAttributes } from "react";
-import cx from "classnames";
-import styles from "./FadeInImg.module.less";
 
 type FadeInImgProps = ImgHTMLAttributes<HTMLImageElement>;
 
@@ -28,7 +27,11 @@ export function FadeInImg({ className, src, onLoad, ...rest }: FadeInImgProps) {
       {...rest}
       ref={ref}
       src={src}
-      className={cx(styles.img, shown && styles.ready, className)}
+      className={cn(
+        "transition-opacity duration-[320ms] ease-in-out motion-reduce:opacity-100 motion-reduce:transition-none",
+        shown ? "opacity-100" : "opacity-0",
+        className,
+      )}
       onLoad={(event) => {
         reveal(event.currentTarget);
         onLoad?.(event);

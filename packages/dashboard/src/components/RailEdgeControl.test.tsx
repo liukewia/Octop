@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import RailEdgeControl from "./RailEdgeControl";
-import styles from "./RailEdgeControl.module.less";
 
 describe("RailEdgeControl", () => {
   it("points left while expanded and reveals on the edge", () => {
@@ -18,7 +17,8 @@ describe("RailEdgeControl", () => {
     expect(button.querySelector("svg")?.getAttribute("class")).toContain(
       "chevron-left",
     );
-    expect(button.closest(`.${styles.edge}`)).toHaveClass(styles.edgeEnd);
+    const edge = button.closest('[data-slot="rail-edge"]');
+    expect(edge).toHaveAttribute("data-side", "end");
   });
 
   it("puts the resize grip on the upper stretch of the line", () => {
@@ -33,7 +33,7 @@ describe("RailEdgeControl", () => {
     );
 
     const grip = screen.getByRole("separator", { name: "调整侧栏宽度" });
-    expect(grip).toHaveClass(styles.resizeGrip);
+    expect(grip).toHaveAttribute("data-slot", "rail-edge-resize-grip");
     fireEvent.pointerDown(grip, { button: 0, pointerId: 1, clientX: 20 });
     expect(onResizeStart).toHaveBeenCalledTimes(1);
   });

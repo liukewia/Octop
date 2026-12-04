@@ -4,7 +4,6 @@ import { applyUpdate, hasPendingAppUpdate } from "../../pwa";
 import { updateApi } from "../../api/modules/update";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { userCan } from "../../utils/permissions";
-import styles from "./index.module.less";
 
 /**
  * Dismissal flag for the current tab. The waiting Service Worker survives a
@@ -86,14 +85,23 @@ export default function PwaUpdatePrompt() {
   };
 
   return (
-    <div className={styles.banner} role="alert" aria-live="polite">
-      <span className={styles.icon}>✨</span>
-      <span className={styles.text}>{t("pwa.updateReady")}</span>
-      <button className={styles.btnPrimary} onClick={handleUpdate}>
+    <div
+      className="fixed bottom-[calc(20px+env(safe-area-inset-bottom,0px))] left-1/2 z-[9999] flex max-w-[calc(100vw-24px)] -translate-x-1/2 flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card px-4 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] animate-[octop-banner-slide-up_0.25s_ease]"
+      role="alert"
+      aria-live="polite"
+    >
+      <span className="shrink-0 text-base">✨</span>
+      <span className="text-[13px] font-medium text-foreground">
+        {t("pwa.updateReady")}
+      </span>
+      <button
+        className="shrink-0 cursor-pointer rounded-full border-0 bg-primary px-3.5 py-[5px] text-xs font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary/90"
+        onClick={handleUpdate}
+      >
         {t("pwa.updateNow")}
       </button>
       <button
-        className={styles.btnGhost}
+        className="shrink-0 cursor-pointer rounded-full border-0 bg-transparent px-2 py-1 text-[13px] leading-none text-muted-foreground transition-colors duration-150 hover:text-foreground/80"
         onClick={handleDismiss}
         aria-label={t("pwa.later")}
       >

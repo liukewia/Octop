@@ -1,9 +1,9 @@
 import { useEffect, useSyncExternalStore, useState } from "react";
 import { createPortal } from "react-dom";
 import { Tooltip } from "@/ui";
+import { cn } from "@octop/ui";
 import { useTranslation } from "react-i18next";
 import { Download, MonitorDown, Share, X } from "lucide-react";
-import cx from "classnames";
 import {
   subscribePwaPrompt,
   getPwaInstallSnapshot,
@@ -11,7 +11,24 @@ import {
   waitForInstallPrompt,
 } from "../../pwa-prompt";
 import { isDesktopShell } from "../../utils/desktopBridge";
-import styles from "./index.module.less";
+
+const GUIDE_CLOSE_CLASS =
+  "absolute top-4 right-4 z-[1] flex size-7 cursor-pointer items-center justify-center rounded-full border-0 bg-muted text-muted-foreground transition-all duration-150 hover:bg-secondary hover:text-foreground/80";
+
+const GUIDE_TITLE_CLASS =
+  "mt-0 mr-9 mb-2 ml-0 text-[17px] leading-[1.4] font-semibold text-foreground";
+
+const GUIDE_DESC_CLASS =
+  "mt-0 mr-0 mb-5 ml-0 text-[13px] leading-[1.6] text-muted-foreground";
+
+const GUIDE_LIST_CLASS =
+  "m-0 mb-5 flex list-none flex-col gap-3.5 p-0 [&_li]:flex [&_li]:items-start [&_li]:gap-3 [&_li]:text-sm [&_li]:leading-[1.55] [&_li]:text-foreground/80";
+
+const GUIDE_STEP_CLASS =
+  "mt-px flex size-[26px] shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground";
+
+const GUIDE_INLINE_ICON_CLASS =
+  "mx-0.5 my-0 inline-block align-middle text-primary";
 
 const DISMISSED_KEY = "pwa:install-dismissed";
 const IOS_SHOWN_KEY = "pwa:ios-guide-shown";
@@ -38,7 +55,7 @@ export function IosGuide({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   return createPortal(
     <div
-      className={styles.iosOverlay}
+      className="fixed inset-0 z-[10000] flex items-end justify-center overflow-y-auto bg-black/55 p-[max(16px,env(safe-area-inset-top))_max(16px,env(safe-area-inset-right))_max(16px,env(safe-area-inset-bottom))_max(16px,env(safe-area-inset-left))] animate-[octop-fade-in_0.2s_ease]"
       role="dialog"
       aria-modal="true"
       aria-label={t("pwa.addToHomeScreen", "添加到主屏幕")}
@@ -46,39 +63,41 @@ export function IosGuide({ onClose }: { onClose: () => void }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className={styles.iosSheet}>
+      <div className="relative mt-auto w-full max-w-[480px] rounded-t-[20px] border-t border-border bg-card px-6 pt-7 pb-10 animate-[octop-slide-up_0.25s_ease]">
         <button
-          className={styles.guideClose}
+          className={GUIDE_CLOSE_CLASS}
           onClick={onClose}
           aria-label={t("pwa.close", "关闭")}
         >
           <X size={18} />
         </button>
-        <div className={styles.guideTitle}>
+        <div className={GUIDE_TITLE_CLASS}>
           {t("pwa.addToHomeScreen", "添加到主屏幕")}
         </div>
-        <p className={styles.guideDesc}>
+        <p className={GUIDE_DESC_CLASS}>
           {t("pwa.installAsAppDesc", "将 Octop 安装为 App，随时一键打开。")}
         </p>
-        <ol className={styles.guideList}>
+        <ol className={GUIDE_LIST_CLASS}>
           <li>
-            <span className={styles.guideStep}>1</span>
+            <span className={GUIDE_STEP_CLASS}>1</span>
             <span>
               {t("pwa.iosStep1Prefix", "点击底部工具栏的")}{" "}
-              <Share size={14} className={styles.guideInlineIcon} />{" "}
+              <Share size={14} className={GUIDE_INLINE_ICON_CLASS} />{" "}
               {t("pwa.iosStep1Suffix", "分享按钮")}
             </span>
           </li>
           <li>
-            <span className={styles.guideStep}>2</span>
+            <span className={GUIDE_STEP_CLASS}>2</span>
             <span>{t("pwa.iosStep2", "向下滚动，点击「添加到主屏幕」")}</span>
           </li>
           <li>
-            <span className={styles.guideStep}>3</span>
+            <span className={GUIDE_STEP_CLASS}>3</span>
             <span>{t("pwa.iosStep3", "点击右上角「添加」完成安装")}</span>
           </li>
         </ol>
-        <div className={styles.iosArrow}>↓</div>
+        <div className="text-center text-2xl text-primary animate-[octop-bounce_1s_infinite]">
+          ↓
+        </div>
       </div>
     </div>,
     document.body,
@@ -92,7 +111,7 @@ export function DesktopInstallGuide({ onClose }: { onClose: () => void }) {
   const isEdge = /edg/i.test(navigator.userAgent);
   return createPortal(
     <div
-      className={styles.desktopOverlay}
+      className="fixed inset-0 z-[10000] box-border flex items-center justify-center overflow-y-auto bg-black/55 p-[max(24px,env(safe-area-inset-top))_max(24px,env(safe-area-inset-right))_max(24px,env(safe-area-inset-bottom))_max(24px,env(safe-area-inset-left))] animate-[octop-fade-in_0.2s_ease]"
       role="dialog"
       aria-modal="true"
       aria-label={t("pwa.installDesktopApp", "安装为桌面应用")}
@@ -100,34 +119,34 @@ export function DesktopInstallGuide({ onClose }: { onClose: () => void }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className={styles.desktopSheet}>
+      <div className="relative m-auto box-border max-h-[min(560px,calc(100dvh-48px))] w-full max-w-[440px] shrink-0 overflow-y-auto rounded-2xl border border-border bg-card px-6 pt-7 pb-6 shadow-[0_16px_48px_rgba(0,0,0,0.35)]">
         <button
-          className={styles.guideClose}
+          className={GUIDE_CLOSE_CLASS}
           onClick={onClose}
           aria-label={t("pwa.close", "关闭")}
         >
           <X size={18} />
         </button>
-        <div className={styles.guideTitle}>
+        <div className={GUIDE_TITLE_CLASS}>
           {t("pwa.installDesktopApp", "安装为桌面应用")}
         </div>
-        <p className={styles.guideDesc}>
+        <p className={GUIDE_DESC_CLASS}>
           {t(
             "pwa.desktopGuideDesc",
             "浏览器尚未准备好一键安装。请按以下方式操作，或刷新页面后再点 Header 中的安装按钮。",
           )}
         </p>
-        <ol className={styles.guideList}>
+        <ol className={GUIDE_LIST_CLASS}>
           <li>
-            <span className={styles.guideStep}>1</span>
+            <span className={GUIDE_STEP_CLASS}>1</span>
             <span>
               {t("pwa.desktopStep1Prefix", "查看地址栏右侧的")}{" "}
-              <MonitorDown size={14} className={styles.guideInlineIcon} />{" "}
+              <MonitorDown size={14} className={GUIDE_INLINE_ICON_CLASS} />{" "}
               {t("pwa.desktopStep1Suffix", "安装图标并点击")}
             </span>
           </li>
           <li>
-            <span className={styles.guideStep}>2</span>
+            <span className={GUIDE_STEP_CLASS}>2</span>
             <span>
               {t("pwa.desktopStep2", {
                 action: isEdge
@@ -137,13 +156,13 @@ export function DesktopInstallGuide({ onClose }: { onClose: () => void }) {
             </span>
           </li>
           <li>
-            <span className={styles.guideStep}>3</span>
+            <span className={GUIDE_STEP_CLASS}>3</span>
             <span>
               {t("pwa.desktopStep3", "确认安装后，可从桌面或程序坞一键打开")}
             </span>
           </li>
         </ol>
-        <p className={styles.guideHint}>
+        <p className="m-0 text-xs leading-[1.6] text-muted-foreground">
           {t(
             "pwa.desktopHint",
             "通过局域网 IP 访问时需使用 HTTPS，否则浏览器不会提供安装选项。",
@@ -234,11 +253,12 @@ export default function PwaInstallPrompt({
     ? t("pwa.addToHomeScreen", "添加到主屏幕")
     : t("pwa.installDesktopApp", "安装为桌面应用");
 
-  const btnClass = cx(
-    chatFloat && styles.installBtnChatFloat,
-    !chatFloat && styles.installBtn,
-    !chatFloat && compact && styles.installBtnCompact,
-  );
+  const btnClass = chatFloat
+    ? "inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-background p-0 text-foreground/80 opacity-72 shadow-[0_2px_8px_rgba(0,0,0,0.1)] transition-all duration-150 hover:scale-[1.06] hover:border-[color-mix(in_srgb,var(--primary)_45%,var(--border))] hover:bg-[color-mix(in_srgb,var(--primary)_12%,var(--accent))] hover:text-primary hover:opacity-100 hover:shadow-[0_4px_14px_rgba(0,0,0,0.16)] active:scale-[0.98] disabled:cursor-wait disabled:opacity-55"
+    : cn(
+        "box-border inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center gap-[5px] rounded-full border border-border bg-transparent px-3 text-[13px] font-medium whitespace-nowrap text-foreground/80 no-underline transition-all duration-150 hover:border-primary hover:bg-muted hover:text-primary disabled:cursor-wait disabled:opacity-55",
+        compact && "w-[34px] border-transparent bg-muted p-0",
+      );
 
   const button = (
     <button
@@ -251,10 +271,10 @@ export default function PwaInstallPrompt({
       <Download
         size={chatFloat ? 20 : compact ? 15 : 16}
         strokeWidth={chatFloat ? 2.1 : 1.8}
-        className={styles.installIcon}
+        className="block shrink-0"
       />
       {!compact && !chatFloat && (
-        <span className={styles.label}>{t("pwa.install", "安装")}</span>
+        <span className="max-[480px]:hidden">{t("pwa.install", "安装")}</span>
       )}
     </button>
   );
@@ -263,7 +283,9 @@ export default function PwaInstallPrompt({
     <>
       <Tooltip title={tooltipTitle} placement={chatFloat ? "left" : "top"}>
         {chatFloat ? (
-          <span className={styles.chatFloatBtnWrap}>{button}</span>
+          <span className="relative inline-flex items-center leading-none">
+            {button}
+          </span>
         ) : (
           button
         )}
