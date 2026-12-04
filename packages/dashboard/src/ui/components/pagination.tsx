@@ -97,9 +97,9 @@ export function Pagination({
   };
 
   const buttonClass = cn(
-    "inline-flex items-center justify-center rounded-md border border-transparent text-[12px] tabular-nums text-foreground/75 transition-colors",
-    "hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
-    size === "small" ? "size-6" : "size-7",
+    "inline-flex items-center justify-center rounded-md border border-transparent text-sm font-medium tabular-nums transition-colors",
+    "hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50",
+    size === "small" ? "size-8" : "size-9",
   );
 
   if (simple) {
@@ -113,7 +113,7 @@ export function Pagination({
         >
           <ChevronLeftIcon className="size-3.5" />
         </button>
-        <span className="px-1 text-[12px] tabular-nums text-foreground/80">
+        <span className="px-1 text-sm tabular-nums text-muted-foreground">
           {current} / {totalPages}
         </span>
         <button
@@ -141,7 +141,7 @@ export function Pagination({
       style={style}
     >
       {showTotal ? (
-        <span className="mr-1 text-[12px] text-muted-foreground">
+        <span className="mr-1 text-sm text-muted-foreground">
           {showTotal(total, [
             Math.min((current - 1) * pageSize + 1, total),
             Math.min(current * pageSize, total),
@@ -168,7 +168,7 @@ export function Pagination({
               buttonClass,
               "border",
               page === current
-                ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                ? "border-input bg-background text-foreground shadow-xs hover:bg-accent hover:text-accent-foreground"
                 : "border-transparent",
             )}
           >
@@ -177,7 +177,7 @@ export function Pagination({
         ) : (
           <span
             key={`${page}-${index}`}
-            className="px-1 text-[12px] text-muted-foreground"
+            className="px-1 text-sm text-muted-foreground"
           >
             ···
           </span>
@@ -209,7 +209,7 @@ export function Pagination({
         </div>
       ) : null}
       {showQuickJumper ? (
-        <label className="flex items-center gap-1 text-[12px] text-muted-foreground">
+        <label className="flex items-center gap-1 text-sm text-muted-foreground">
           Go to
           <input
             type="number"
@@ -220,7 +220,7 @@ export function Pagination({
               const value = Number((event.target as HTMLInputElement).value);
               if (!Number.isNaN(value)) goto(value);
             }}
-            className="h-7 w-12 rounded-md border border-input bg-background px-1.5 text-center text-[12px] outline-none focus-visible:border-ring"
+            className="h-8 w-12 rounded-md border border-input bg-transparent px-2 text-center text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
           />
         </label>
       ) : null}

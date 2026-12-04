@@ -207,7 +207,7 @@ function ModalComponent({
             aria-labelledby={titleId}
             tabIndex={-1}
             className={cn(
-              "relative flex w-full flex-col rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl outline-none transition-all duration-150",
+              "relative flex w-full flex-col gap-4 rounded-lg border bg-background p-6 text-popover-foreground shadow-lg outline-none transition-all duration-150",
               entered
                 ? "translate-y-0 scale-100 opacity-100"
                 : "translate-y-2 scale-[0.98] opacity-0",
@@ -225,14 +225,14 @@ function ModalComponent({
             {title !== undefined || closable ? (
               <div
                 className={cn(
-                  "flex items-start justify-between gap-4 px-5 pb-2 pt-4",
+                  "flex items-start justify-between gap-4",
                   classNames?.header,
                 )}
                 style={styles?.header}
               >
                 <div
                   id={titleId}
-                  className="min-w-0 text-[15px] font-semibold leading-6 text-foreground"
+                  className="min-w-0 text-lg font-semibold leading-none text-foreground"
                 >
                   {title}
                 </div>
@@ -241,7 +241,7 @@ function ModalComponent({
                     type="button"
                     aria-label="Close"
                     onClick={() => onCancel?.()}
-                    className="-mr-1 -mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     <XIcon className="size-4" />
                   </button>
@@ -250,7 +250,7 @@ function ModalComponent({
             ) : null}
             <div
               className={cn(
-                "min-h-0 flex-1 overflow-y-auto px-5 py-3 text-[13px] leading-6 text-foreground/85",
+                "min-h-0 flex-1 overflow-y-auto text-sm text-muted-foreground",
                 classNames?.body,
               )}
               style={styles?.body}
@@ -260,7 +260,7 @@ function ModalComponent({
             {defaultFooter ? (
               <div
                 className={cn(
-                  "flex items-center justify-end gap-2 px-5 pb-4 pt-3",
+                  "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
                   classNames?.footer,
                 )}
                 style={styles?.footer}
@@ -426,7 +426,7 @@ function ConfirmHost() {
                 {entry.icon}
               </span>
             ) : null}
-            <div className="min-w-0 flex-1 text-foreground/80">
+            <div className="min-w-0 flex-1 text-sm text-muted-foreground">
               {entry.content ?? entry.children}
             </div>
           </div>

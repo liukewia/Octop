@@ -60,7 +60,7 @@ export function Alert({
     <div
       role="alert"
       className={cn(
-        "flex w-full items-start gap-2 rounded-lg border px-3 py-2 text-[13px]",
+        "flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-sm",
         alertStyles[type],
         banner && "rounded-none border-x-0",
         className,
@@ -76,7 +76,7 @@ export function Alert({
           <div className="font-medium leading-5">{message}</div>
         ) : null}
         {description ? (
-          <div className="mt-0.5 text-[12px] leading-[18px] opacity-85">
+          <div className="mt-0.5 text-xs leading-4.5 opacity-90">
             {description}
           </div>
         ) : null}
@@ -149,7 +149,7 @@ export function Spin({
         />
       )}
       {tip ? (
-        <span className="text-[12px] text-muted-foreground">{tip}</span>
+        <span className="text-xs text-muted-foreground">{tip}</span>
       ) : null}
     </span>
   );
@@ -173,7 +173,7 @@ export function Spin({
           )}
         </span>
         {tip ? (
-          <span className="ml-2 text-[12px] text-muted-foreground">{tip}</span>
+          <span className="ml-2 text-xs text-muted-foreground">{tip}</span>
         ) : null}
       </span>
     );
@@ -189,7 +189,7 @@ export function Spin({
       <div
         className={cn(
           "transition-opacity",
-          show && "pointer-events-none opacity-55",
+          show && "pointer-events-none opacity-50",
         )}
       >
         {children}
@@ -466,7 +466,7 @@ export function Progress({
           />
         </svg>
         {showInfo ? (
-          <span className="absolute text-[12px] tabular-nums text-foreground/80">
+          <span className="absolute text-xs tabular-nums text-muted-foreground">
             {label}
           </span>
         ) : null}
@@ -493,7 +493,7 @@ export function Progress({
           />
         ))}
         {showInfo ? (
-          <span className="ml-2 text-[12px] tabular-nums text-foreground/70">
+          <span className="ml-2 text-xs tabular-nums text-muted-foreground">
             {label}
           </span>
         ) : null}
@@ -518,7 +518,7 @@ export function Progress({
         />
       </div>
       {showInfo ? (
-        <span className="shrink-0 text-[12px] tabular-nums text-foreground/70">
+        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
           {label}
         </span>
       ) : null}
@@ -587,7 +587,7 @@ export function Result({
         <div className="text-[16px] font-semibold text-foreground">{title}</div>
       ) : null}
       {subTitle ? (
-        <div className="mt-1 max-w-[520px] text-[13px] leading-5 text-muted-foreground">
+        <div className="mt-1 max-w-[520px] text-sm leading-5 text-muted-foreground">
           {subTitle}
         </div>
       ) : null}

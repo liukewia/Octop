@@ -758,7 +758,7 @@ export function FormItem({
       <label
         htmlFor={htmlFor ?? forId}
         className={cn(
-          "flex items-center gap-1 text-[13px] font-medium leading-5 text-foreground/85",
+          "flex items-center gap-1 text-sm font-medium leading-none text-foreground",
           (config.layout === "horizontal" || config.labelAlign === "right") &&
             "justify-end text-right",
         )}
@@ -784,7 +784,7 @@ export function FormItem({
     return (
       <div
         className={cn(
-          "flex min-w-0 flex-col gap-1.5 py-1",
+          "flex min-w-0 flex-col gap-2 py-1",
           config.layout === "horizontal" && "flex-row items-start gap-3",
           className,
         )}
@@ -802,7 +802,7 @@ export function FormItem({
             <div
               data-slot="form-item-help"
               className={cn(
-                "text-[12px] leading-4",
+                "text-sm leading-5",
                 validateStatus === "error"
                   ? "text-destructive"
                   : "text-muted-foreground",
@@ -812,7 +812,7 @@ export function FormItem({
             </div>
           ) : null}
           {extra ? (
-            <div className="text-[12px] leading-4 text-muted-foreground">
+            <div className="text-sm leading-5 text-muted-foreground">
               {extra}
             </div>
           ) : null}
@@ -930,7 +930,7 @@ export function FormItem({
           <div
             data-field-key={toPath(name).join(".")}
             className={cn(
-              "flex min-w-0 flex-col gap-1.5 py-1",
+              "flex min-w-0 flex-col gap-2 py-1",
               config.layout === "horizontal" && "flex-row items-start gap-3",
               className,
             )}
@@ -949,7 +949,7 @@ export function FormItem({
               {showError ? (
                 <div
                   className={cn(
-                    "text-[12px] leading-4",
+                    "text-sm leading-5",
                     validateStatus === "warning"
                       ? "text-warning"
                       : "text-destructive",
@@ -959,7 +959,7 @@ export function FormItem({
                 </div>
               ) : null}
               {extra ? (
-                <div className="text-[12px] leading-4 text-muted-foreground">
+                <div className="text-sm leading-5 text-muted-foreground">
                   {extra}
                 </div>
               ) : null}
@@ -1057,7 +1057,7 @@ export function FormErrorList({ errors }: { errors?: string[] }) {
   return (
     <div className="flex flex-col gap-0.5">
       {errors.map((error) => (
-        <div key={error} className="text-[12px] text-destructive">
+        <div key={error} className="text-sm text-destructive">
           {error}
         </div>
       ))}

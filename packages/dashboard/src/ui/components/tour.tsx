@@ -161,7 +161,7 @@ export function Tour({
           style={{ ...panelStyle, ...style }}
         >
           <div className="flex items-start justify-between gap-2">
-            <div className="text-[13px] font-semibold text-foreground">
+            <div className="text-sm font-semibold text-foreground">
               {step.title}
             </div>
             <button
@@ -175,7 +175,7 @@ export function Tour({
           </div>
           {step.cover ? <div className="mt-2">{step.cover}</div> : null}
           {step.description ? (
-            <div className="mt-1 text-[12px] leading-[18px] text-muted-foreground">
+            <div className="mt-1 text-sm leading-5 text-muted-foreground">
               {step.description}
             </div>
           ) : null}
@@ -183,7 +183,7 @@ export function Tour({
             {indicatorsRender ? (
               indicatorsRender(current, steps.length)
             ) : (
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {current + 1} / {steps.length}
               </span>
             )}

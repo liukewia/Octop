@@ -24,9 +24,9 @@ function titleClass(level: number) {
     case 3:
       return "text-[18px] font-semibold leading-7";
     case 4:
-      return "text-[15px] font-semibold leading-6";
+      return "text-base font-semibold leading-6";
     default:
-      return "text-[13px] font-semibold leading-5";
+      return "text-sm font-semibold leading-5";
   }
 }
 
@@ -111,11 +111,11 @@ function TypographyText({
   ) : underline ? (
     <u>{children}</u>
   ) : code ? (
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-[12px]">
+    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
       {children}
     </code>
   ) : keyboard ? (
-    <kbd className="rounded border border-border bg-muted px-1 py-0.5 font-mono text-[11px]">
+    <kbd className="rounded border border-border bg-muted px-1 py-0.5 font-mono text-xs">
       {children}
     </kbd>
   ) : mark ? (
@@ -129,7 +129,7 @@ function TypographyText({
   return (
     <span
       className={cn(
-        "text-[13px] text-foreground/85",
+        "text-sm text-foreground",
         type && textTypeClass[type],
         strong && "font-semibold text-foreground",
         italic && "italic",
@@ -181,7 +181,7 @@ function TypographyParagraph({
 }: TextProps) {
   return (
     <p
-      className={cn("m-0 text-[13px] leading-6 text-foreground/85", className)}
+      className={cn("m-0 text-sm leading-6 text-foreground", className)}
       style={style}
       {...rest}
     >
@@ -203,7 +203,7 @@ function TypographyLink({
       href={href}
       onClick={onClick}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-1 text-[13px] text-primary underline-offset-4 hover:underline",
+        "inline-flex cursor-pointer items-center gap-1 text-sm text-primary underline-offset-4 hover:underline",
         className,
       )}
       style={style}
@@ -224,7 +224,7 @@ export const Typography = {
 /* ----------------------------------- Tag ----------------------------------- */
 
 const tagPresets: Record<string, string> = {
-  default: "border-border bg-muted text-foreground/80",
+  default: "border-border bg-muted text-muted-foreground",
   success: "border-success/25 bg-success/10 text-success",
   processing: "border-info/25 bg-info/10 text-info",
   error: "border-destructive/25 bg-destructive/10 text-destructive",
@@ -288,8 +288,8 @@ export function Tag({
         ...style,
       }}
       className={cn(
-        "inline-flex max-w-full items-center gap-1 rounded-[5px] border px-1.5 py-0.5 text-[12px] leading-4",
-        preset ?? "border-border bg-muted text-foreground/80",
+        "inline-flex max-w-full items-center gap-1 rounded-sm border px-1.5 py-0.5 text-xs leading-4",
+        preset ?? "border-border bg-muted text-muted-foreground",
         !bordered && "border-transparent",
         className,
       )}
@@ -473,7 +473,7 @@ export function Divider({
   return (
     <div
       className={cn(
-        "my-3 flex w-full items-center gap-3 text-[12px] text-muted-foreground",
+        "my-3 flex w-full items-center gap-3 text-xs text-muted-foreground",
         className,
       )}
       style={style}
@@ -566,7 +566,7 @@ export function Card({
           )}
           style={{ ...headStyle, ...styles?.header }}
         >
-          <div className="min-w-0 truncate text-[13px] font-semibold text-foreground">
+          <div className="min-w-0 truncate text-sm font-semibold text-foreground">
             {title}
           </div>
           {extra ? (
@@ -595,7 +595,7 @@ export function Card({
             <div
               key={index}
               className={cn(
-                "flex flex-1 items-center justify-center py-2 text-[13px] text-foreground/70",
+                "flex flex-1 items-center justify-center py-2 text-sm text-muted-foreground",
                 index > 0 && "border-l border-border",
               )}
             >
@@ -692,7 +692,7 @@ export function Empty({
           </svg>
         )}
       </div>
-      <div className="text-[12px] text-muted-foreground">
+      <div className="text-xs text-muted-foreground">
         {description ?? "No data"}
       </div>
       {children}
@@ -769,7 +769,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center overflow-hidden bg-muted text-[clamp(10px,40%,14px)] font-medium text-foreground/80",
+        "inline-flex shrink-0 items-center justify-center overflow-hidden bg-muted text-[clamp(10px,40%,14px)] font-medium text-muted-foreground",
         shape === "circle" ? "rounded-full" : "rounded-md",
         className,
       )}
@@ -877,7 +877,7 @@ export function Badge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 text-[13px] text-foreground/80",
+          "inline-flex items-center gap-1.5 text-sm text-muted-foreground",
           className,
         )}
         style={style}
@@ -987,9 +987,7 @@ export function Descriptions({
     <div className={cn("w-full", className)} style={style}>
       {title || extra ? (
         <div className="mb-2 flex items-center justify-between gap-3">
-          <div className="text-[13px] font-semibold text-foreground">
-            {title}
-          </div>
+          <div className="text-sm font-semibold text-foreground">{title}</div>
           {extra}
         </div>
       ) : null}
@@ -1014,7 +1012,7 @@ export function Descriptions({
           >
             <div
               className={cn(
-                "shrink-0 text-[12px] text-muted-foreground",
+                "shrink-0 text-xs text-muted-foreground",
                 bordered && pad,
                 bordered && "bg-muted/50",
               )}
@@ -1026,10 +1024,7 @@ export function Descriptions({
               {colon ? <span aria-hidden="true">:</span> : null}
             </div>
             <div
-              className={cn(
-                "min-w-0 text-[13px] text-foreground/85",
-                bordered && pad,
-              )}
+              className={cn("min-w-0 text-sm text-foreground", bordered && pad)}
               style={{ ...contentStyle, ...item.contentStyle }}
             >
               {item.children}
@@ -1055,15 +1050,12 @@ Descriptions.Item = function DescriptionsItemCell({
       style={{ gridColumn: span ? `span ${span}` : undefined }}
     >
       <div
-        className="shrink-0 text-[12px] text-muted-foreground"
+        className="shrink-0 text-xs text-muted-foreground"
         style={labelStyle}
       >
         {label}
       </div>
-      <div
-        className="min-w-0 text-[13px] text-foreground/85"
-        style={contentStyle}
-      >
+      <div className="min-w-0 text-sm text-foreground" style={contentStyle}>
         {children}
       </div>
     </div>
@@ -1131,11 +1123,11 @@ function ListRoot<T>({
       {children ? (
         <div>{children}</div>
       ) : loading ? (
-        <div className="px-3 py-6 text-center text-[13px] text-muted-foreground">
+        <div className="px-3 py-6 text-center text-sm text-muted-foreground">
           Loading…
         </div>
       ) : dataSource.length === 0 ? (
-        <div className="px-3 py-8 text-center text-[13px] text-muted-foreground">
+        <div className="px-3 py-8 text-center text-sm text-muted-foreground">
           {locale?.emptyText ?? "No data"}
         </div>
       ) : (
@@ -1192,12 +1184,12 @@ function ListMeta({
       {avatar ? <div className="shrink-0">{avatar}</div> : null}
       <div className="min-w-0 flex-1">
         {title ? (
-          <div className="truncate text-[13px] font-medium text-foreground">
+          <div className="truncate text-sm font-medium text-foreground">
             {title}
           </div>
         ) : null}
         {description ? (
-          <div className="mt-0.5 text-[13px] leading-relaxed text-muted-foreground">
+          <div className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
             {description}
           </div>
         ) : null}
@@ -1308,7 +1300,7 @@ export function Steps({
                 type="button"
                 onClick={() => !item.disabled && onChange?.(index)}
                 className={cn(
-                  "flex shrink-0 items-center justify-center rounded-full border text-[12px] transition-colors",
+                  "flex shrink-0 items-center justify-center rounded-full border text-xs transition-colors",
                   size === "small" ? "size-5" : "size-6",
                   state === "finish" &&
                     "border-primary bg-primary text-primary-foreground",
@@ -1348,7 +1340,7 @@ export function Steps({
             >
               <div
                 className={cn(
-                  "text-[13px] font-medium",
+                  "text-sm font-medium",
                   state === "wait"
                     ? "text-muted-foreground"
                     : "text-foreground",
@@ -1358,7 +1350,7 @@ export function Steps({
                 {item.title}
               </div>
               {item.description ? (
-                <div className="mt-0.5 text-[12px] leading-4 text-muted-foreground">
+                <div className="mt-0.5 text-xs leading-4 text-muted-foreground">
                   {item.description}
                 </div>
               ) : null}

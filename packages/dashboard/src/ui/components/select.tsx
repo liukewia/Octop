@@ -143,8 +143,8 @@ function useMergedOptions(
 }
 
 const sizeClass: Record<string, string> = {
-  small: "min-h-7 text-[12px]",
-  middle: "min-h-8 text-[13px]",
+  small: "min-h-8 text-xs",
+  middle: "min-h-9 text-sm",
   large: "min-h-10 text-sm",
 };
 
@@ -388,7 +388,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
     return (
       <span
         key={String(val)}
-        className="inline-flex max-w-full items-center gap-1 rounded-[5px] border border-border bg-secondary/80 py-0.5 pl-1.5 pr-0.5 text-[12px] text-foreground/85"
+        className="inline-flex max-w-full items-center gap-1 rounded-sm border border-border bg-secondary/80 py-0.5 pl-1.5 pr-0.5 text-xs text-foreground"
       >
         <span className="truncate">{label}</span>
         <button
@@ -453,7 +453,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
         onMouseEnter={() => setActiveIndex(index)}
         onClick={() => commit(option)}
         className={cn(
-          "flex w-full cursor-pointer select-none items-center gap-2 rounded-[5px] px-2 py-1.5 text-[13px] text-foreground/85 transition-colors",
+          "flex w-full cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-foreground transition-colors",
           "data-[active=true]:bg-accent data-[active=true]:text-foreground",
           option.disabled && "pointer-events-none opacity-45",
           isSelected && "font-medium text-foreground",
@@ -484,7 +484,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
       {visibleOptions.map((option, groupIndex) =>
         Array.isArray(option.options) ? (
           <div key={`group-${groupIndex}`} className="pb-1">
-            <div className="px-2 py-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground/80">
+            <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
               {option.label}
             </div>
             {option.options.map((child) => {
@@ -547,15 +547,15 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
           }
         }}
         className={cn(
-          "relative flex w-full cursor-pointer flex-wrap items-center gap-1 rounded-md px-2.5 py-1 pr-8 transition-[border-color,box-shadow,background-color]",
+          "relative flex w-full cursor-pointer flex-wrap items-center gap-1 rounded-md px-3 py-1 pr-9 transition-[color,box-shadow,border-color]",
           sizeClass[size] ?? sizeClass.middle,
-          !borderless && "border border-input bg-background shadow-xs",
+          !borderless && "border border-input bg-transparent shadow-xs",
           borderless && "border border-transparent bg-transparent",
           variant === "filled" && "border border-transparent bg-muted",
-          open && !borderless && "border-ring ring-[3px] ring-ring/20",
+          open && !borderless && "border-ring ring-[3px] ring-ring/50",
           status === "error" && "border-destructive ring-destructive/20",
           status === "warning" && "border-warning ring-warning/20",
-          disabled && "cursor-not-allowed opacity-55",
+          disabled && "cursor-not-allowed opacity-50",
         )}
       >
         {prefix ? (
@@ -565,7 +565,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
           <>
             {visibleTags}
             {overflow > 0 ? (
-              <span className="rounded-[5px] bg-secondary px-1.5 py-0.5 text-[12px] text-muted-foreground">
+              <span className="rounded-sm bg-secondary px-1.5 py-0.5 text-xs text-muted-foreground">
                 +{overflow}…
               </span>
             ) : null}
@@ -574,7 +574,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
           <span
             className={cn(
               "min-w-0 flex-1 truncate py-0.5",
-              singleLabel === null && "text-muted-foreground/70",
+              singleLabel === null && "text-muted-foreground",
             )}
           >
             {singleLabel === null ? placeholder : displaySingle}
@@ -602,7 +602,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
           }}
           onKeyDown={handleKeyDown}
           className={cn(
-            "min-w-[8px] flex-1 border-0 bg-transparent p-0 text-[13px] outline-none placeholder:text-muted-foreground/70",
+            "min-w-[8px] flex-1 border-0 bg-transparent p-0 text-sm outline-none placeholder:text-muted-foreground",
             !showSearch && !multiple && "absolute inset-0 size-full opacity-0",
             !open &&
               !multiple &&
@@ -618,7 +618,7 @@ const SelectBase = forwardRef<HTMLDivElement, SelectProps>(function Select(
               : undefined
           }
         />
-        <span className="pointer-events-none absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1 text-muted-foreground/70">
+        <span className="pointer-events-none absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1 text-muted-foreground">
           {loading ? <LoadingIcon className="size-3.5 animate-spin" /> : null}
           {showClear ? (
             <button

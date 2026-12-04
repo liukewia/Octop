@@ -310,7 +310,7 @@ export function Tooltip({
               ...overlayStyle,
             }}
             className={cn(
-              "pointer-events-none max-w-[320px] rounded-[6px] bg-foreground px-2 py-1 text-[12px] leading-[18px] text-background shadow-md animate-in",
+              "pointer-events-none max-w-[320px] rounded-md bg-foreground px-3 py-1.5 text-xs text-background shadow-md animate-in",
               overlayClassName,
             )}
           >
@@ -408,12 +408,12 @@ export function Popover({
             data-slot="popover"
             style={{ ...style, ...overlayStyle }}
             className={cn(
-              "rounded-lg border border-border bg-popover p-3 text-[13px] text-popover-foreground shadow-lg animate-in",
+              "rounded-md border bg-popover p-4 text-sm text-popover-foreground shadow-md animate-in",
               overlayClassName,
             )}
           >
             {title ? (
-              <div className="mb-1.5 text-[13px] font-semibold text-foreground">
+              <div className="mb-1.5 text-sm font-semibold text-foreground">
                 {title}
               </div>
             ) : null}
@@ -535,7 +535,7 @@ export function Popconfirm({
             ref={surfaceRef}
             style={{ ...style, ...overlayStyle }}
             className={cn(
-              "w-[min(300px,calc(100vw-24px))] rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg animate-in",
+              "w-[min(300px,calc(100vw-24px))] rounded-md border bg-popover p-4 text-popover-foreground shadow-md animate-in",
               overlayClassName,
             )}
           >
@@ -544,11 +544,11 @@ export function Popconfirm({
                 <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-warning" />
               )}
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] font-medium leading-5 text-foreground">
+                <div className="text-sm font-medium leading-5 text-foreground">
                   {title}
                 </div>
                 {description ? (
-                  <div className="mt-1 text-[12px] leading-[18px] text-muted-foreground">
+                  <div className="mt-1 text-xs leading-[18px] text-muted-foreground">
                     {description}
                   </div>
                 ) : null}
@@ -704,7 +704,7 @@ export function Dropdown({
       if (item.type === "group") {
         return (
           <div key={`group-${key}`} className="pb-1">
-            <div className="px-2 py-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground/80">
+            <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
               {item.label}
             </div>
             {renderItems(item.children ?? [], nextPath)}
@@ -714,7 +714,7 @@ export function Dropdown({
       if (item.children && item.children.length > 0) {
         return (
           <div key={key} className="py-0.5">
-            <div className="flex items-center gap-2 px-2 py-1 text-[12px] text-muted-foreground">
+            <div className="flex items-center gap-2 px-2 py-1 text-xs text-muted-foreground">
               {item.icon}
               {item.label}
             </div>
@@ -735,7 +735,7 @@ export function Dropdown({
           disabled={item.disabled}
           onClick={(event) => handleItem(item, nextPath, event)}
           className={cn(
-            "flex w-full items-center gap-2 rounded-[5px] px-2 py-1.5 text-left text-[13px] text-foreground/85 transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-45",
+            "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground disabled:pointer-events-none disabled:opacity-50",
             item.danger &&
               "text-destructive hover:bg-destructive/10 hover:text-destructive",
             selected && "bg-accent/60 font-medium text-foreground",
@@ -778,7 +778,7 @@ export function Dropdown({
             ref={surfaceRef}
             style={{ ...style, ...overlayStyle }}
             className={cn(
-              "rounded-lg border border-border bg-popover text-popover-foreground shadow-lg animate-in",
+              "rounded-md border bg-popover p-1 text-popover-foreground shadow-md animate-in",
               menu?.className,
               overlayClassName,
             )}

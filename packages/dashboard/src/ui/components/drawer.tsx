@@ -145,7 +145,7 @@ export function Drawer({
   const panelClass = cn(
     "octop-drawer",
     `octop-drawer-${placement}`,
-    "absolute flex flex-col bg-popover text-popover-foreground shadow-2xl outline-none transition-transform duration-200 ease-out",
+    "absolute flex flex-col bg-background text-popover-foreground shadow-lg outline-none transition-transform duration-200 ease-out",
     placement === "right" && "inset-y-0 right-0 border-l border-border",
     placement === "left" && "inset-y-0 left-0 border-r border-border",
     placement === "top" && "inset-x-0 top-0 border-b border-border",
@@ -217,14 +217,14 @@ export function Drawer({
           <div
             className={cn(
               "octop-drawer-header",
-              "flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3",
+              "flex shrink-0 items-center justify-between gap-3 border-b px-6 py-4",
               classNames?.header,
             )}
             style={{ ...headerStyle, ...styles?.header }}
           >
             <div
               id={titleId}
-              className="min-w-0 truncate text-[14px] font-semibold leading-6 text-foreground"
+              className="min-w-0 truncate text-base font-semibold leading-none text-foreground"
             >
               {title}
             </div>
@@ -235,7 +235,7 @@ export function Drawer({
                   type="button"
                   aria-label="Close"
                   onClick={() => onClose?.()}
-                  className="octop-drawer-close flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  className="octop-drawer-close flex size-7 items-center justify-center rounded-sm text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   <XIcon className="size-4" />
                 </button>
@@ -245,13 +245,13 @@ export function Drawer({
           <div
             className={cn(
               "octop-drawer-body",
-              "min-h-0 flex-1 overflow-y-auto px-4 py-3 text-[13px]",
+              "min-h-0 flex-1 overflow-y-auto px-6 py-4 text-sm",
               classNames?.body,
             )}
             style={{ ...bodyStyle, ...styles?.body }}
           >
             {loading ? (
-              <div className="flex h-full items-center justify-center text-[13px] text-muted-foreground">
+              <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                 Loading…
               </div>
             ) : (
@@ -262,7 +262,7 @@ export function Drawer({
             <div
               className={cn(
                 "octop-drawer-footer",
-                "flex shrink-0 items-center justify-end gap-2 border-t border-border px-4 py-3",
+                "flex shrink-0 items-center justify-end gap-2 border-t px-6 py-4",
                 classNames?.footer,
               )}
               style={{ ...footerStyle, ...styles?.footer }}

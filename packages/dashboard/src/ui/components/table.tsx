@@ -387,8 +387,9 @@ export function Table<T extends object = any>({
 
   const loadingSpin =
     typeof loading === "object" ? loading.spinning !== false : loading;
-  const cellPadding =
-    size === "small" ? "px-2 py-1.5 text-[12px]" : "px-2.5 py-2.5";
+  // shadcn's default cell padding is `p-2` with `text-sm`; `size="small"`
+  // keeps antd's denser rows but at shadcn's type scale.
+  const cellPadding = size === "small" ? "px-2 py-1.5 text-xs" : "p-2 text-sm";
   const stickyHeader = Boolean(sticky) || Boolean(scroll?.y);
 
   const sorterOrderFor = (id: string): SortOrder => {
@@ -419,7 +420,7 @@ export function Table<T extends object = any>({
           }
         >
           <table
-            className="w-full border-collapse text-left text-[13px]"
+            className="w-full caption-bottom border-collapse text-left text-sm"
             style={{
               tableLayout: tableLayout === "fixed" ? "fixed" : undefined,
               minWidth: scroll?.x && scroll.x !== true ? scroll.x : undefined,
@@ -429,8 +430,9 @@ export function Table<T extends object = any>({
               <thead
                 data-slot="table-header"
                 className={cn(
-                  "bg-muted/60",
-                  stickyHeader && "sticky top-0 z-10 backdrop-blur",
+                  // shadcn's header is untinted; only a sticky header needs an
+                  // opaque background so rows scrolling underneath stay hidden.
+                  stickyHeader && "sticky top-0 z-10 bg-card/95 backdrop-blur",
                 )}
               >
                 <tr>
@@ -503,7 +505,7 @@ export function Table<T extends object = any>({
                         colIndex={header.index}
                         {...cellProps}
                         className={cn(
-                          "border-b border-border text-[12px] font-medium text-muted-foreground",
+                          "h-10 border-b border-border text-xs font-medium text-muted-foreground",
                           cellPadding,
                           column?.align === "center" && "text-center",
                           column?.align === "right" && "text-right",
@@ -577,7 +579,7 @@ export function Table<T extends object = any>({
               {loadingSpin && pageRows.length === 0 ? (
                 <tr>
                   <td colSpan={columns.length + 2} className="py-12">
-                    <div className="flex items-center justify-center gap-2 text-[13px] text-muted-foreground">
+                    <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
                       <LoadingIcon className="size-4 animate-spin" />
                       {typeof loading === "object" && loading.tip
                         ? loading.tip
@@ -589,7 +591,7 @@ export function Table<T extends object = any>({
                 <tr>
                   <td
                     colSpan={columns.length + 2}
-                    className="py-12 text-center text-[13px] text-muted-foreground"
+                    className="py-12 text-center text-sm text-muted-foreground"
                   >
                     {locale?.emptyText ?? "No data"}
                   </td>
@@ -609,7 +611,7 @@ export function Table<T extends object = any>({
                       <tr
                         {...rowProps}
                         className={cn(
-                          "group border-b border-border/70 transition-colors last:border-b-0 hover:bg-accent/45",
+                          "group border-b transition-colors last:border-b-0 hover:bg-muted/50 data-[state=selected]:bg-muted",
                           typeof rowClassName === "function"
                             ? rowClassName(record, index)
                             : rowClassName,
@@ -694,7 +696,7 @@ export function Table<T extends object = any>({
                             <td
                               key={cell.id}
                               className={cn(
-                                "align-middle text-foreground/85",
+                                "align-middle text-foreground",
                                 cellPadding,
                                 column?.align === "center" && "text-center",
                                 column?.align === "right" && "text-right",
@@ -717,7 +719,7 @@ export function Table<T extends object = any>({
                         })}
                       </tr>
                       {expanded && expandable?.expandedRowRender ? (
-                        <tr className="border-b border-border/70 bg-muted/25">
+                        <tr className="border-b bg-muted/50">
                           <td
                             colSpan={
                               columns.length +

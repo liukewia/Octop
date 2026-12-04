@@ -23,7 +23,9 @@ export function Tabs({
   defaultActiveKey,
   onChange,
   onTabClick,
-  type = "line",
+  // Kept in the signature so existing call sites keep type-checking, but the
+  // default presentation is shadcn's pill track for every value.
+  type: _type = "line",
   size = "middle",
   tabBarExtraContent,
   tabBarStyle,
@@ -82,9 +84,9 @@ export function Tabs({
         <div
           role="tablist"
           className={cn(
-            "flex min-w-0 flex-1 items-center gap-0 overflow-x-auto",
-            type === "line" && "border-b border-border",
-            type === "card" && "gap-1",
+            // shadcn TabsList: a muted track holding a raised "active" pill.
+            "inline-flex h-9 min-w-0 items-center justify-center gap-1 overflow-x-auto rounded-lg bg-muted p-1 text-muted-foreground",
+            centered && "mx-auto",
           )}
           style={tabBarStyle}
         >
@@ -101,20 +103,13 @@ export function Tabs({
                 disabled={item.disabled}
                 onClick={(event) => activate(item.key, event)}
                 className={cn(
-                  "relative -mb-px inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent font-medium transition-colors",
-                  size === "small"
-                    ? "px-2.5 py-1.5 text-[12px]"
-                    : "px-3 py-2 text-[13px]",
+                  "inline-flex h-full shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium outline-none transition-all focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                  size === "small" && "px-2 text-xs",
+                  size === "large" && "px-4",
                   active
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                  active && type === "line" && "border-primary",
-                  type === "card" && "mb-0 rounded-t-md border border-b-0",
-                  type === "card" && active && "border-border bg-card",
-                  type === "card" &&
-                    !active &&
-                    "border-transparent hover:bg-accent/60",
-                  item.disabled && "pointer-events-none opacity-45",
+                    ? "bg-background text-foreground shadow-sm"
+                    : "hover:text-foreground",
+                  item.disabled && "pointer-events-none opacity-50",
                 )}
               >
                 {item.icon ? (
@@ -128,12 +123,12 @@ export function Tabs({
           })}
         </div>
         {tabBarExtraContent ? (
-          <div className="flex shrink-0 items-center gap-2 pb-1">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             {tabBarExtraContent}
           </div>
         ) : null}
       </div>
-      <div className={cn(tabPosition === "bottom" ? "pt-3" : "pt-3")}>
+      <div className="pt-3">
         {items.map((item) =>
           item.key === current ? (
             <div
@@ -209,9 +204,9 @@ export function Segmented<T extends string | number = string | number>({
       role="radiogroup"
       data-slot="segmented"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-lg bg-muted p-0.5",
+        "inline-flex items-center gap-1 rounded-lg bg-muted p-1",
         block && "flex w-full",
-        disabled && "pointer-events-none opacity-55",
+        disabled && "pointer-events-none opacity-50",
         className,
       )}
       style={style}
@@ -234,15 +229,14 @@ export function Segmented<T extends string | number = string | number>({
             }}
             className={cn(
               "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors",
-              size === "small"
-                ? "px-2 py-1 text-[11px]"
-                : size === "large"
-                ? "px-3.5 py-1.5 text-[13px]"
-                : "px-2.5 py-1 text-[12px]",
+              "text-sm",
+              size === "small" && "px-2 py-1 text-xs",
+              size === "large" && "px-4 py-1.5",
+              size !== "small" && size !== "large" && "px-3 py-1",
               active
                 ? "bg-background text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
-              option.disabled && "pointer-events-none opacity-45",
+              option.disabled && "pointer-events-none opacity-50",
               option.className,
             )}
           >
@@ -349,8 +343,8 @@ export function Collapse({
               className={cn(
                 "flex w-full items-center gap-2 bg-transparent text-left transition-colors hover:bg-accent/40",
                 size === "small"
-                  ? "px-2.5 py-1.5 text-[12px]"
-                  : "px-3 py-2 text-[13px]",
+                  ? "px-2.5 py-1.5 text-xs"
+                  : "px-3 py-2 text-sm",
                 item.disabled && "pointer-events-none opacity-50",
               )}
             >
@@ -368,7 +362,7 @@ export function Collapse({
                   )}
                 </span>
               ) : null}
-              <span className="min-w-0 flex-1 font-medium text-foreground/85">
+              <span className="min-w-0 flex-1 font-medium text-foreground">
                 {item.label}
               </span>
               {item.extra ? (
@@ -390,7 +384,7 @@ export function Collapse({
               ) : null}
             </button>
             {active ? (
-              <div className="px-3 pb-3 text-[13px] text-foreground/80">
+              <div className="px-3 pb-3 text-sm text-muted-foreground">
                 {item.children}
               </div>
             ) : null}

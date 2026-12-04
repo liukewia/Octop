@@ -5,7 +5,6 @@ import {
   type CSSProperties,
   type MouseEvent,
   type ReactNode,
-  type Ref,
 } from "react";
 
 import { cn } from "../lib/utils";
@@ -42,15 +41,20 @@ export interface ButtonProps
   autoInsertSpace?: boolean;
 }
 
+/* shadcn/ui default sizes: `default` h-9 / `sm` h-8 / `lg` h-10, all
+   `rounded-md` with `text-sm` (only `sm` drops to `text-xs`). antd's `middle`
+   is what callers mean by "no size given". */
 const sizeClass: Record<ButtonSize, string> = {
-  small: "h-7 gap-1 rounded-md px-2.5 text-[12px] [&_svg]:size-3.5",
-  middle: "h-8 gap-1.5 rounded-md px-3 text-[13px] [&_svg]:size-4",
-  large: "h-10 gap-2 rounded-lg px-4 text-sm [&_svg]:size-4",
+  small: "h-8 gap-1.5 rounded-md px-3 text-xs [&_svg]:size-4",
+  middle: "h-9 gap-2 rounded-md px-4 py-2 text-sm [&_svg]:size-4",
+  large: "h-10 gap-2 rounded-md px-6 text-sm [&_svg]:size-4",
 };
 
 const baseClass =
-  "relative inline-flex select-none items-center justify-center whitespace-nowrap font-medium outline-none transition-[background-color,border-color,color,box-shadow,opacity] focus-visible:ring-[3px] focus-visible:ring-ring/25 active:translate-y-[0.5px] disabled:pointer-events-none disabled:opacity-50 cursor-pointer [&_svg]:shrink-0";
+  "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap font-medium outline-none transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
+/* `type` keeps antd's vocabulary, but each value now resolves to one of
+   shadcn's default variants instead of an antd-flavoured approximation. */
 function variantClass(
   type: ButtonType,
   danger: boolean,
@@ -59,34 +63,34 @@ function variantClass(
   if (danger) {
     switch (type) {
       case "primary":
-        return "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90";
+        return "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20";
       case "text":
       case "ghost":
-        return "text-destructive hover:bg-destructive/10";
+        return "text-destructive hover:bg-destructive/10 focus-visible:ring-destructive/20";
       case "link":
         return "text-destructive underline-offset-4 hover:underline";
       case "dashed":
-        return "border border-dashed border-destructive/45 bg-transparent text-destructive hover:bg-destructive/8";
+        return "border border-dashed border-destructive bg-transparent text-destructive shadow-xs hover:bg-destructive/10 focus-visible:ring-destructive/20";
       default:
-        return "border border-destructive/45 bg-background text-destructive shadow-xs hover:bg-destructive/8";
+        return "border border-destructive bg-background text-destructive shadow-xs hover:bg-destructive/10 focus-visible:ring-destructive/20";
     }
   }
   switch (type) {
     case "primary":
-      return "bg-primary text-primary-foreground shadow-xs hover:bg-primary/88 active:bg-primary/80";
+      return "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90";
     case "text":
-      return "bg-transparent text-foreground/80 hover:bg-accent hover:text-foreground";
+      return "hover:bg-accent hover:text-accent-foreground";
     case "ghost":
       return ghost
-        ? "border border-border bg-transparent text-foreground/80 hover:bg-accent hover:text-foreground"
-        : "bg-transparent text-foreground/80 hover:bg-accent hover:text-foreground";
+        ? "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground"
+        : "hover:bg-accent hover:text-accent-foreground";
     case "link":
-      return "bg-transparent text-primary underline-offset-4 hover:underline";
+      return "text-primary underline-offset-4 hover:underline";
     case "dashed":
-      return "border border-dashed border-input bg-transparent text-foreground/80 hover:border-ring/60 hover:text-foreground";
+      return "border border-dashed bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground";
     case "default":
     default:
-      return "border border-input bg-background text-foreground/85 shadow-xs hover:bg-accent hover:text-foreground";
+      return "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground";
   }
 }
 
@@ -190,10 +194,13 @@ const ButtonBase = forwardRef<
   );
 });
 
-export function Button(
-  props: ButtonProps & { ref?: Ref<HTMLButtonElement | HTMLAnchorElement> },
-) {
-  return <ButtonBase {...props} ref={props.ref} />;
-}
+/* A real forwardRef: `TooltipTrigger`/`Dropdown` clone their child and attach a
+   ref to anchor the popup, and a plain function component would drop it. */
+export const Button = forwardRef<
+  HTMLButtonElement | HTMLAnchorElement,
+  ButtonProps
+>(function Button(props, ref) {
+  return <ButtonBase {...props} ref={ref} />;
+});
 
 export default Button;

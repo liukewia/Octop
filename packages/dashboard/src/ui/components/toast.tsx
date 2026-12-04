@@ -147,7 +147,7 @@ export function Toaster() {
             onClick={entry.onClick}
             style={entry.style}
             className={cn(
-              "pointer-events-auto flex max-w-[min(560px,calc(100vw-32px))] items-center gap-2 rounded-lg border border-border bg-popover px-3 py-2 text-[13px] text-popover-foreground shadow-lg",
+              "pointer-events-auto flex max-w-[min(560px,calc(100vw-32px))] items-center gap-3 rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg",
               "animate-in",
               entry.className,
             )}
@@ -258,18 +258,18 @@ export function NotificationHost() {
         {notices.map((entry) => (
           <div
             key={entry.id}
-            className="pointer-events-auto rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg animate-in"
+            className="pointer-events-auto rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg animate-in"
           >
             <div className="flex items-start gap-2">
               <span className="mt-0.5 shrink-0">
                 {toastIcon[entry.type ?? "info"]}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] font-medium">
+                <div className="text-sm font-medium">
                   {entry.message ?? entry.content}
                 </div>
                 {entry.description ? (
-                  <div className="mt-0.5 text-[12px] text-muted-foreground">
+                  <div className="mt-0.5 text-xs text-muted-foreground">
                     {entry.description}
                   </div>
                 ) : null}

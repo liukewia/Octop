@@ -26,9 +26,11 @@ import {
 type Size = "small" | "middle" | "large";
 type Status = "error" | "warning" | undefined;
 
+/* shadcn/ui default control height is h-9 with `text-sm`; the compact `sm`
+   variant is h-8 / `text-xs`. */
 const sizeHeight: Record<Size, string> = {
-  small: "h-7 text-[12px]",
-  middle: "h-8 text-[13px]",
+  small: "h-8 text-xs",
+  middle: "h-9 text-sm",
   large: "h-10 text-sm",
 };
 
@@ -159,16 +161,16 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
   const control = (
     <div
       className={cn(
-        "group/input relative flex w-full items-center gap-2 rounded-md bg-background px-2.5 transition-[border-color,box-shadow,background-color]",
+        "group/input relative flex w-full items-center gap-2 rounded-md bg-transparent px-3 transition-[color,box-shadow,border-color]",
         sizeHeight[size] ?? sizeHeight.middle,
         !borderless && !underlined && "border border-input shadow-xs",
         borderless && "border border-transparent bg-transparent px-1",
         filled && "border border-transparent bg-muted",
         underlined && "rounded-none border-0 border-b border-input px-0",
         !borderless &&
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/20",
+          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
         statusClass(status),
-        disabled && "cursor-not-allowed opacity-55",
+        disabled && "cursor-not-allowed opacity-50",
         className,
       )}
       style={style}
@@ -187,7 +189,7 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
         onKeyDown={(event) => {
           if (event.key === "Enter") onPressEnter?.(event);
         }}
-        className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-inherit outline-none placeholder:text-muted-foreground/70 disabled:cursor-not-allowed"
+        className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-inherit outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
         {...rest}
       />
       {clearable ? (
@@ -213,7 +215,7 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
         </span>
       ) : null}
       {showCountEnabled && showCount !== false ? (
-        <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground/80">
+        <span className="shrink-0 text-xs tabular-nums text-muted-foreground/80">
           {currentValue.length}
           {max ? ` / ${max}` : ""}
         </span>
@@ -225,7 +227,7 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
     addonBefore || addonAfter ? (
       <div className={cn("flex w-full items-stretch", rootClassName)}>
         {addonBefore ? (
-          <span className="flex items-center rounded-l-md border border-r-0 border-input bg-muted px-2.5 text-[13px] text-muted-foreground">
+          <span className="flex items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm text-muted-foreground">
             {addonBefore}
           </span>
         ) : null}
@@ -239,7 +241,7 @@ const InputInner = forwardRef<InputRef, InputProps>(function InputInner(
           {control}
         </div>
         {addonAfter ? (
-          <span className="flex items-center rounded-r-md border border-l-0 border-input bg-muted px-2.5 text-[13px] text-muted-foreground">
+          <span className="flex items-center rounded-r-md border border-l-0 border-input bg-muted px-3 text-sm text-muted-foreground">
             {addonAfter}
           </span>
         ) : null}
@@ -322,9 +324,9 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
             rest.onKeyDown?.(event);
           }}
           className={cn(
-            "w-full resize-y rounded-md border border-input bg-background px-2.5 py-1.5 text-[13px] leading-5 text-foreground shadow-xs outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-55",
+            "w-full min-h-16 resize-y rounded-md border border-input bg-transparent px-3 py-2 text-sm leading-5 text-foreground shadow-xs outline-none transition-[color,box-shadow,border-color] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
             autoSize && "resize-none overflow-y-auto",
-            size === "small" && "text-[12px]",
+            size === "small" && "text-xs",
             statusClass(status),
             showCount && "pb-5",
             className,
@@ -332,7 +334,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
           {...rest}
         />
         {showCount ? (
-          <span className="pointer-events-none absolute bottom-1.5 right-2 text-[11px] tabular-nums text-muted-foreground/80">
+          <span className="pointer-events-none absolute bottom-1.5 right-2 text-xs tabular-nums text-muted-foreground/80">
             {currentValue.length}
             {maxLength ? ` / ${maxLength}` : ""}
           </span>
@@ -441,7 +443,7 @@ const Search = forwardRef<InputRef, SearchProps>(function Search(
           <button
             type="button"
             onClick={(event) => triggerSearch(event)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-r-md bg-primary px-3 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-primary/88"
+            className="inline-flex h-full items-center gap-1.5 rounded-r-md bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             {loading ? (
               <LoadingIcon className="size-3.5 animate-spin" />
@@ -569,16 +571,16 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
         style={style}
       >
         {addonBefore ? (
-          <span className="flex items-center rounded-l-md border border-r-0 border-input bg-muted px-2.5 text-[13px] text-muted-foreground">
+          <span className="flex items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm text-muted-foreground">
             {addonBefore}
           </span>
         ) : null}
         <div
           className={cn(
-            "flex w-full items-center gap-1 rounded-md border border-input bg-background px-2.5 shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/20",
+            "flex w-full items-center gap-1 rounded-md border border-input bg-transparent px-3 shadow-xs transition-[color,box-shadow,border-color] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
             sizeHeight[size] ?? sizeHeight.middle,
             statusClass(status),
-            disabled && "cursor-not-allowed opacity-55",
+            disabled && "cursor-not-allowed opacity-50",
           )}
         >
           {prefix ? (
@@ -637,7 +639,7 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
                 stepBy(-step);
               }
             }}
-            className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-inherit outline-none placeholder:text-muted-foreground/70"
+            className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-inherit outline-none placeholder:text-muted-foreground"
             {...rest}
           />
           {suffix ? (
@@ -669,7 +671,7 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
           ) : null}
         </div>
         {addonAfter ? (
-          <span className="flex items-center rounded-r-md border border-l-0 border-input bg-muted px-2.5 text-[13px] text-muted-foreground">
+          <span className="flex items-center rounded-r-md border border-l-0 border-input bg-muted px-3 text-sm text-muted-foreground">
             {addonAfter}
           </span>
         ) : null}

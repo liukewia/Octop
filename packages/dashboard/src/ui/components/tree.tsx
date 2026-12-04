@@ -316,7 +316,7 @@ export function Tree({
                 (rename / mkdir buttons) would nest buttons inside a button. */}
             <span
               className={cn(
-                "min-w-0 flex-1 truncate text-left text-[13px] text-foreground/85",
+                "min-w-0 flex-1 truncate text-left text-sm text-foreground",
                 isSelected && "font-medium text-foreground",
                 showLine && "hover:underline",
               )}
@@ -335,7 +335,7 @@ export function Tree({
     <div
       role="tree"
       aria-multiselectable={multiple || undefined}
-      className={cn("w-full text-[13px]", className)}
+      className={cn("w-full text-sm", className)}
       style={style}
       {...rest}
     >
@@ -585,16 +585,16 @@ export function TreeSelect({
           if (!open) inputRef.current?.focus();
         }}
         className={cn(
-          "flex h-8 w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-background px-2.5 text-[13px] shadow-xs transition-colors",
-          open && "border-ring ring-[3px] ring-ring/20",
-          disabled && "cursor-not-allowed opacity-55",
+          "flex h-9 w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs transition-[color,box-shadow,border-color]",
+          open && "border-ring ring-[3px] ring-ring/50",
+          disabled && "cursor-not-allowed opacity-50",
         )}
       >
         <span
           data-slot="tree-select-value"
           className={cn(
             "min-w-0 flex-1 truncate",
-            !current && "text-muted-foreground/70",
+            !current && "text-muted-foreground",
             // While searching the input owns the row; the label becomes its
             // placeholder so the closed value never doubles up.
             open && showSearch && "hidden",
@@ -623,7 +623,7 @@ export function TreeSelect({
           }}
           placeholder={showSearch && current ? String(label ?? "") : undefined}
           className={cn(
-            "min-w-[8px] flex-1 border-0 bg-transparent p-0 text-[13px] outline-none placeholder:text-muted-foreground/70",
+            "min-w-[8px] flex-1 border-0 bg-transparent p-0 text-sm outline-none placeholder:text-muted-foreground",
             !showSearch && "absolute inset-0 size-full opacity-0",
             showSearch && !open && "absolute inset-0 size-full opacity-0",
           )}
@@ -660,7 +660,7 @@ export function TreeSelect({
             )}
           >
             {visible.length === 0 ? (
-              <div className="px-2 py-4 text-center text-[13px] text-muted-foreground">
+              <div className="px-2 py-4 text-center text-sm text-muted-foreground">
                 {notFoundContent ?? "No data"}
               </div>
             ) : (

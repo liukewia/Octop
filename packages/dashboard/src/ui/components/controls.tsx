@@ -153,8 +153,8 @@ export function Checkbox({
       onClick={onClick}
       data-slot="checkbox"
       className={cn(
-        "inline-flex cursor-pointer items-center gap-2 text-[13px] text-foreground/85",
-        isDisabled && "cursor-not-allowed opacity-55",
+        "inline-flex cursor-pointer items-center gap-2 text-sm text-foreground",
+        isDisabled && "cursor-not-allowed opacity-50",
         className,
       )}
       style={style}
@@ -306,8 +306,8 @@ export function Radio({
       onClick={onClick}
       data-slot="radio"
       className={cn(
-        "inline-flex cursor-pointer items-center gap-2 text-[13px] text-foreground/85",
-        isDisabled && "cursor-not-allowed opacity-55",
+        "inline-flex cursor-pointer items-center gap-2 text-sm text-foreground",
+        isDisabled && "cursor-not-allowed opacity-50",
         className,
       )}
       style={style}
@@ -446,7 +446,7 @@ Radio.Button = function RadioButton({
         if (ownValue !== undefined) ctx?.select(ownValue);
       }}
       className={cn(
-        "rounded-[5px] px-2.5 py-1 text-[12px] font-medium transition-colors",
+        "rounded-sm px-2.5 py-1 text-xs font-medium transition-colors",
         active
           ? solid
             ? "bg-primary text-primary-foreground"
@@ -543,7 +543,7 @@ export function Slider({
 
   return (
     <div
-      className={cn("w-full py-3", disabled && "opacity-55", className)}
+      className={cn("w-full py-3", disabled && "opacity-50", className)}
       style={style}
       {...rest}
     >
@@ -582,7 +582,7 @@ export function Slider({
           {markEntries.map((entry) => (
             <span
               key={entry.value}
-              className="absolute -translate-x-1/2 whitespace-nowrap text-[11px] text-muted-foreground"
+              className="absolute -translate-x-1/2 whitespace-nowrap text-xs text-muted-foreground"
               style={{ left: `${percent(entry.value)}%` }}
             >
               {entry.label}
@@ -681,7 +681,7 @@ export function ColorPicker({
         onClick={() => !disabled && setOpen(!open)}
         className={cn(
           "inline-flex cursor-pointer items-center gap-1.5",
-          disabled && "cursor-not-allowed opacity-55",
+          disabled && "cursor-not-allowed opacity-50",
           className,
         )}
         style={style}
@@ -694,7 +694,7 @@ export function ColorPicker({
               style={{ background: current }}
             />
             {showText ? (
-              <span className="text-[12px] text-foreground/75">{current}</span>
+              <span className="text-xs text-muted-foreground">{current}</span>
             ) : null}
           </>
         )}
@@ -716,7 +716,7 @@ export function ColorPicker({
               <input
                 value={current}
                 onChange={(event) => update(event.target.value)}
-                className="h-7 min-w-0 flex-1 rounded-md border border-input bg-background px-2 font-mono text-[12px] outline-none focus-visible:border-ring"
+                className="h-7 min-w-0 flex-1 rounded-md border border-input bg-background px-2 font-mono text-xs outline-none focus-visible:border-ring"
               />
             </div>
             {swatches.length > 0 ? (
@@ -758,7 +758,7 @@ export function ColorPicker({
                   update(current, true);
                   setOpen(false);
                 }}
-                className="rounded-md border border-input px-2 py-1 text-[12px] text-foreground/80 hover:bg-accent"
+                className="rounded-md border border-input px-2 py-1 text-xs text-muted-foreground hover:bg-accent"
               >
                 Done
               </button>
@@ -816,7 +816,7 @@ function CalendarPanel({
         >
           <ChevronLeft className="size-3.5" />
         </button>
-        <div className="text-[12px] font-medium text-foreground">
+        <div className="text-xs font-medium text-foreground">
           {view.format("YYYY MMM")}
         </div>
         <button
@@ -848,7 +848,7 @@ function CalendarPanel({
               type="button"
               onClick={() => onSelect(date)}
               className={cn(
-                "mx-auto flex size-7 items-center justify-center rounded-[5px] text-[12px] transition-colors hover:bg-accent",
+                "mx-auto flex size-7 items-center justify-center rounded-sm text-xs transition-colors hover:bg-accent",
                 selected &&
                   "bg-primary text-primary-foreground hover:bg-primary/90",
                 !selected && today && "text-primary font-semibold",
@@ -864,7 +864,7 @@ function CalendarPanel({
           <button
             type="button"
             onClick={onClear}
-            className="text-[11px] text-muted-foreground hover:text-foreground"
+            className="text-xs text-muted-foreground hover:text-foreground"
           >
             Clear
           </button>
@@ -934,16 +934,16 @@ export function DatePicker({
         className={cn(
           "flex w-full cursor-pointer items-center gap-2 rounded-md border border-input bg-background px-2.5 shadow-xs transition-colors",
           size === "small" ? "h-7" : size === "large" ? "h-10" : "h-8",
-          open && "border-ring ring-[3px] ring-ring/20",
+          open && "border-ring ring-[3px] ring-ring/50",
           status === "error" && "border-destructive",
-          disabled && "cursor-not-allowed opacity-55",
+          disabled && "cursor-not-allowed opacity-50",
         )}
       >
         <input
           readOnly
           value={current ? current.format(realFormat) : ""}
           placeholder={placeholder}
-          className="min-w-0 flex-1 cursor-pointer border-0 bg-transparent p-0 text-[13px] outline-none placeholder:text-muted-foreground/70"
+          className="min-w-0 flex-1 cursor-pointer border-0 bg-transparent p-0 text-sm outline-none placeholder:text-muted-foreground"
         />
         {allowClear && current ? (
           <button
@@ -1056,8 +1056,8 @@ function RangePicker({
         status === "error" && "border-destructive",
         status === "warning" && "border-[var(--fn-color-warning)]",
         !status &&
-          "border-input focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/20",
-        disabled && "cursor-not-allowed opacity-55",
+          "border-input focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+        disabled && "cursor-not-allowed opacity-50",
         className,
       )}
       style={style}
@@ -1068,9 +1068,7 @@ function RangePicker({
         return (
           <Fragment key={index}>
             {index === 1 ? (
-              <span className="shrink-0 text-[12px] text-muted-foreground">
-                ~
-              </span>
+              <span className="shrink-0 text-xs text-muted-foreground">~</span>
             ) : null}
             <span className="relative flex min-w-0 flex-1 items-center">
               {/* A native date input cannot take a placeholder, so the hint is
@@ -1082,7 +1080,7 @@ function RangePicker({
                 value={part ? part.format("YYYY-MM-DD") : ""}
                 onChange={(event) => update(index as 0 | 1, event.target.value)}
                 className={cn(
-                  "peer w-full min-w-0 border-0 bg-transparent p-0 text-[13px] outline-none disabled:cursor-not-allowed",
+                  "peer w-full min-w-0 border-0 bg-transparent p-0 text-sm outline-none disabled:cursor-not-allowed",
                   // The native picker glyph renders as a heavy black box on
                   // macOS; tone it down to match the lucide icon used by the
                   // single DatePicker.
@@ -1093,7 +1091,7 @@ function RangePicker({
                 )}
               />
               {!part ? (
-                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-[13px] text-muted-foreground peer-focus:opacity-0">
+                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-sm text-muted-foreground peer-focus:opacity-0">
                   {hint}
                 </span>
               ) : null}
@@ -1157,7 +1155,7 @@ export function TimePicker({
         onChange?.(next, next ? next.format(format) : "");
       }}
       className={cn(
-        "h-8 w-full rounded-md border border-input bg-background px-2.5 text-[13px] text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/20 disabled:opacity-55",
+        "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50",
         className,
       )}
       style={style}
@@ -1241,7 +1239,7 @@ export function Upload({
         onClick={() => !disabled && inputRef.current?.click()}
         className={cn(
           "inline-flex",
-          disabled && "cursor-not-allowed opacity-55",
+          disabled && "cursor-not-allowed opacity-50",
         )}
       >
         {children}
@@ -1264,7 +1262,7 @@ export function Upload({
           {list.map((file) => (
             <div
               key={file.uid}
-              className="flex items-center gap-2 text-[12px] text-muted-foreground"
+              className="flex items-center gap-2 text-xs text-muted-foreground"
             >
               <span className="truncate">{file.name}</span>
               {onRemove ? (
@@ -1367,7 +1365,7 @@ export function AutoComplete({
             update(event.target.value);
             setOpen(true);
           }}
-          className="h-8 w-full rounded-md border border-input bg-background px-2.5 pr-7 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/20 disabled:opacity-55"
+          className="h-9 w-full rounded-md border border-input bg-transparent px-3 pr-8 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
           {...rest}
         />
         {allowClear && current ? (
@@ -1397,7 +1395,7 @@ export function AutoComplete({
                 onSelect?.(String(option.value ?? ""), option);
                 setOpen(false);
               }}
-              className="flex w-full items-center gap-2 rounded-[5px] px-2 py-1.5 text-left text-[13px] text-foreground/85 hover:bg-accent hover:text-foreground"
+              className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm text-foreground hover:bg-accent hover:text-foreground"
             >
               {option.label ?? option.value}
             </button>
