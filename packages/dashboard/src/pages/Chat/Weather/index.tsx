@@ -110,7 +110,11 @@ export default function Weather(props: {
   const current = data[0] as WeatherItem;
   const forecast = data.slice(1) as WeatherItem[];
   return (
-    <Card className={styles.container} bordered={false} classNames={{ body: "p-0" }}>
+    <Card
+      className={styles.container}
+      bordered={false}
+      classNames={{ body: "p-0" }}
+    >
       <div className={styles.header}>
         <div>
           <Typography.Text className={styles.location}>

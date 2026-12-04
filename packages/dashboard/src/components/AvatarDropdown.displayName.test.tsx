@@ -128,8 +128,6 @@ describe("AvatarDropdown personal settings", () => {
     expect(
       screen.getByRole("button", { name: "account.changePassword" }),
     ).toBeInTheDocument();
-    expect(
-      document.querySelector(".octop-drawer-right"),
-    ).toBeTruthy();
+    expect(document.querySelector(".octop-drawer-right")).toBeTruthy();
   });
 });

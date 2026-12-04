@@ -48,7 +48,9 @@ it("registers closed settings and restores unset and nested values on cancel", a
 
   const open = within(main).getByRole("button", { name: /Runtime options/ });
   fireEvent.click(open);
-  const settings = within(await screen.findByRole("dialog", { name: "Runtime" }));
+  const settings = within(
+    await screen.findByRole("dialog", { name: "Runtime" }),
+  );
   fireEvent.change(settings.getByLabelText("Limit"), {
     target: { value: "9" },
   });

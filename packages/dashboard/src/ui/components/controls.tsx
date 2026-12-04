@@ -557,7 +557,10 @@ export function Slider({
       style={style}
       {...rest}
     >
-      <div ref={railRef} className="relative mx-1.5 h-1.5 rounded-full bg-muted">
+      <div
+        ref={railRef}
+        className="relative mx-1.5 h-1.5 rounded-full bg-muted"
+      >
         {range ? (
           <span
             className="absolute h-full rounded-full bg-primary"
@@ -859,7 +862,9 @@ function CalendarPanel({
               onClick={() => onSelect(date)}
               className={cn(
                 "mx-auto flex size-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground",
-                !selected && today && "bg-accent font-medium text-accent-foreground",
+                !selected &&
+                  today &&
+                  "bg-accent font-medium text-accent-foreground",
                 selected &&
                   "bg-primary font-medium text-primary-foreground hover:bg-primary hover:text-primary-foreground",
               )}

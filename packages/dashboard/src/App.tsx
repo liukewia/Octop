@@ -49,34 +49,34 @@ function ThemedApp() {
 
   return (
     <UiAppProvider>
-        <DesktopChromeProvider value={desktopChrome}>
-          <PwaUpdatePrompt />
-          {/* Login, setup and invite sit outside MainLayout, so the drag
+      <DesktopChromeProvider value={desktopChrome}>
+        <PwaUpdatePrompt />
+        {/* Login, setup and invite sit outside MainLayout, so the drag
               strip has to live above the router, not only inside the shell. */}
-          <DesktopWindowDragBand />
-          <WindowsAppMenu />
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/login/oidc/complete" element={<OidcComplete />} />
-            <Route path="/setup" element={<SetupPage />} />
-            <Route path="/invite" element={<InvitePage />} />
-            <Route path="/share/:shareId" element={<SharePage />} />
-            <Route
-              path="/*"
-              element={
-                <AuthGuard>
-                  <AgentProvider>
-                    <LayoutModeProvider>
-                      <VoiceOutputProvider>
-                        <MainLayout />
-                      </VoiceOutputProvider>
-                    </LayoutModeProvider>
-                  </AgentProvider>
-                </AuthGuard>
-              }
-            />
-          </Routes>
-        </DesktopChromeProvider>
+        <DesktopWindowDragBand />
+        <WindowsAppMenu />
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/login/oidc/complete" element={<OidcComplete />} />
+          <Route path="/setup" element={<SetupPage />} />
+          <Route path="/invite" element={<InvitePage />} />
+          <Route path="/share/:shareId" element={<SharePage />} />
+          <Route
+            path="/*"
+            element={
+              <AuthGuard>
+                <AgentProvider>
+                  <LayoutModeProvider>
+                    <VoiceOutputProvider>
+                      <MainLayout />
+                    </VoiceOutputProvider>
+                  </LayoutModeProvider>
+                </AgentProvider>
+              </AuthGuard>
+            }
+          />
+        </Routes>
+      </DesktopChromeProvider>
     </UiAppProvider>
   );
 }

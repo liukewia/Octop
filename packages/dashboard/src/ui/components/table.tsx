@@ -471,7 +471,9 @@ export function Table<T extends object = any>({
                               } else {
                                 const keys = pageRows
                                   .filter((row) => isSelectable(row.original))
-                                  .map((row) => getKey(row.original, row.index));
+                                  .map((row) =>
+                                    getKey(row.original, row.index),
+                                  );
                                 const merged = Array.from(
                                   new Set([...selectedKeys, ...keys]),
                                 );
@@ -662,7 +664,9 @@ export function Table<T extends object = any>({
                                     return;
                                   }
                                   const next = selectedKeys.includes(key)
-                                    ? selectedKeys.filter((item) => item !== key)
+                                    ? selectedKeys.filter(
+                                        (item) => item !== key,
+                                      )
                                     : [...selectedKeys, key];
                                   setSelected(
                                     next,

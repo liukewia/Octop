@@ -93,7 +93,9 @@ describe("RootDirSelect expand nesting", () => {
     });
 
     // `/` is level 1, `/Users` level 2, so its child must sit below that.
-    expect(levelOf(nodeByText(dropdown, "jubaoliang"))).toBeGreaterThanOrEqual(3);
+    expect(levelOf(nodeByText(dropdown, "jubaoliang"))).toBeGreaterThanOrEqual(
+      3,
+    );
   });
 
   it("does not hoist children to root level after expand", async () => {

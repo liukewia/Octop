@@ -34,7 +34,6 @@ class OfflineSocket {
   }
 }
 
-
 function makeMessage(id: string): ChatMessage {
   return { id, role: "user", content: `message ${id}`, timestamp: Date.now() };
 }

@@ -72,9 +72,7 @@ describe("MemoryMaintenanceBanner", () => {
           blocking={false}
         />,
       );
-      expect(
-        container.querySelector('[data-slot="spin"]'),
-      ).toBeNull();
+      expect(container.querySelector('[data-slot="spin"]')).toBeNull();
       expect(screen.getByText("已进行 10s")).toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: "知道了" }));
       expect(screen.queryByRole("status")).not.toBeInTheDocument();

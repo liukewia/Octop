@@ -359,9 +359,7 @@ export function Collapse({
               onClick={() => toggle(item.key)}
               className={cn(
                 "flex w-full items-center gap-2 bg-transparent text-left outline-none transition-all hover:underline focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                size === "small"
-                  ? "px-3 py-2 text-xs"
-                  : "px-4 py-3 text-sm",
+                size === "small" ? "px-3 py-2 text-xs" : "px-4 py-3 text-sm",
                 item.disabled && "pointer-events-none opacity-50",
               )}
             >

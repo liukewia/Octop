@@ -817,8 +817,7 @@ export function ModelListEditor({
                 {showAdvanced && (
                   <div
                     style={{
-                      background:
-                        "var(--fn-bg-tertiary, rgba(0,0,0,0.02))",
+                      background: "var(--fn-bg-tertiary, rgba(0,0,0,0.02))",
                       borderRadius: 6,
                       padding: "12px 12px 4px",
                       marginBottom: 12,

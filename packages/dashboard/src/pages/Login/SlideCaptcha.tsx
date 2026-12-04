@@ -152,9 +152,7 @@ export default function SlideCaptcha({
         width: "100%",
         height: THUMB_SIZE,
         borderRadius: 8,
-        background: verified
-          ? "var(--fn-success-bg, #ecfdf5)"
-          : "var(--muted)",
+        background: verified ? "var(--fn-success-bg, #ecfdf5)" : "var(--muted)",
         border: `1px solid ${
           verified ? "var(--fn-success-border, #86efac)" : "var(--input)"
         }`,

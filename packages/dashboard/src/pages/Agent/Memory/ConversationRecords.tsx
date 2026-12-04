@@ -273,9 +273,8 @@ export default function ConversationRecords({
       return;
     }
 
-    const drawerBody = messagesContainerRef.current?.closest(
-      ".octop-drawer-body",
-    );
+    const drawerBody =
+      messagesContainerRef.current?.closest(".octop-drawer-body");
     if (drawerBody instanceof HTMLElement) {
       scrollHeightBeforePrependRef.current = drawerBody.scrollHeight;
     }
@@ -307,9 +306,8 @@ export default function ConversationRecords({
 
   useLayoutEffect(() => {
     if (scrollHeightBeforePrependRef.current === null) return;
-    const drawerBody = messagesContainerRef.current?.closest(
-      ".octop-drawer-body",
-    );
+    const drawerBody =
+      messagesContainerRef.current?.closest(".octop-drawer-body");
     if (drawerBody instanceof HTMLElement) {
       const delta =
         drawerBody.scrollHeight - scrollHeightBeforePrependRef.current;

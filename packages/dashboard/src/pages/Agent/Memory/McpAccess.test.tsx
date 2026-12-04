@@ -564,9 +564,7 @@ describe("<McpAccess />", () => {
     ]);
     render(<McpAccess />);
 
-    await waitFor(() =>
-      expect(screen.getByText("已撤销")).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByText("已撤销")).toBeInTheDocument());
     expect(screen.getByRole("button", { name: /撤\s*销/ })).toBeDisabled();
     expect(screen.getByRole("button", { name: /切换专家/ })).toBeDisabled();
   });
@@ -660,9 +658,7 @@ describe("<McpAccess />", () => {
     ]);
     render(<McpAccess />);
 
-    await waitFor(() =>
-      expect(screen.getByText("已撤销")).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByText("已撤销")).toBeInTheDocument());
     expect(screen.getByRole("button", { name: /接入配置/ })).toBeDisabled();
   });
 });

@@ -137,7 +137,9 @@ if (typeof window !== "undefined") {
     const first = args[0];
     if (
       typeof first === "string" &&
-      (first.includes("Not implemented: HTMLFormElement.prototype.requestSubmit") ||
+      (first.includes(
+        "Not implemented: HTMLFormElement.prototype.requestSubmit",
+      ) ||
         first.includes("React does not recognize the"))
     ) {
       return;

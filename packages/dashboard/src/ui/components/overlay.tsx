@@ -752,9 +752,7 @@ export function Dropdown({
     });
 
   const menuNode = overlay ?? (
-    <div role="menu">
-      {menu?.items ? renderItems(menu.items) : null}
-    </div>
+    <div role="menu">{menu?.items ? renderItems(menu.items) : null}</div>
   );
 
   return (

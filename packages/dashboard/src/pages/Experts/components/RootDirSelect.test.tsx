@@ -292,7 +292,9 @@ describe("<RootDirSelect /> mkdir + rename", () => {
     await waitFor(() => within(dropdown).getByText("Users"));
 
     // Actions stay in the tree dropdown…
-    expect(within(dropdown).getByTestId("root-dir-mkdir-/")).toBeInTheDocument();
+    expect(
+      within(dropdown).getByTestId("root-dir-mkdir-/"),
+    ).toBeInTheDocument();
     // …but never in the input chrome (treeNodeLabelProp=value, no tree title).
     const selector = container.querySelector(
       '[data-slot="tree-select-trigger"]',

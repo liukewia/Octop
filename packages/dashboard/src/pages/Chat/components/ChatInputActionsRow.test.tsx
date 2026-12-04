@@ -409,7 +409,9 @@ describe("ChatInputActionsRow plus menu", () => {
     fireEvent.click(screen.getByTestId("composer-plus"));
 
     await waitFor(() => {
-      expect(document.querySelector('[data-slot="popover"]')).toBeInTheDocument();
+      expect(
+        document.querySelector('[data-slot="popover"]'),
+      ).toBeInTheDocument();
     });
     expect(screen.getByText("Model")).toBeInTheDocument();
     expect(screen.queryByTestId("composer-plus-panel")).not.toBeInTheDocument();
