@@ -9,15 +9,7 @@
  * widths in one layout tree — avoids the classic antd scroll/ellipsis drift.
  */
 
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, Image, Tabs } from "@/ui";
 import { ArrowDownToLine } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -25,7 +17,7 @@ import { cn } from "@octop/ui";
 import { isNotFoundApiError } from "../utils/apiError";
 import type { DocKind } from "../utils/docKind";
 import DocumentPreviewLoading from "./DocumentPreviewLoading";
-import { PdfViewerSkeleton } from "./PdfViewerSkeleton";
+import PdfDocumentPreview, { PdfViewerSkeleton } from "./PdfDocumentPreview";
 
 const VIEWER_EMPTY_CLASS =
   "flex-1 flex flex-col items-center justify-center min-h-0 w-full h-full";
@@ -35,10 +27,10 @@ const XLSX_HINT_CLASS = "m-0 flex-auto min-w-0 text-xs text-muted-foreground";
 const documentLoadingOverlayClass = (loading: boolean) =>
   cn(
     "absolute inset-0 z-2 flex min-h-0 transition-opacity duration-200",
-    loading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
+    loading
+      ? "opacity-100 pointer-events-auto"
+      : "opacity-0 pointer-events-none",
   );
-
-const PdfDocumentPreview = lazy(() => import("./PdfDocumentPreview"));
 
 export interface DocumentPreviewCoreProps {
   kind: DocKind;
@@ -630,9 +622,7 @@ export default function DocumentPreviewCore({
     }
     return (
       <div className={DOCUMENT_PREVIEW_CLASS}>
-        <Suspense fallback={<PdfViewerSkeleton percent={downloadPercent} />}>
-          <PdfDocumentPreview fileUrl={src} filename={filename} />
-        </Suspense>
+        <PdfDocumentPreview fileUrl={src} filename={filename} />
       </div>
     );
   }

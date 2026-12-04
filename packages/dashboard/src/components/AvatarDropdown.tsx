@@ -1,6 +1,4 @@
 import {
-  lazy,
-  Suspense,
   useState,
   useCallback,
   useEffect,
@@ -61,6 +59,7 @@ import {
   ProfileAvatar,
   ProfileAvatarPicker,
 } from "../pages/Admin/Users/ProfileAvatar";
+import AccountSecurityDrawer from "./AccountSecurityDrawer";
 
 const MENU_ITEM_CLASS =
   "flex w-full cursor-pointer items-center gap-2 rounded-md border-0 bg-transparent px-2 py-1.5 text-left text-[13px] text-foreground no-underline transition-colors duration-150 hover:bg-accent hover:text-accent-foreground [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
@@ -70,8 +69,6 @@ const SECTION_TITLE_CLASS =
 
 const SECTION_DESC_CLASS =
   "mt-1 mb-0 text-xs leading-[1.45] text-muted-foreground";
-
-const AccountSecurityDrawer = lazy(() => import("./AccountSecurityDrawer"));
 
 const GITHUB_URL = "https://github.com/TencentCloud/Octop";
 const HELP_FEEDBACK_URL = "https://octop.cloud";
@@ -130,7 +127,6 @@ export default function AvatarDropdown({
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [securityOpen, setSecurityOpen] = useState(false);
-  const [securityMounted, setSecurityMounted] = useState(false);
   const [saving, setSaving] = useState(false);
   const [ssoProviders, setSsoProviders] = useState<
     { kind: string; display_name: string; enabled: boolean }[]
@@ -264,10 +260,7 @@ export default function AvatarDropdown({
   const openSecurity = () => {
     setMenuOpen(false);
     onBeforeOpenSettings?.();
-    deferOpen(() => {
-      setSecurityMounted(true);
-      setSecurityOpen(true);
-    });
+    deferOpen(() => setSecurityOpen(true));
   };
 
   const openCustomizeNav = () => {
@@ -789,14 +782,10 @@ export default function AvatarDropdown({
         {settingsBody}
       </Drawer>
 
-      {securityMounted ? (
-        <Suspense fallback={null}>
-          <AccountSecurityDrawer
-            open={securityOpen}
-            onClose={() => setSecurityOpen(false)}
-          />
-        </Suspense>
-      ) : null}
+      <AccountSecurityDrawer
+        open={securityOpen}
+        onClose={() => setSecurityOpen(false)}
+      />
     </>
   );
 }

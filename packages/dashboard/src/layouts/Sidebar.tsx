@@ -1,18 +1,16 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import AvatarDropdown from "../components/AvatarDropdown";
 import CurrentVersionBadge from "../components/CurrentVersionBadge";
-import { ArrowLeftRight, ChevronDown, PanelLeftClose, Search, X } from "lucide-react";
+import {
+  ArrowLeftRight,
+  ChevronDown,
+  PanelLeftClose,
+  Search,
+  X,
+} from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
@@ -42,9 +40,8 @@ import {
   isChatPath,
 } from "./chatHistoryRail";
 import type { MinimalNavPane } from "./layoutModeStorage";
+import MinimalRecordsHost from "./MinimalRecordsHost";
 import SidebarCollapsedIconNav from "./SidebarCollapsedIconNav";
-
-const MinimalRecordsHost = lazy(() => import("./MinimalRecordsHost"));
 import SidebarMinimalPaneToggle from "./SidebarMinimalPaneToggle";
 import { useChatSidebarOpen } from "../pages/Chat/hooks/useChatSidebarState";
 import {
@@ -761,11 +758,7 @@ export default function Sidebar({
         className="flex min-h-0 flex-1 flex-col overflow-hidden [&[hidden]]:!hidden"
         hidden={isRailCollapsed || minimalPane !== "records"}
       >
-        {!onChatPath ? (
-          <Suspense fallback={null}>
-            <MinimalRecordsHost />
-          </Suspense>
-        ) : null}
+        {!onChatPath ? <MinimalRecordsHost /> : null}
       </div>
     </div>
   );
@@ -908,7 +901,10 @@ export default function Sidebar({
           {/* macOS only: room for the traffic lights. Windows caption is a
               separate full-width row above the shell, so no blank here. */}
           {reserveTrafficLightBand ? (
-            <div className="relative box-border h-9 flex-[0_0_36px]" aria-hidden />
+            <div
+              className="relative box-border h-9 flex-[0_0_36px]"
+              aria-hidden
+            />
           ) : null}
           <div
             data-slot="sidebar-brand-row"
@@ -925,10 +921,7 @@ export default function Sidebar({
           {sidebarSearchBox}
         </SidebarHeader>
         <SidebarContent
-          className={cn(
-            "gap-0",
-            isRailCollapsed && "octop-no-scrollbar",
-          )}
+          className={cn("gap-0", isRailCollapsed && "octop-no-scrollbar")}
           style={{
             flex: 1,
             minHeight: 0,
