@@ -49,7 +49,7 @@ Octop-<plat>/
    written back to `config.json`, so a hardcoded `127.0.0.1` undoes the user's
    `bind_host` on every start. Pass them only when the user asked to change
    the saved listen address. If `GET /api/health` on the preferred port is
-   already Octop (`ok`, `users_loaded`, and `agents_running`), do not spawn;
+   already Octop (`ok` is true, with `started_at` and `db`), do not spawn;
    load that URL. Also check `OCTOP_HOME/desktop-port` when the preferred port
    is not Octop: that file is the port a previous desktop start actually bound
    after a conflict, and a live health check there means attach instead of

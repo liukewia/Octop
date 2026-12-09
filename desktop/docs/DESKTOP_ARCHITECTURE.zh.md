@@ -232,8 +232,8 @@ Python 后端可能衍生工作进程或正在执行 Agent 任务，因此关机
 的注册表，壳拿不到可信的输入：
 
 - `api/routers/terminal.py` 有进程内的 `_sessions`（存活的 PTY 会话），是唯一能直接统计的项。
-- 浏览器流、对话 / Agent run、cron 等都没有进程内「在跑」集合，也没有现成的查询接口；
-  `/api/health` 的 `agents_running` 是**已加载的 agent 数**，不是正在执行的任务数。
+- 浏览器流、对话 / Agent run、cron 等都没有进程内「在跑」集合，也没有现成的查询接口。
+  `/api/health` 只返回 `ok`、`started_at`、`db`，不能当作忙碌信号。
 
 等到后端提供一个只读任务查询接口，再补两处：
 

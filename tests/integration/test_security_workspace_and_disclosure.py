@@ -535,7 +535,7 @@ async def test_setup_status_presets_and_health_disclosures(setup_client: Any) ->
     post_presets = await c.get("/api/setup/presets")
     assert post_presets.status_code == 410
 
-    # 4) Public /api/health hides operational counts & channels; /api/health/details is removed.
+    # 4) Public /api/health returns liveness fields.
     pub_health = await c.get("/api/health")
     assert pub_health.status_code == 200
     health_body = pub_health.json()

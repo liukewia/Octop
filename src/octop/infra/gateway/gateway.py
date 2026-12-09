@@ -258,25 +258,6 @@ class Gateway:
             out["lease_until"] = status.lease_until
         return out
 
-    def channel_health(self) -> list[dict[str, Any]]:
-        """Per-channel liveness counters. Message bodies are not included."""
-        if self._channel_manager is None:
-            return []
-        rows: list[dict[str, Any]] = []
-        for channel_id in self._channel_manager.channel_ids:
-            channel = self._channel_manager.get_channel(channel_id)
-            status = self.get_runtime_status(channel_id)
-            metrics = getattr(channel, "health_metrics", None)
-            row: dict[str, Any] = {
-                "id": channel_id,
-                "type": getattr(channel, "channel_type", ""),
-                "connected": bool(status.connected) if status is not None else False,
-            }
-            if callable(metrics):
-                row.update(metrics())
-            rows.append(row)
-        return rows
-
     async def boot(self, *, serve_background: bool = True) -> None:
         from octop.infra.gateway.process.channel_thinking import (
             install_channel_thinking_clean,

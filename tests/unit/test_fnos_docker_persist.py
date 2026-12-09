@@ -117,7 +117,6 @@ def test_fnos_docker_compose_uses_trim_data_share_paths() -> None:
     assert "/api/health" in text
     assert "r.get('ok') is True" in text
     assert "r.get('db') is True" in text
-    assert "users_loaded" not in text
     assert "pull_policy: missing" in text
     assert "pull_policy: always" not in text
     assert "ghcr.io/tencentcloud/octop:latest" not in text

@@ -21,7 +21,7 @@
 | `src/octop/api/routers/terminal.py:244` | `_sessions: dict[tuple[str, str], _PtySession]`，全局存活 PTY。**唯一现成的「在跑」集合** |
 | `src/octop/infra/gateway/process/processor.py:655 / :959` | `GlobalProcessor.__call__`（IM 频道）与 `iter_turn_chunks`（Dashboard / Bridge / cron）是两个独立的 turn 入口，**都没有在跑注册表** |
 | `src/octop/api/routers/chat/ws.py:249` | turn 是 `channel_manager.enqueue(...)` 投递的，**WS 断开不会取消 turn**；所以「WS 连着」既不是必要条件也不是充分条件 |
-| `src/octop/api/routers/health.py` | `/api/health` 的 `agents_running` 是**已加载的 agent 数**，不是在执行的任务数——不能拿来当忙碌信号 |
+| `src/octop/api/routers/health.py` | `/api/health` 只返回 `ok`、`started_at`、`db`，不能拿来当忙碌信号 |
 | `src/octop/infra/cron/manager.py` | 有 `run_now` / `_run_user_job`，但同样没有「本次执行进行中」的可读状态 |
 
 所以这一条的前置条件是**后端先有一个明确的活动注册表**。用壳侧代理指标（代理里的在飞请求
