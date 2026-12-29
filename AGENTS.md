@@ -478,3 +478,53 @@ hotfix/* ──PR──► main (+ tag) and ──PR──► develop
 - Lead with the conclusion, then details; write complete sentences, not telegraphic fragments.
 - When marking work done, include verification commands and results (or explain why they were not run).
 - Do not pile on unrelated follow-ups; mention out-of-scope issues briefly, do not expand scope unilaterally.
+
+
+<!-- wally-init:entry:start -->
+## Classify the request first
+
+- **Requires SOP**: feature implementation, bug fixes, refactoring, performance optimization, or changes that alter program behavior (APIs, config, scripts, agent rules/skills, and their accompanying plans/docs).
+- **Handle directly (no SOP task)**: Q&A, explanations, read-only analysis/review, status checks, light prose-only doc edits, and staging/committing existing changes (existing task gates and authorizations still apply).
+- Classification depends on the nature of the work, not phrasing or diff size; enter SOP if consultation turns into development edits.
+
+## Development Task Startup Check
+
+For development requests, before designing or editing business files:
+1. Read `.wally/core/entry.md` and run `python3 .wally/scripts/sop_context.py` to route by active branch (if unbound, auto-cut a new branch when on `main`/`master`/`HEAD` or reuse the current non-default branch, run `create_task.py`, and enter `01 Clarify`).
+2. Report actual branch, task directory, current stage, and next step in the first work update.
+3. **Self-contained stage loading**: read `.wally/core/` once on startup/recovery; inside stage N, load only `.wally/stages/0N-<stage>/` (`README.md`, non-empty `standard.md`, custom `*.md` and `rules/*.md`, and `skills/`). Re-route after compaction, branch switches, or subagent delegation.
+
+## Six-stage cycle
+
+- 01 Clarify: clarify requirements and record the current stage and the next step.
+- 02 Plan: write the design and implementation plan, including the rationale.
+- 03 Implement: implement the change, then update knowledge after verification.
+- 04 Build: build the artifacts and prepare deployment.
+- 05 IT: run integration tests and verification before review.
+- 06 Commit: review the evidence, then commit and report the current stage and next step.
+- Knowledge writeback: write verified conclusions into the corresponding topic docs under `.wally/docs/` (e.g., `apis/`, `integrations/`, `unittest/`); keep `.wally/docs/INDEX.md` as a navigation index only (update links when adding/renaming docs, never dump detailed prose into it).
+- Stage tailoring: skip Build or IT only when both command and guide are empty and readiness is not pending, because a skip is not a pass; never treat it as verified, and record the reason in Review.
+- Context recovery: after compaction, a branch switch, or handoff, resume from the current stage by reading `.wally/core/entry.md` again.
+
+### Stage Dependency Quick Reference
+
+> Read `.wally/core/` once on startup/recovery; upon entering any stage, load only its self-contained directory (`.wally/stages/0N-xxx/` non-empty rules and dedicated `skills/`) and run its checkpoint.
+
+| Stage | Stage Directory (Default Rules + Project Standard + Dedicated Skills) | Tools / Checkpoints |
+|---|---|---|
+| 01 Clarify | `.wally/stages/01-clarify/` | `sop_context.py`, `create_task.py`, `date` |
+| 02 Plan | `.wally/stages/02-plan/` | `.wally/docs/INDEX.md`, `date` (optional `.wally/skills/wally-open-cli/SKILL.md`) |
+| 03 Implement | `.wally/stages/03-implement/` | `sop_context.py --checkpoint implement`, UT/coverage (optional `wally-open-cli`) |
+| 04 Build | `.wally/stages/04-build/` | `sop_context.py --checkpoint build`, `config.json` (optional `wally-open-cli`) |
+| 05 IT | `.wally/stages/05-it/` | `sop_context.py --checkpoint it`, `config.json` (optional `wally-open-cli`) |
+| 06 Commit | `.wally/stages/06-commit/` | `token_report.py`, `sop_lint.py --staged`, `git`, `date` (optional `wally-open-cli`) |
+
+- First verify the actual Clarify and Plan deliverables and required approvals before the Implement checkpoint. If only the progress entry is missing, mark the completed step in `00-overview.md`. Finish missing work first. Never tick an incomplete step. Ask only for decisions you cannot resolve.
+- Run the corresponding `--checkpoint` before Implement / Build / IT when `.wally/scripts/sop_context.py` exists. Only on exit code `3`, pause and explain the gap, its impact and how to resolve it in the user's language. Keep internal logs and exit codes out of the reply. Offer the exact 12-hex token `CONFIRM SOP <12-hex>` printed by the script only as an exception option. Wait for an explicit reply. Never self-confirm, edit `.wally/local/sop-confirmations.json`, or fabricate a token such as `CONFIRM SOP 3` when no script ran or exit code was not `3`. Without a token, stop and explain the error. An exception does not count as verification.
+- Build / IT auto-skip (`SKIPPED`) only when both `command` and `guide` are empty in `.wally/config.json` and `readiness != "pending"`. When the user explicitly allows skipping a configured but blocked Build / IT phase, record `[SKIPPED: user authorized; not verified]` instead of leaving it `BLOCKED` or relabeling it unconfigured. Skipped is not passed; disclose in Review.
+- After each real phase transition, run only `python3 .wally/scripts/token_report.py --quiet`. Do not add `--session-marker` or `--new-session-marker`. `CURSOR_CONVERSATION_ID`, `CODEBUDDY_SESSION_ID`, `CLAUDE_SESSION_ID`, `CODEX_THREAD_ID`, and `ANTIGRAVITY_CONVERSATION_ID` are the current session. When exactly one is set, the script writes `token.json`; a later phase transition backfills usage whose log arrived late. Use `.wally/token-report-rule.md` and a marker only when that command exits 2. Omit `--quiet` at Commit.
+
+## Client Directory Symlinks
+
+Managed client configuration lives under `.wally/`. Restore a missing root symlink only for a client listed in `linked_clients` in `.wally/install-state.json` (for Copilot, restore individual missing files). Preserve existing user files. The default installation creates no client directories or symlinks. Hooks guard recognized business edits. Existing client permissions and user authorizations continue to apply.
+<!-- wally-init:entry:end -->
